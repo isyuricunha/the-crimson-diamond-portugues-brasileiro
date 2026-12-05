@@ -43,6 +43,22 @@ def command_rules():
         for noun, target in (("porta","door"),("a porta","door"),
                              ("portas","doors"),("as portas","doors")):
             rules[f"{verb} {noun} de vidro"] = f"{native} glass-paned {target}"
+    # Colour adjectives follow the noun in PT-BR. Keep each target distinct.
+    for colour, native_colour in (("azul","blue"),("verde","green")):
+        for verb, native in (("olhar","look"),("ver","look"),
+                             ("examinar","examine"),("revistar","search"),
+                             ("abrir","open"),("abra","open"),
+                             ("fechar","close"),("feche","close"),
+                             ("destrancar","unlock")):
+            for noun in ("bau","o bau","bau de viagem","o bau de viagem"):
+                rules[f"{verb} {noun} {colour}"] = f"{native} {native_colour} trunk"
+        for noun in ("bau","o bau","bau de viagem","o bau de viagem"):
+            rules[f"olhar dentro do {noun.removeprefix('o ')} {colour}"] = f"look in {native_colour} trunk"
+    # Pink is not a native dictionary word. Use the actual boudoir handler.
+    for verb, native in (("abrir","open"),("abra","open"),
+                         ("fechar","close"),("feche","close")):
+        for noun in ("porta","a porta"):
+            rules[f"{verb} {noun} rosa"] = f"{native} boudoir door"
     return rules
 
 
@@ -78,7 +94,7 @@ def trampoline(base, compare_import, string_offset, rules):
     return tuple(code),bytes(blob),fixes
 
 
-def script_edits(data, start):
+def script_edits(data, start, rules=None):
     old,end = script(data,start)
     if old.sections != [("GlobalScript.asc",0)] or old.code[SITE:SITE+len(ORIGINAL)] != ORIGINAL:
         raise ValueError("unexpected parser call site")
@@ -100,7 +116,7 @@ def script_edits(data, start):
     import_end=imports_pos+4
     for _ in range(nimports):
         import_end=data.index(b"\0",import_end)+1
-    code,blob,fixes=trampoline(c,nimports,s,command_rules())
+    code,blob,fixes=trampoline(c,nimports,s,command_rules() if rules is None else rules)
     edits=[
         (start+12,start+20,pack("<II",c+len(code),s+len(blob))),
         (code_start+SITE*4,code_start+(SITE+2)*4,pack("<ii",31,c-SITE-2)),

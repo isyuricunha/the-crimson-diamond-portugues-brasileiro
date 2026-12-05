@@ -265,3 +265,51 @@ The TRA, 30 localized graphics and audio assets are unchanged.
 Used isolated save directories, including qa vidro and qa jantar.
 No manual rewrite of the original saves. Later chapters, dynamic
 autosave labels and the full set of gameplay variants remain open.
+
+## Follow-up: introductions, brochure, storage room and right-door defect
+
+Baseline 896574e (v1.0.9). Interactive exploration and comparative checks
+were resumed over several interrupted turns. All guest introductions,
+brochure pickup, localized floor plan, and the dinner invitation were
+reached. No independently timed 30-minute uninterrupted active-play
+interval was established; build and inspection time is not gameplay.
+
+The pristine English executable, using an isolated copy of the same
+checkpoint, reproduced the north corridor right-door anomaly: OPEN RIGHT
+DOOR reported already closed while the door was open. OPEN DOOR nearby
+reported already open. This is an original game defect, not a mistranslation.
+In room19.crm only, redirected the SCOM string operand at word index 853
+from the closed message to the existing open message (operand at 653);
+the actual close handler at 1722 remains unchanged. The candidate displayed
+the correct open-state message, closed the door and reopened it. No changes
+to the door-state logic or other room scripts.
+
+Added 84 exact normalizations (260 total) and 10 dictionary records
+(3,903 total). The two colors and the lamp/lightbulb groups stay distinct.
+The pink door is routed to the native boudoir door pattern rather than
+introducing a generic pink color group. The normalization rules for
+colored trunks use unaccented bau; accented dictionary aliases exist
+but accented full-phrase normalization remains unverified.
+
+Actual candidate gameplay checks:
+- abrir a porta da direita / fechar a porta da direita: correct state feedback.
+- abrir a porta rosa / fechar a porta rosa: door movement, reopen and entry.
+- olhar bau azul: worn blue trunk with crack in the corner.
+- olhar bau verde: worn green trunk in the corner.
+- olhar lampada: correct storage-room lightbulb description.
+- Existing notebook save displays both lines, Nessa e Corvus buscam /
+  um testamento., without clipping.
+
+The existing 176-rule generated script was reproduced from the verified
+449f6da ancestor and compared byte-for-byte before extension.
+Native archive comparison preserves every member except game28.dta
+(dictionary and command-normalization script) and room19.crm (one
+four-byte string operand). Rebuilt the launcher and reconstructed the
+candidate from the verified pristine executable and delta.
+Target SHA-256:
+abc66fd7018e20e8b15d5447ecc9aa17233d9fac80c3d5034189cda1da9bce43
+All 15,604 catalog entries remain translated; the 30 localized graphics
+and audio are unchanged. Release verification and Windows doctor passed.
+Full Windows regression suite: 50/50, 117.305 seconds.
+No original personal saves were edited. Late chapters, autosave labels
+and broader visual/grammatical coverage remain pending.

@@ -117,6 +117,22 @@ class ParserVocabularyTests(unittest.TestCase):
         self.assertNotEqual(words["toalha"], words["toalha de mesa"])
         self.assertNotEqual(words["garrafa"], words["garrafa de cristal"])
 
+    def test_storage_room_colours_and_light_sources(self):
+        import json
+        profile = json.loads((Path(__file__).resolve().parents[1]
+                             / "parser-vocabulary.json").read_text(encoding="utf-8"))
+        targets = ("blue", "green", "lightbulb", "lamp")
+        subset = {"synonyms": {t: profile["synonyms"][t] for t in targets},
+                  "verbs_with_articles": {}}
+        words, _, _ = read_words(add_words(fixture([(t, i + 1)
+                             for i, t in enumerate(targets)]), subset))
+        for pt, en in {"azul": "blue", "verde": "green", "lampada": "lightbulb",
+                       "lâmpada": "lightbulb", "abajur": "lamp",
+                       "luminaria": "lamp"}.items():
+            self.assertEqual(words[pt], words[en])
+        self.assertNotEqual(words["lampada"], words["abajur"])
+        self.assertNotEqual(words["azul"], words["verde"])
+
     def test_collision_does_not_replace_original_word(self):
         original = fixture([("cupboard", 10), ("door", 11), ("armário", 11)])
         with self.assertRaises(ValueError):

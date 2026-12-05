@@ -71,6 +71,9 @@
       "sala de bilhar",
       "sala de jogos"
     ],
+    "blue": [
+      "azul"
+    ],
     "boat": [
       "barco"
     ],
@@ -270,6 +273,9 @@
       "vá para",
       "va para"
     ],
+    "green": [
+      "verde"
+    ],
     "hair": [
       "cabelo",
       "cabelos",
@@ -344,6 +350,12 @@
     "ladder": [
       "escada"
     ],
+    "lamp": [
+      "luminaria",
+      "luminária",
+      "abajur",
+      "abajures"
+    ],
     "lantern": [
       "lanterna"
     ],
@@ -351,6 +363,12 @@
       "esquerda",
       "esquerdo",
       "à esquerda"
+    ],
+    "lightbulb": [
+      "lampada",
+      "lâmpada",
+      "lampadas",
+      "lâmpadas"
     ],
     "listen door": [
       "escutar a porta",
