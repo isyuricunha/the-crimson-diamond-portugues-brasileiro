@@ -79,3 +79,22 @@ were not exercised. No audio changes.
 Open follow-up: olhar dentro gaveta works; olhar dentro da gaveta returns
 "Isso não parece funcionar" despite both aliases existing. Investigate
 multi-word parsing before promising natural-language coverage.
+
+## Follow-up: verified full command input
+
+On the unchanged b275d16 executable, typing each character separately and
+visually checking the complete input before Enter confirmed that
+"olhar dentro da gaveta" works. The earlier rejection was not reproducible;
+the dictionary's native word groups already match look in / drawer.
+No parser patch is needed for this expression. Also verified falar com Kimi,
+the revised FALE and REVISAR notebook lines, and the revisar command with
+the resulting current objectives. The hint footer fits.
+
+A new notebook instruction still used MAP. Corrected to MAPA and adjusted
+the two adjacent lines to fit. Static review also found four related
+fingerprint command hints; updated to COMPARAR DIGITAIS after checking that
+both aliases resolve to the native compare / fingerprints groups.
+The later investigation state was not reached, so the fingerprint command
+is statically verified, not yet gameplay verified. SIZE CHECK remains
+in English in two hints: the native script expects size then check, and
+a natural reversed Portuguese phrase needs a separately tested solution.
