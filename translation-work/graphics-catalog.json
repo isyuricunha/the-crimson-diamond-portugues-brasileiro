@@ -143,6 +143,102 @@
       "context": "handwritten letter greeting; remaining strokes are not legible text"
     },
     {
+      "id": "acsprset.spr#sprite:7602",
+      "sprite": 7602,
+      "size": [
+        53,
+        11
+      ],
+      "EN": "Inventory",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "gameplay top bar; GUI button bInventory; normal state"
+    },
+    {
+      "id": "acsprset.spr#sprite:7604",
+      "sprite": 7604,
+      "size": [
+        52,
+        11
+      ],
+      "EN": "Notebook",
+      "PTBR": "",
+      "evidence": "gameplay",
+      "context": "gameplay top bar; GUI button bNotebook; normal state"
+    },
+    {
+      "id": "acsprset.spr#sprite:7606",
+      "sprite": 7606,
+      "size": [
+        57,
+        10
+      ],
+      "EN": "Save Game",
+      "PTBR": "",
+      "evidence": "gameplay",
+      "context": "gameplay top bar; GUI button bStatusSave; normal state"
+    },
+    {
+      "id": "acsprset.spr#sprite:7607",
+      "sprite": 7607,
+      "size": [
+        58,
+        11
+      ],
+      "EN": "Load Game",
+      "PTBR": "",
+      "evidence": "gameplay",
+      "context": "gameplay top bar; GUI button bStatusRestore; normal state"
+    },
+    {
+      "id": "acsprset.spr#sprite:7608",
+      "sprite": 7608,
+      "size": [
+        53,
+        11
+      ],
+      "EN": "Inventory",
+      "PTBR": "",
+      "evidence": "gameplay",
+      "context": "gameplay top bar; GUI button bInventory; mouseover state"
+    },
+    {
+      "id": "acsprset.spr#sprite:7609",
+      "sprite": 7609,
+      "size": [
+        58,
+        11
+      ],
+      "EN": "Load Game",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "gameplay top bar; GUI button bStatusRestore; mouseover state"
+    },
+    {
+      "id": "acsprset.spr#sprite:7611",
+      "sprite": 7611,
+      "size": [
+        52,
+        11
+      ],
+      "EN": "Notebook",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "gameplay top bar; GUI button bNotebook; mouseover state"
+    },
+    {
+      "id": "acsprset.spr#sprite:7613",
+      "sprite": 7613,
+      "size": [
+        57,
+        10
+      ],
+      "EN": "Save Game",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "gameplay top bar; GUI button bStatusSave; mouseover state"
+    },
+    {
       "id": "acsprset.spr#sprite:7907",
       "sprite": 7907,
       "size": [

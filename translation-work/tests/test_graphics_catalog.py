@@ -20,6 +20,15 @@ class GraphicsCatalogTests(unittest.TestCase):
                          result["observed_in_game"] + result["asset_only"])
         self.assertTrue(any(row["sprite"] == 7907 and "Guest Bedroom 1" in row["EN"]
                             for row in result["entries"]))
+        topbar = {7606: "Save Game", 7613: "Save Game",
+                  7607: "Load Game", 7609: "Load Game",
+                  7602: "Inventory", 7608: "Inventory",
+                  7604: "Notebook", 7611: "Notebook"}
+        by_sprite = {row["sprite"]: row for row in result["entries"]}
+        for sprite, label in topbar.items():
+            self.assertEqual(by_sprite[sprite]["EN"], label)
+            self.assertIn("gameplay top bar", by_sprite[sprite]["context"])
+        self.assertEqual(by_sprite[7608]["evidence"], "gameplay")
         self.assertFalse(result["source_verified"])
 
     def test_duplicate_and_unverified_source_rejected(self):
