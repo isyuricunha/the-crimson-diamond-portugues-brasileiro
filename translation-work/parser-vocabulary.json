@@ -42,6 +42,10 @@
     "an": [
       "por favor"
     ],
+    "armchair": [
+      "poltrona",
+      "poltronas"
+    ],
     "ball": [
       "bola",
       "bola branca"
@@ -61,12 +65,22 @@
       "atrás do",
       "atrás da"
     ],
+    "billiards": [
+      "bilhar",
+      "sinuca",
+      "sala de bilhar",
+      "sala de jogos"
+    ],
     "boat": [
       "barco"
     ],
     "boot": [
       "bota",
       "botas"
+    ],
+    "bottles": [
+      "garrafa",
+      "garrafas"
     ],
     "boudoir": [
       "toucador"
@@ -90,6 +104,13 @@
     ],
     "bucket": [
       "balde"
+    ],
+    "candles": [
+      "vela",
+      "velas",
+      "castical",
+      "castiçal",
+      "casticais"
     ],
     "carpet": [
       "tapete",
@@ -122,11 +143,20 @@
       "comparar",
       "compare"
     ],
+    "conservatory": [
+      "estufa"
+    ],
     "cookie": [
       "biscoito",
       "biscoitos",
       "bolacha",
       "bolachas"
+    ],
+    "counter": [
+      "balcao",
+      "balcão",
+      "balcoes",
+      "balcões"
     ],
     "crystal": [
       "cristal"
@@ -153,12 +183,22 @@
       "cortina",
       "cortinas"
     ],
+    "cushion": [
+      "almofada",
+      "almofadas"
+    ],
+    "decanter": [
+      "garrafa de cristal"
+    ],
     "desk": [
       "escrivaninha"
     ],
     "diamond": [
       "diamante",
       "diamantes"
+    ],
+    "dining room": [
+      "sala de jantar"
     ],
     "door": [
       "porta"
@@ -212,6 +252,11 @@
     "glacial": [
       "glacial",
       "geleira"
+    ],
+    "glass-paned": [
+      "vidro",
+      "vidros",
+      "de vidro"
     ],
     "glasses": [
       "copo",
@@ -287,6 +332,9 @@
     ],
     "key": [
       "chave"
+    ],
+    "kitchen": [
+      "cozinha"
     ],
     "knock": [
       "bater",
@@ -391,6 +439,12 @@
     "notebook": [
       "caderno"
     ],
+    "painting": [
+      "quadro",
+      "quadros",
+      "pintura",
+      "pinturas"
+    ],
     "paper": [
       "papel",
       "papéis",
@@ -410,6 +464,10 @@
       "pessoa",
       "pessoas"
     ],
+    "plants": [
+      "planta",
+      "plantas"
+    ],
     "plate": [
       "prato",
       "pratos",
@@ -420,6 +478,10 @@
       "veneno",
       "arsênico",
       "arsenico"
+    ],
+    "poster": [
+      "cartaz",
+      "cartazes"
     ],
     "report": [
       "relatório",
@@ -487,6 +549,10 @@
       "marca de sapato",
       "marcas de sapato"
     ],
+    "sideboard": [
+      "aparador",
+      "aparadores"
+    ],
     "sink": [
       "pia"
     ],
@@ -516,6 +582,10 @@
     "southwest": [
       "sudoeste"
     ],
+    "stools": [
+      "banqueta",
+      "banquetas"
+    ],
     "stove": [
       "fogão",
       "fogao"
@@ -524,6 +594,15 @@
       "placa de traço",
       "placa de traco",
       "placa de risco"
+    ],
+    "table": [
+      "mesa",
+      "mesas",
+      "mesa de jantar"
+    ],
+    "tablecloth": [
+      "toalha de mesa",
+      "toalhas de mesa"
     ],
     "tackle box": [
       "caixa de pesca",
@@ -598,6 +677,10 @@
     ],
     "west": [
       "oeste"
+    ],
+    "whisky": [
+      "uisque",
+      "uísque"
     ],
     "whistle": [
       "apito",

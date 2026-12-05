@@ -111,3 +111,9 @@ ir para o norte, andar ao sul e caminhar para leste, mapeados aos
 comandos nativos WW. Também aceita abrir/fechar a porta do lavabo
 ou do banheiro. A lista não intercepta frases de deslocamento ou
 perguntas arbitrárias; os demais comandos seguem ao parser nativo.
+
+A lista inclui também 16 variantes de abrir/fechar porta(s) de vidro,
+com e sem artigo, preservando a ordem e o grupo nativos de glass-paned.
+Os aliases de objetos da hospedaria distinguem vidro de copo, toalha de
+mesa de toalha de banho e garrafa de cristal de garrafa comum. A validação
+do dicionário não substitui testes dos comandos em cada sala.

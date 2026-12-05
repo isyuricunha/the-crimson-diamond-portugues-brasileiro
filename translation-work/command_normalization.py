@@ -36,6 +36,13 @@ def command_rules():
         for noun in ("porta","a porta"):
             for room in ("lavabo","banheiro"):
                 rules[f"{verb} {noun} do {room}"] = f"{native} bathroom door"
+    # Portuguese noun/adjective order differs from the native glass-door phrase.
+    # Match only the complete known command; other uses of vidro stay untouched.
+    for verb, native in (("abrir","open"),("abra","open"),
+                         ("fechar","close"),("feche","close")):
+        for noun, target in (("porta","door"),("a porta","door"),
+                             ("portas","doors"),("as portas","doors")):
+            rules[f"{verb} {noun} de vidro"] = f"{native} glass-paned {target}"
     return rules
 
 

@@ -72,6 +72,51 @@ class ParserVocabularyTests(unittest.TestCase):
         self.assertNotEqual(mapped.get("pa"), "trowel")
         self.assertNotEqual(mapped.get("recolher"), "lift")
 
+    def test_lodge_room_aliases_keep_glass_and_drinking_glass_separate(self):
+        import json
+        from parser_vocab import aliases
+        profile = json.loads((Path(__file__).resolve().parents[1]
+                              / "parser-vocabulary.json").read_text(encoding="utf-8"))
+        mapped = dict(aliases(profile))
+        expected = {"garrafas": "bottles", "banquetas": "stools",
+                    "quadro": "painting", "balcao": "counter",
+                    "balc\u00e3o": "counter", "poltrona": "armchair",
+                    "vidro": "glass-paned", "de vidro": "glass-paned",
+                    "copo": "glasses", "cartaz": "poster",
+                    "bilhar": "billiards", "sala de jantar": "dining room",
+                    "cozinha": "kitchen", "estufa": "conservatory",
+                    "almofada": "cushion"}
+        for alias, target in expected.items():
+            self.assertEqual(mapped[alias], target)
+        fixture_data = fixture([(target, i + 1) for i, target in
+                                enumerate(("glass-paned", "glasses"))])
+        subset = {"synonyms": {target: profile["synonyms"][target]
+                               for target in ("glass-paned", "glasses")},
+                  "verbs_with_articles": {}}
+        words, _, _ = read_words(add_words(fixture_data, subset))
+        self.assertEqual(words["vidro"], words["glass-paned"])
+        self.assertEqual(words["copo"], words["glasses"])
+        self.assertNotEqual(words["vidro"], words["copo"])
+
+    def test_dining_room_aliases_preserve_distinct_objects(self):
+        import json
+        profile = json.loads((Path(__file__).resolve().parents[1]
+                              / "parser-vocabulary.json").read_text(encoding="utf-8"))
+        targets = ("table", "tablecloth", "towel", "candles", "plants",
+                   "sideboard", "decanter", "whisky", "bottles")
+        subset = {"synonyms": {t: profile["synonyms"][t] for t in targets},
+                  "verbs_with_articles": {}}
+        words, _, _ = read_words(add_words(fixture([(t, i + 1)
+                             for i, t in enumerate(targets)]), subset))
+        for pt, en in {"mesa": "table", "toalha de mesa": "tablecloth",
+                       "toalha": "towel", "velas": "candles", "casticais": "candles",
+                       "plantas": "plants", "aparador": "sideboard",
+                       "garrafa de cristal": "decanter", "garrafa": "bottles",
+                       "uisque": "whisky"}.items():
+            self.assertEqual(words[pt], words[en])
+        self.assertNotEqual(words["toalha"], words["toalha de mesa"])
+        self.assertNotEqual(words["garrafa"], words["garrafa de cristal"])
+
     def test_collision_does_not_replace_original_word(self):
         original = fixture([("cupboard", 10), ("door", 11), ("armário", 11)])
         with self.assertRaises(ValueError):

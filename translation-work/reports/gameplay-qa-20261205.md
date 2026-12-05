@@ -216,3 +216,52 @@ No original save was overwritten; no audio or new sprite changes.
 All archive assets outside game28.dta and original script metadata were
 verified unchanged. The full game and every grammatical variant have
 not been exercised in gameplay.
+
+## Follow-up: bar, billiards, parlor and dining room
+
+Baseline 8b745c0 (v1.0.8). Two consecutive QA rounds on Windows,
+including manual gameplay, English control commands, binary inspection,
+candidate builds and retests. Not a continuous timed playthrough.
+
+| Previously failing Portuguese input | Verified candidate result |
+| --- | --- |
+| olhar garrafas | Native bottle description |
+| olhar banquetas | Native stool description |
+| olhar quadro | Native painting description |
+| olhar balcao | Native counter description |
+| olhar poltrona | Native armchair description |
+| abrir as portas de vidro | Native distance prompt; opens when near door |
+| olhar velas | Localized candle description |
+| olhar mesa | Localized table description |
+| olhar toalha de mesa | Localized tablecloth description |
+| olhar plantas | Localized plant description |
+| olhar aparador | Localized sideboard description |
+| olhar casticais | Localized candlestick description |
+
+Also verified fechar as portas de vidro, abrir a porta de vidro,
+olhar copos, olhar tacos, olhar garrafa de cristal and olhar uisque.
+Movement and listening at a door worked; observed localized conversation,
+notebook notification and autosave feedback. The bar corridor right
+door opened, closed and reopened. This does not resolve the earlier
+right-door anomaly in a different room.
+
+Direct inspection of the published executable counts 3,848 dictionary
+records (correcting the previously reported 3,773). Added 28 lodge
+aliases and 17 dining aliases, preserving all 3,848 existing records:
+3,893 total. Added 16 exact glass-door normalizations (176 total).
+Use native glass-paned rather than ambiguous glass, and preserve the
+separate groups for towel/tablecloth and bottles/decanter. Generic
+mesa uses the first native table group, verified in the dining room;
+other contexts of table are not exhaustively tested.
+
+Reconstructed the existing 160-rule script from verified ancestor
+449f6da and proved byte equality with the current game28.dta before
+adding the new rules. Archive members outside game28.dta were unchanged.
+The final dining update changed only dictionary records. Rebuilt the
+launcher and reconstructed the executable from the original and patch,
+checking its SHA-256. Full Windows regression suite: 49/49, 117.151s.
+The TRA, 30 localized graphics and audio assets are unchanged.
+
+Used isolated save directories, including qa vidro and qa jantar.
+No manual rewrite of the original saves. Later chapters, dynamic
+autosave labels and the full set of gameplay variants remain open.

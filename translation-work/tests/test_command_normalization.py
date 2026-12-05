@@ -11,7 +11,7 @@ from crimson_ags import ARG_COUNTS
 class CommandNormalizationTests(unittest.TestCase):
     def test_rule_scope(self):
         rules = command_rules()
-        self.assertEqual(len(rules), 160)
+        self.assertEqual(len(rules), 176)
         self.assertEqual(rules["abrir a porta oeste"], "open west door")
         self.assertEqual(rules["fechar a porta da esquerda"], "close left door")
         self.assertEqual(rules["abrir a porta da direita"], "open right door")
@@ -21,6 +21,9 @@ class CommandNormalizationTests(unittest.TestCase):
         self.assertEqual(rules["andar para leste"], "ww east")
         self.assertEqual(rules["va para o oeste"], "ww west")
         self.assertEqual(rules["abrir a porta do lavabo"], "open bathroom door")
+        self.assertEqual(rules["abrir as portas de vidro"], "open glass-paned doors")
+        self.assertEqual(rules["feche a porta de vidro"], "close glass-paned door")
+        self.assertNotIn("olhar vidro", rules)
         self.assertNotIn("ir para o quarto", rules)
         self.assertNotIn("abrir a porta", rules)
         self.assertNotIn("open west door", rules)
