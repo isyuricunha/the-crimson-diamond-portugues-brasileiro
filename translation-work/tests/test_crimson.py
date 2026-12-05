@@ -9,7 +9,7 @@ from hashlib import sha256
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from build import build, verify
-from catalog import SOURCE, SOURCE_BUILD, dialogue_context
+from catalog import SOURCE, SOURCE_BUILD, dialogue_context, translation_catalog
 from crimson_ags import PATCH, Script, archive, decode_tra, display_literals, encode_tra, game_header, scripts, room_blocks, room_names
 from native_fixture import fixture
 from sources import installation, update
@@ -67,6 +67,16 @@ class NativeTests(unittest.TestCase):
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_translation_catalog_adds_one_editable_row_per_new_key(self):
+        baseline = [{"key": "one", "EN": "Known"}, {"key": "two", "EN": "Known"}]
+        extra = [{"key": "three", "EN": "New"}, {"key": "four", "EN": "New"}]
+        with patch("catalog.from_installation", side_effect=[
+            canonical_json({"records": baseline}),
+            canonical_json({"records": [*baseline, *extra]}),
+        ]):
+            saved = json.loads(translation_catalog(b"fixture"))
+        self.assertEqual(saved["records"], [*baseline, extra[0]])
+
     def test_no_installation_and_multiple_candidates(self):
         with patch("sources.candidates", return_value=iter(())):
             with self.assertRaisesRegex(ValueError, "--game-root"):

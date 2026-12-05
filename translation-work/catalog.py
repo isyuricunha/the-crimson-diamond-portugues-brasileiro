@@ -102,6 +102,18 @@ def from_installation(data, *, include_wrappers=False):
     })
 
 
+def translation_catalog(data):
+    """Extend the existing catalog with one editable row per newly discovered TRA key."""
+    baseline = read_json(from_installation(data))
+    audited = read_json(from_installation(data, include_wrappers=True))
+    known = {row["EN"] for row in baseline["records"]}
+    for row in audited["records"]:
+        if row["EN"] not in known:
+            known.add(row["EN"])
+            baseline["records"].append(row)
+    return canonical_json(baseline)
+
+
 def inventory(source):
     catalog = read_json(source)
     if not isinstance(catalog, dict) or catalog.get("schema") != 1 or catalog.get("source_build") != SOURCE_BUILD:

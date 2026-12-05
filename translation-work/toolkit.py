@@ -178,6 +178,9 @@ def main(argv=None, root=ROOT):
     commands.add_parser("build")
     commands.add_parser("verify-output")
     commands.add_parser("verify-release")
+    pending = commands.add_parser("pending")
+    pending.add_argument("--category")
+    pending.add_argument("--limit", type=int)
     for name in ("audit-display", "release-coverage"):
         audit = commands.add_parser(name)
         audit.add_argument("--game-root", type=Path)
@@ -196,6 +199,15 @@ def main(argv=None, root=ROOT):
     try:
         if args.command in {"check", "status", "resume"}:
             result = status(root, check_sources=args.command == "check")
+        elif args.command == "pending":
+            if args.limit is not None and args.limit < 1:
+                raise ValueError("--limit precisa ser maior que zero")
+            _, records, _, _ = load(root)
+            rows = [row for row in records if not row["PTBR"]]
+            counts = Counter(row["category"] for row in rows)
+            selected = [row for row in rows if not args.category or row["category"] == args.category]
+            result = {"pending": len(rows), "by_category": dict(counts),
+                      "selected": len(selected), "entries": selected[:args.limit]}
         elif args.command in {"extract", "sync", "update-sources"}:
             from sources import run
             result = run(root, args, load)

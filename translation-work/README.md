@@ -1,6 +1,6 @@
 # Área de localização
 
-**Projeto** The Crimson Diamond 1.10v6, build 24742677 para Windows, AGS 3.6.1.25. A primeira extração cobre as strings recuperadas por regras verificadas. Consulte [formato e limites](docs/formato-localizacao.md).
+**Projeto** The Crimson Diamond 1.10v6, build 24742677 para Windows, AGS 3.6.1.25. O catálogo inclui as chamadas de exibição e anotações reconhecidas pela auditoria. Consulte [formato e limites](docs/formato-localizacao.md).
 
 ## Preparação e handoff
 
@@ -29,6 +29,7 @@ Todos aceitam a execução a partir de outro diretório se o caminho para o scri
 | `sync --source-file "caminho/crimson-english.json"` | Usa um catálogo extraído de outra localização. `--source-root` aceita sua pasta. |
 | `diff` | Exibe o último relatório de uma atualização aceita. Com `--source-file` ou `--source-root`, pré-visualiza uma comparação sem gravar. |
 | `status` e `resume` | Contam pendências e mostram o próximo grupo de IDs. |
+| `pending` | Lista IDs, textos em inglês e contexto dos lotes do clone, com contagem por categoria. Exemplo: `pending --category dialogue --limit 20`. |
 | `check` | Confere dados, fonte vigente, snapshot e estrutura de entradas, inclusive em projetos parciais. |
 | `apply caminho/payload.json` | Aceita propostas manuais nos IDs indicados. `--replace` é explícito para revisar uma tradução existente. |
 | `build` | Gera `PTBR/PTBR.tra` e o recibo externo somente com todas as entradas prontas. |

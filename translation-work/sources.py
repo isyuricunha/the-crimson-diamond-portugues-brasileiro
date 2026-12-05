@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import zlib
 
-from catalog import SOURCE, SOURCE_BUILD, DEPLOYMENT, PRISTINE, EXE, from_installation, inventory
+from catalog import SOURCE, SOURCE_BUILD, DEPLOYMENT, PRISTINE, EXE, inventory, translation_catalog
 import transactions as txn
 from workspace import canonical_json, manifest, reconcile, stable_batches, validate_translation
 
@@ -160,7 +160,7 @@ def run(root, args, load, *, compare=False):
         en = root / "EN"
         if args.command == "update-sources" or game or (args.command == "extract" and not supplied and not en.exists()):
             path, data = installation(game)
-            report = update(root, from_installation(data), current, args.batch_size, args.dry_run)
+            report = update(root, translation_catalog(data), current, args.batch_size, args.dry_run)
             report["installation"] = str(path.parent)
             return report
         files = getattr(args, "source_file", None)
