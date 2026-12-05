@@ -49,6 +49,25 @@ class ParserVocabularyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             add_words(fixture([("size", 638), ("check", 11), ("other", 10000)]), profile)
 
+    def test_progression_vocabulary_keeps_essential_native_targets(self):
+        import json
+        profile = json.loads((Path(__file__).resolve().parents[1]
+                              / "parser-vocabulary.json").read_text(encoding="utf-8"))
+        expected = {"guarda-roupa": "wardrobe", "guarda roupa": "wardrobe",
+                    "criado-mudo": "nightstand", "pá": "trowel",
+                    "martelo": "hammer", "amostra": "sample",
+                    "copo": "glasses", "papel mata-moscas": "fly paper",
+                    "rocha": "rocks", "esquerda": "left", "direita": "right",
+                    "esfregar": "rub", "destrancar": "unlock"}
+        from parser_vocab import aliases
+        mapped = {}
+        for alias, target in aliases(profile):
+            mapped[alias] = target
+        for alias, target in expected.items():
+            self.assertEqual(mapped[alias], target)
+        self.assertNotEqual(mapped.get("pa"), "trowel")
+        self.assertNotEqual(mapped.get("recolher"), "lift")
+
     def test_collision_does_not_replace_original_word(self):
         original = fixture([("cupboard", 10), ("door", 11), ("armário", 11)])
         with self.assertRaises(ValueError):

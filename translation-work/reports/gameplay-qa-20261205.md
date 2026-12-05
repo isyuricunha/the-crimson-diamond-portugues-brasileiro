@@ -122,3 +122,38 @@ a natural reversed Portuguese phrase needs a separately tested solution.
   Kept unchanged for now because it is a persisted internal save name;
   investigate safe display-only localization separately.
 - No audio changes. Full game playthrough remains unverified.
+
+## Follow-up: progression vocabulary and complete regression gate
+
+The exact published 888429f revision passed all 44 tests in 32.502 seconds
+on Linux (CPython 3.14.4), including 500 CLI apply operations. The Windows
+timeout was not a demonstrated test failure. Release CI now requires the
+whole suite, not just test_release.py.
+
+Audited representative progression objects and verbs across the chapter
+walkthrough against the original native dictionary. Added 313 aliases
+covering furniture, directions, kitchen utensils, fieldwork, samples,
+fingerprint equipment, and common actions. Existing 3,443 dictionary
+entries were preserved; unrelated assets including all 30 localized
+sprites are byte-identical. Ambiguous original terms (e.g. satchel)
+were not guessed. Existing pa and recolher groups were preserved;
+pá and levantar are distinct alternatives.
+
+Gameplay on the new candidate: loaded the existing Chapter 1 autosave,
+crossed the upstairs hall using ww w after opening the west door, entered
+the master bedroom, opened the wardrobe with abrir guarda-roupa and
+examined its contents with olhar dentro do guarda roupa. The response
+displayed the localized wardrobe description. Also observed the translated
+opening credit behind the Windows firewall dialog; access was not granted.
+No original save files were edited manually.
+
+Remaining: native Said patterns may require English word order. For
+example, abrir porta oeste returned a generic refusal, whereas abrir
+oeste porta reached the door handler. Near-door abrir a porta and the
+original shortcuts remain supported. Later chapters require gameplay
+verification of their investigation actions; an alias match does not
+prove an entire puzzle works. Autosave names are constructed dynamically
+and persisted; scripts use the !: marker and manipulate the save list.
+Do not rewrite old save descriptions or alter internal identifiers
+without verifying save selection and autosave detection. Full playthrough
+and audio are not covered by this round.

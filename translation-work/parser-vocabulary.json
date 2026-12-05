@@ -26,8 +26,28 @@
       "a respeito da",
       "a respeito do"
     ],
+    "adhesive plaster": [
+      "esparadrapo",
+      "curativo adesivo"
+    ],
+    "almonds": [
+      "amêndoa",
+      "amendoa",
+      "amêndoas",
+      "amendoas"
+    ],
+    "ampoule": [
+      "ampola"
+    ],
     "an": [
       "por favor"
+    ],
+    "ball": [
+      "bola",
+      "bola branca"
+    ],
+    "bathroom": [
+      "banheiro"
     ],
     "behind": [
       "atras",
@@ -39,13 +59,79 @@
       "atrás do",
       "atrás da"
     ],
+    "boat": [
+      "barco"
+    ],
+    "boot": [
+      "bota",
+      "botas"
+    ],
+    "boudoir": [
+      "toucador"
+    ],
+    "bowl": [
+      "tigela",
+      "cumbuca"
+    ],
     "brochure": [
       "folheto",
       "panfleto"
     ],
+    "brooch": [
+      "broche",
+      "broche de rubi",
+      "rubi"
+    ],
+    "broth": [
+      "caldo",
+      "sopa"
+    ],
+    "bucket": [
+      "balde"
+    ],
+    "carpet": [
+      "tapete",
+      "carpete"
+    ],
+    "cave": [
+      "caverna",
+      "gruta"
+    ],
+    "chair": [
+      "cadeira"
+    ],
+    "cliff": [
+      "penhasco",
+      "escarpa"
+    ],
+    "closet": [
+      "closet",
+      "vestiário",
+      "vestiario"
+    ],
+    "compact": [
+      "pó",
+      "po",
+      "compacto de pó",
+      "estojo de pó",
+      "estojo de po"
+    ],
     "compare": [
       "comparar",
       "compare"
+    ],
+    "cookie": [
+      "biscoito",
+      "biscoitos",
+      "bolacha",
+      "bolachas"
+    ],
+    "crystal": [
+      "cristal"
+    ],
+    "cue": [
+      "taco",
+      "taco de bilhar"
     ],
     "cupboard": [
       "armario",
@@ -61,6 +147,13 @@
       "chave da vitrine",
       "chave da cristaleira"
     ],
+    "curtain": [
+      "cortina",
+      "cortinas"
+    ],
+    "desk": [
+      "escrivaninha"
+    ],
     "door": [
       "porta"
     ],
@@ -70,12 +163,20 @@
       "gaveta da vitrine",
       "gaveta da cristaleira"
     ],
+    "dresser": [
+      "penteadeira",
+      "cômoda",
+      "comoda"
+    ],
     "east": [
       "leste"
     ],
     "exit": [
       "sair",
       "saia"
+    ],
+    "field kit": [
+      "kit de campo"
     ],
     "fingerprint": [
       "impressao digital",
@@ -87,9 +188,28 @@
       "impressão",
       "impressões digitais"
     ],
+    "fireplace": [
+      "lareira"
+    ],
     "floor": [
       "chao",
       "chão"
+    ],
+    "fly paper": [
+      "papel mata-moscas",
+      "papel pega-moscas",
+      "papel para moscas"
+    ],
+    "garnet": [
+      "granada"
+    ],
+    "glacial": [
+      "glacial",
+      "geleira"
+    ],
+    "glasses": [
+      "copo",
+      "copos"
     ],
     "go": [
       "ir",
@@ -99,6 +219,19 @@
       "vá para",
       "va para"
     ],
+    "hair": [
+      "cabelo",
+      "cabelos",
+      "fio de cabelo"
+    ],
+    "hammer": [
+      "martelo"
+    ],
+    "handle": [
+      "cabo",
+      "alça",
+      "alca"
+    ],
     "hat": [
       "chapeu",
       "chapéu"
@@ -106,6 +239,17 @@
     "help": [
       "ajuda",
       "ajudar"
+    ],
+    "ice": [
+      "gelo"
+    ],
+    "ice pick": [
+      "picador de gelo",
+      "picareta de gelo"
+    ],
+    "icebox": [
+      "geladeira",
+      "refrigerador"
     ],
     "in": [
       "dentro",
@@ -122,6 +266,19 @@
       "inventario",
       "inventário"
     ],
+    "jar": [
+      "frasco",
+      "pote",
+      "vidro de conserva"
+    ],
+    "jewelry box": [
+      "caixa de joias",
+      "porta-joias",
+      "porta joias"
+    ],
+    "kettle": [
+      "chaleira"
+    ],
     "key": [
       "chave"
     ],
@@ -129,6 +286,17 @@
       "bater",
       "bater na",
       "bater no"
+    ],
+    "ladder": [
+      "escada"
+    ],
+    "lantern": [
+      "lanterna"
+    ],
+    "left": [
+      "esquerda",
+      "esquerdo",
+      "à esquerda"
     ],
     "listen door": [
       "escutar a porta",
@@ -185,8 +353,18 @@
     "map": [
       "mapa"
     ],
+    "mug": [
+      "caneca",
+      "canecas"
+    ],
     "newspaper": [
       "jornal"
+    ],
+    "nightstand": [
+      "criado-mudo",
+      "criado mudo",
+      "mesa de cabeceira",
+      "mesinha de cabeceira"
     ],
     "no": [
       "nao",
@@ -203,6 +381,15 @@
     "notebook": [
       "caderno"
     ],
+    "paper": [
+      "papel",
+      "papéis",
+      "papeis"
+    ],
+    "path": [
+      "caminho",
+      "trilha"
+    ],
     "pause": [
       "pausar",
       "pause",
@@ -213,14 +400,63 @@
       "pessoa",
       "pessoas"
     ],
+    "plate": [
+      "prato",
+      "pratos",
+      "louça",
+      "louca"
+    ],
+    "poison": [
+      "veneno",
+      "arsênico",
+      "arsenico"
+    ],
+    "report": [
+      "relatório",
+      "relatorio"
+    ],
     "review": [
       "revisar",
       "objetivos",
       "ver objetivos",
       "ver os objetivos"
     ],
+    "right": [
+      "direita",
+      "direito",
+      "à direita"
+    ],
+    "river": [
+      "rio"
+    ],
+    "robe": [
+      "roupão",
+      "roupao"
+    ],
+    "rocks": [
+      "rocha",
+      "rochas",
+      "pedra",
+      "pedras"
+    ],
     "room": [
       "sala"
+    ],
+    "rope": [
+      "corda",
+      "cordão",
+      "cordao"
+    ],
+    "salt": [
+      "sal",
+      "sal-gema",
+      "sal gema"
+    ],
+    "sample": [
+      "amostra",
+      "amostras",
+      "espécime",
+      "especime"
     ],
     "save": [
       "salvar",
@@ -228,13 +464,30 @@
       "salvar jogo",
       "salvar o jogo"
     ],
+    "screen": [
+      "biombo"
+    ],
     "shoe": [
       "sapato",
       "sapatos"
     ],
+    "shoeprint": [
+      "pegada",
+      "pegadas",
+      "marca de sapato",
+      "marcas de sapato"
+    ],
+    "sink": [
+      "pia"
+    ],
     "size": [
       "tamanho",
       "tamanhos"
+    ],
+    "soot": [
+      "fuligem",
+      "cinzas",
+      "cinza"
     ],
     "south": [
       "sul"
@@ -245,11 +498,49 @@
     "southwest": [
       "sudoeste"
     ],
+    "stove": [
+      "fogão",
+      "fogao"
+    ],
+    "streak plate": [
+      "placa de traço",
+      "placa de traco",
+      "placa de risco"
+    ],
+    "tackle box": [
+      "caixa de pesca",
+      "caixa de ferramentas"
+    ],
     "talk": [
       "bater papo",
       "bater papo com",
       "bater papo com o",
       "bater papo com a"
+    ],
+    "tape": [
+      "fita"
+    ],
+    "tea": [
+      "chá",
+      "cha"
+    ],
+    "tools": [
+      "ferramenta",
+      "ferramentas"
+    ],
+    "tree": [
+      "árvore",
+      "arvore"
+    ],
+    "trowel": [
+      "pá",
+      "pazinha",
+      "pá de jardinagem",
+      "pa de jardinagem"
+    ],
+    "trunk": [
+      "baú",
+      "bau"
     ],
     "tutorial": [
       "tutorial"
@@ -269,8 +560,24 @@
       "ande",
       "caminhar"
     ],
+    "wardrobe": [
+      "guarda-roupa",
+      "guardarroupa",
+      "guarda roupa"
+    ],
+    "wax": [
+      "cera",
+      "cera de vela"
+    ],
     "west": [
       "oeste"
+    ],
+    "whistle": [
+      "apito",
+      "chamador de patos"
+    ],
+    "will": [
+      "testamento"
     ],
     "window": [
       "janela"
@@ -295,9 +602,23 @@
       "questionar a",
       "questionar ao"
     ],
+    "blow": [
+      "soprar",
+      "assoprar"
+    ],
+    "climb": [
+      "subir",
+      "escalar"
+    ],
     "close": [
       "fechar",
       "feche"
+    ],
+    "dig": [
+      "cavar"
+    ],
+    "empty": [
+      "esvaziar"
     ],
     "enter": [
       "entrar",
@@ -316,6 +637,10 @@
       "checar",
       "cheque"
     ],
+    "fill": [
+      "encher",
+      "preencher"
+    ],
     "give": [
       "dar",
       "de",
@@ -323,12 +648,27 @@
       "entregue",
       "dê"
     ],
+    "heat": [
+      "aquecer",
+      "esquentar"
+    ],
+    "hide": [
+      "esconder",
+      "esconder-se",
+      "esconda"
+    ],
+    "lift": [
+      "levantar"
+    ],
     "listen": [
       "escutar",
       "escute",
       "ouvir",
       "ouca",
       "ouça"
+    ],
+    "lock": [
+      "trancar"
     ],
     "look": [
       "olhar",
@@ -342,9 +682,16 @@
       "observar para",
       "observe para"
     ],
+    "move": [
+      "mover"
+    ],
     "open": [
       "abrir",
       "abra"
+    ],
+    "pour": [
+      "derramar",
+      "despejar"
     ],
     "put": [
       "colocar",
@@ -359,6 +706,10 @@
       "tire",
       "remover",
       "remova"
+    ],
+    "rub": [
+      "esfregar",
+      "riscar"
     ],
     "search": [
       "procurar",
@@ -403,6 +754,12 @@
       "conte a",
       "contar ao",
       "conte ao"
+    ],
+    "tie": [
+      "amarrar"
+    ],
+    "unlock": [
+      "destrancar"
     ],
     "use": [
       "usar",

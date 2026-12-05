@@ -47,6 +47,7 @@ class HandoffTests(unittest.TestCase):
         workflow = (ROOT/".github/workflows/release.yml").read_text(encoding="utf-8")
         self.assertIn("'PTBR/**'", workflow)
         self.assertIn("verify-release", workflow)
+        self.assertIn("unittest discover -s translation-work/tests -v", workflow)
         self.assertIn("translation-work/release.py", workflow)
         self.assertIn("contents: write", workflow)
         self.assertNotIn("toolkit.py build", workflow)
