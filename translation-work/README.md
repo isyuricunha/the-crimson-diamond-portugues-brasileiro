@@ -104,3 +104,10 @@ Para manutenção, update_commands.py recebe os executáveis original e
 localizado verificados e estende o delta existente uma única vez.
 A alteração é específica à versão suportada e rejeita um ponto de
 chamada divergente. Não distribua os executáveis integrais.
+
+
+A mesma normalização fechada aceita comandos de deslocamento como
+ir para o norte, andar ao sul e caminhar para leste, mapeados aos
+comandos nativos WW. Também aceita abrir/fechar a porta do lavabo
+ou do banheiro. A lista não intercepta frases de deslocamento ou
+perguntas arbitrárias; os demais comandos seguem ao parser nativo.

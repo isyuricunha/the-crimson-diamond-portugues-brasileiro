@@ -23,6 +23,19 @@ def command_rules():
             for noun in ("porta","a porta"):
                 for form in forms:
                     rules[f"{verb} {noun} {form}"] = f"{native} {target} door"
+    # Exact directional movement: WW, not the ordinary GO word group.
+    # Do not rewrite unrelated "ir para..." commands.
+    for direction, native in (("norte","north"),("sul","south"),
+                              ("leste","east"),("oeste","west")):
+        for verb in ("ir","andar","caminhar","va"):
+            for connector in (" "," para "," para o "," ao "):
+                rules[f"{verb}{connector}{direction}"] = f"ww {native}"
+    # Named door: preserve the native object's word order.
+    for verb, native in (("abrir","open"),("abra","open"),
+                         ("fechar","close"),("feche","close")):
+        for noun in ("porta","a porta"):
+            for room in ("lavabo","banheiro"):
+                rules[f"{verb} {noun} do {room}"] = f"{native} bathroom door"
     return rules
 
 

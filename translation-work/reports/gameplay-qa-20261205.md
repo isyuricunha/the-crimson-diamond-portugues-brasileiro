@@ -183,3 +183,36 @@ exports and sections retain their original positions except the two-word
 jump at the verified input site and appended normalization code/metadata.
 The launcher reconstructed the verified target. No save-file rewrite or
 audio changes. Other word-order patterns and late-game paths remain open.
+
+
+## Follow-up: exploration and conversation QA
+
+Baseline a4c9532; Windows gameplay, 2026-12-05 09:44:25-10:14:28
+(local time): 30m03s elapsed, including inspection and comparative
+command testing. Explored upstairs bedrooms and corridors, ground-floor
+hall, bathroom and parlor; talked to Nessa and Corvus.
+
+| Reproduced input | Baseline result | Updated candidate |
+| --- | --- | --- |
+| ir para o sul | Generic refusal; ww s works | Moved south |
+| abrir a porta do lavabo | Unknown lavabo | Native already-open response |
+| pegar sabonete | Unknown sabonete | Intended refusal to take soap |
+| olhar espelho | Unknown espelho | Localized mirror description |
+| olhar toalha | Unknown toalha | Localized towel description |
+| perguntar sobre diamante | Unknown diamante | Both characters' localized dialogue |
+
+English controls confirmed the intended object/dialogue responses.
+Added 17 dictionary aliases for bathroom, soap, mirror, towel, toilet
+and diamond; all 3,756 previous entries are preserved. Added 64 exact
+directional movement phrases and 16 named bathroom-door phrases to
+the existing 80 normalizations. Movement uses native WW commands, not GO.
+The candidate loaded a newly created separate QA save (qa sala).
+All four directions were exercised in real gameplay. No crashes observed.
+Specific left-drawer commands fail in both languages in room20, where
+the native pattern lacks a directional drawer handler; do not count this
+as a translation defect. The previous right-door response still requires
+a separate baseline comparison. Existing autosave labels remain unchanged.
+No original save was overwritten; no audio or new sprite changes.
+All archive assets outside game28.dta and original script metadata were
+verified unchanged. The full game and every grammatical variant have
+not been exercised in gameplay.

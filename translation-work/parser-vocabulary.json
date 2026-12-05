@@ -47,7 +47,9 @@
       "bola branca"
     ],
     "bathroom": [
-      "banheiro"
+      "banheiro",
+      "lavabo",
+      "lavabos"
     ],
     "behind": [
       "atras",
@@ -153,6 +155,10 @@
     ],
     "desk": [
       "escrivaninha"
+    ],
+    "diamond": [
+      "diamante",
+      "diamantes"
     ],
     "door": [
       "porta"
@@ -353,6 +359,10 @@
     "map": [
       "mapa"
     ],
+    "mirror": [
+      "espelho",
+      "espelhos"
+    ],
     "mug": [
       "caneca",
       "canecas"
@@ -484,6 +494,14 @@
       "tamanho",
       "tamanhos"
     ],
+    "soap": [
+      "sabonete",
+      "sabonetes",
+      "sabao",
+      "sabão",
+      "saboes",
+      "sabões"
+    ],
     "soot": [
       "fuligem",
       "cinzas",
@@ -524,9 +542,18 @@
       "chá",
       "cha"
     ],
+    "toilet": [
+      "vaso sanitário",
+      "vaso sanitario",
+      "privada"
+    ],
     "tools": [
       "ferramenta",
       "ferramentas"
+    ],
+    "towel": [
+      "toalha",
+      "toalhas"
     ],
     "tree": [
       "árvore",

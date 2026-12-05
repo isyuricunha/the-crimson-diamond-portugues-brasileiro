@@ -58,7 +58,11 @@ class ParserVocabularyTests(unittest.TestCase):
                     "martelo": "hammer", "amostra": "sample",
                     "copo": "glasses", "papel mata-moscas": "fly paper",
                     "rocha": "rocks", "esquerda": "left", "direita": "right",
-                    "esfregar": "rub", "destrancar": "unlock"}
+                    "esfregar": "rub", "destrancar": "unlock",
+                    "lavabo": "bathroom", "sabonete": "soap",
+                    "sabão": "soap", "espelho": "mirror",
+                    "toalha": "towel", "vaso sanitário": "toilet",
+                    "diamante": "diamond", "diamantes": "diamond"}
         from parser_vocab import aliases
         mapped = {}
         for alias, target in aliases(profile):
