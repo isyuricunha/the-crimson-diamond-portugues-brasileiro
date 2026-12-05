@@ -56,6 +56,13 @@ class WorkspaceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "marcadores"):
             validate_translation({"id": "a", "EN": "<b>{value}</>", "PTBR": "{value}"})
 
+    def test_starred_spoken_aside_is_text_but_keeps_its_wrapper_and_placeholders(self):
+        row = {"id": "aside", "EN": "*<unless I find %d diamonds!>*"}
+        validate_translation({**row, "PTBR": "*<a menos que eu encontre %d diamantes!>*"})
+        for invalid in ("a menos que eu encontre %d diamantes!", "*<a menos que eu encontre diamantes!>*"):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "marcadores"):
+                validate_translation({**row, "PTBR": invalid})
+
     def test_batch_format(self):
         records = [{"EN": "first\nsecond"} for _ in range(501)]
         result = batches(records, 500)

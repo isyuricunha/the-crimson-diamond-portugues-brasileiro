@@ -7,6 +7,9 @@ import re
 
 BATCH_NAME = re.compile(r"batch-[0-9]{4,}\.jsonl")
 CONTROLS = re.compile(r"\b(?:ENTER|ESC|F[1-9][0-2]?|TAB)\b|https?://[^\s<>]+")
+# The game uses this starred angle-bracket form for a literal spoken aside.
+# It is not an AGS tag. Keep the wrapper while translating its sentence.
+SPOKEN_ASIDE = re.compile(r"\*<([^<>\r\n]+[.!?])>\*")
 TOKEN = re.compile(
     r"</?[A-Za-z][^<>\r\n]*>|</>|\{[A-Za-z0-9_]+(?:[^{}\r\n]*)?\}"
     r"|%(?:[1-9]\d*\$)?[-+ #0]*\d*(?:\.\d+)?[sdifouxXecg]|%%"
@@ -65,7 +68,13 @@ def validate_translation(record):
         raise ValueError(f"PTBR contém apenas espaços ou contém NUL: {record['id']}")
     if len(translation.encode("cp1252")) > 1022:
         raise ValueError(f"texto excede o limite TRA: {record['id']}")
-    old, new = TOKEN.findall(source), TOKEN.findall(translation)
+    token_source, token_translation = source, translation
+    if source_aside := SPOKEN_ASIDE.fullmatch(source):
+        target_aside = SPOKEN_ASIDE.fullmatch(translation)
+        if not target_aside:
+            raise ValueError(f"marcadores de aparte alterados: {record['id']}")
+        token_source, token_translation = source_aside[1], target_aside[1]
+    old, new = TOKEN.findall(token_source), TOKEN.findall(token_translation)
     if old != new or source.count("\n") != translation.count("\n"):
         raise ValueError(f"marcadores, tags ou quebras alterados: {record['id']}")
     if sorted(CONTROLS.findall(source)) != sorted(CONTROLS.findall(translation)):
