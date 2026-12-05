@@ -1,0 +1,106 @@
+"""Exact PT-BR command normalization for the verified AGS GlobalScript.
+
+Append a small bytecode trampoline at the ordinary parser input only.
+No original functions, globals, Said patterns or existing imports move.
+"""
+from struct import pack, unpack_from
+from crimson_ags import script
+
+SITE = 231426
+ORIGINAL = (34,3,39,1,6,3,89,33,3,35,1)
+COMPARE = "String::CompareTo^2"
+
+
+def command_rules():
+    rules = {}
+    for verb, native in (("abrir","open"),("abra","open"),
+                         ("fechar","close"),("feche","close")):
+        for target, forms in (
+            ("west",("oeste","a oeste","do oeste")),
+            ("east",("leste","a leste","do leste")),
+            ("left",("esquerda","da esquerda")),
+            ("right",("direita","da direita"))):
+            for noun in ("porta","a porta"):
+                for form in forms:
+                    rules[f"{verb} {noun} {form}"] = f"{native} {target} door"
+    return rules
+
+
+def trampoline(base, compare_import, string_offset, rules):
+    code, blob, fixes = [], bytearray(), []
+    exits = []
+    def literal(value):
+        address = string_offset + len(blob)
+        blob.extend(value.encode("ascii")+b"\0")
+        fixes.append((base+len(code)+2,3))
+        code.extend((6,3,address))
+    for source, dest in rules.items():
+        # Keep the input on the VM stack while CompareTo consumes AX.
+        code.extend((29,3,6,3,0,34,3))
+        literal(source)
+        code.extend((34,3,30,3,29,3,45,3,39,2))
+        fixes.append((base+len(code)+2,4))
+        code.extend((6,3,compare_import,33,3,35,2))
+        branch = len(code)
+        code.extend((70,0,30,3))
+        literal(dest)
+        code.extend((64,3))
+        exits.append(len(code))
+        code.extend((31,0))
+        code[branch+1] = len(code)-branch-2
+        code.extend((30,3))
+    tail = len(code)
+    for p in exits:
+        code[p+1] = tail-p-2
+    fixes.append((base+len(code)+6,4))
+    code.extend(ORIGINAL)
+    code.extend((31,SITE+len(ORIGINAL)-(base+len(code)+2)))
+    return tuple(code),bytes(blob),fixes
+
+
+def script_edits(data, start):
+    old,end = script(data,start)
+    if old.sections != [("GlobalScript.asc",0)] or old.code[SITE:SITE+len(ORIGINAL)] != ORIGINAL:
+        raise ValueError("unexpected parser call site")
+    if old.imports[89] != "Parser::ParseText^1" or old.fixups.get(SITE+6)!=4:
+        raise ValueError("unexpected parser import")
+    g,c,s = unpack_from("<III",data,start+8)
+    if c!=len(old.code) or COMPARE in old.imports:
+        raise ValueError("unexpected script layout")
+    code_start = start+20+g
+    blob_start = code_start+c*4
+    count_pos = blob_start+s
+    count = unpack_from("<I",data,count_pos)[0]
+    types_pos = count_pos+4
+    offsets_pos = types_pos+count
+    imports_pos = offsets_pos+count*4
+    nimports = unpack_from("<I",data,imports_pos)[0]
+    if nimports!=len(old.imports):
+        raise ValueError("import count mismatch")
+    import_end=imports_pos+4
+    for _ in range(nimports):
+        import_end=data.index(b"\0",import_end)+1
+    code,blob,fixes=trampoline(c,nimports,s,command_rules())
+    edits=[
+        (start+12,start+20,pack("<II",c+len(code),s+len(blob))),
+        (code_start+SITE*4,code_start+(SITE+2)*4,pack("<ii",31,c-SITE-2)),
+        (blob_start,blob_start,pack(f"<{len(code)}i",*code)),
+        (count_pos,count_pos,blob),
+        (count_pos,count_pos+4,pack("<I",count+len(fixes))),
+        (offsets_pos,offsets_pos,bytes(kind for _,kind in fixes)),
+        (imports_pos,imports_pos,pack(f"<{len(fixes)}I",*(pos for pos,_ in fixes))),
+        (imports_pos,imports_pos+4,pack("<I",nimports+1)),
+        (import_end,import_end,COMPARE.encode("ascii")+b"\0"),
+    ]
+    # Use stable ordering for two insertions at a boundary.
+    return edits,end,old
+
+
+def apply_script_edits(data, edits):
+    parts=[]; end=0
+    for a,b,chunk in sorted(edits,key=lambda v:(v[0],v[1])):
+        if not end<=a<=b<=len(data):
+            raise ValueError("overlapping script edits")
+        parts.extend((data[end:a],chunk));end=b
+    parts.append(data[end:])
+    return b"".join(parts)

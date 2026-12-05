@@ -157,3 +157,29 @@ and persisted; scripts use the !: marker and manipulate the save list.
 Do not rewrite old save descriptions or alter internal identifiers
 without verifying save selection and autosave detection. Full playthrough
 and audio are not covered by this round.
+
+## Follow-up: natural directional door commands
+
+The original parser compared word order literally. Added a closed set of
+80 exact, case-insensitive Portuguese command variants, using the engine's
+String.CompareTo function before the ordinary Parser.ParseText call.
+The tutorial/test-answer entry point and all existing Said patterns remain
+unchanged. English commands and nonmatching input pass through unchanged.
+
+Real Windows gameplay on the updated candidate: loaded an existing
+Chapter 1 autosave; abrir a porta opened the bedroom door; abrir a porta
+oeste opened the west door; fechar a porta oeste closed it; open west door
+reopened it; fechar a porta da esquerda closed it again. For the right
+door, abrir a porta da direita and open right door both returned the same
+unexpected "Essa porta ja esta fechada" message. Do not classify this
+as fixed: it also occurs for the English command in the candidate and
+requires separate baseline comparison. The structural test exercises
+all 80 generated rules in three casing variants and unrelated input,
+not a substitute for a complete game playthrough.
+
+The binary comparison preserved the dictionary and every archive asset
+outside game28.dta. Existing GlobalScript instructions, strings, imports,
+exports and sections retain their original positions except the two-word
+jump at the verified input site and appended normalization code/metadata.
+The launcher reconstructed the verified target. No save-file rewrite or
+audio changes. Other word-order patterns and late-game paths remain open.

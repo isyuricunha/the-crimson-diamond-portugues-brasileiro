@@ -91,3 +91,16 @@ somente os recursos afetados. Verifique os hashes dos demais sprites antes
 de atualizar o recibo gráfico. A tela de ajuda usa a fonte nativa AGS;
 os oito quadros do crédito de abertura reutilizam os glifos originais
 para preservar a identidade e a animação.
+
+### Ordem natural de comandos de portas
+
+O módulo command_normalization.py gera uma lista fechada de expressões
+PT-BR para abrir e fechar portas identificadas por oeste, leste, esquerda
+ou direita. A comparação é da frase completa, sem distinção entre
+maiúsculas e minúsculas; não é uma reescrita global de palavras.
+O comando interno continua sendo o original em inglês, sem alteração
+dos padrões Said, dos grupos do dicionário ou dos dados dos saves.
+Para manutenção, update_commands.py recebe os executáveis original e
+localizado verificados e estende o delta existente uma única vez.
+A alteração é específica à versão suportada e rejeita um ponto de
+chamada divergente. Não distribua os executáveis integrais.
