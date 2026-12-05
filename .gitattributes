@@ -1,0 +1,7 @@
+* text=auto eol=lf
+/EN/** -text
+/PTBR/** -text
+*.tra -text
+*.dta -text
+*.crm -text
+*.zlib -text

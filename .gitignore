@@ -1,0 +1,4 @@
+.translation-state/
+__pycache__/
+*.pyc
+PTBR.zip

@@ -1,0 +1,19 @@
+# Formato de localização
+
+O executável Windows reconhecido contém um arquivo CLIB v30 anexado. O importador lê o inventário sem executá-lo. O catálogo deriva de `game28.dta` e salas `room*.crm`. A leitura valida limites, colisões, versão de scripts SCOM, referências de strings/imports e associações da GUI v119 e blocos de sala v33. A geração de TRA usa assinatura, UID e título do jogo, blocos de dicionário e texto, ordenação determinística e verificação de ida e volta. A página de código detectada nos dados é Windows-1252. A codificação de trabalho dos lotes é UTF-8.
+
+## Identidade e cobertura
+
+Um controle usa o nome nativo da GUI e do controle. Nomes de áreas e objetos usam o identificador de script quando disponível. O inventário usa o ID numérico da tabela nativa. Uma ocorrência de script usa recurso, seção, linha compilada, API visível e ocorrência naquela linha. O valor EN exato é a chave efetiva do dicionário em execução. A posição do bytecode serve como localizador, sem ser identidade primária. O AGS usa uma única tradução para a mesma chave EN em todas as ocorrências, portanto o build exige traduções idênticas nesse caso. Os registros repetidos continuam disponíveis para revisão contextual.
+
+Uma mudança no deslocamento de uma ocorrência com âncora estável conserva PTBR. Renumeração do código-fonte ou perda de âncoras em nova edição pode aparecer como remoção e adição. Não reaproveite PTBR por semelhança textual ou posição física quando a ligação for ambígua.
+
+O analisador atual inclui os controles estáticos identificados, diálogos literais e outros argumentos literais passados diretamente às APIs de exibição conhecidas. O catálogo inclui nomes de inventário e nomes de áreas interativas e objetos quando o motor consulta a tradução. Ficam fora comandos do parser, texto de imagens, argumentos calculados cuja procedência não possa ser provada, material do guia externo e partes do jogo sem regra de extração verificada. O menu gráfico anterior em uma cópia experimental utilizava sprites modificados e não compõe o TRA. Não há fonte, executável ou imagem proprietária no ZIP.
+
+## Proteções e revisão gramatical
+
+Conserve a ordem dos marcadores de formatação, tags e quebras de linha. Preserve referências operacionais, URLs e comandos identificados. O compilador limita strings à capacidade do buffer e rejeita caracteres fora do Windows-1252. Valide em jogo se a fonte ativa exibe os glifos usados. Os comandos podem aparecer citados dentro de instruções. A tradução da frase instrucional não muda o vocabulário do parser.
+
+Em diálogo, confira o receptor da chamada de fala, os registros de personagens e o [briefing](briefing-do-jogo.md). Quando o receptor é `player` ou `cEgo`, a edição identifica Nancy. Um módulo chamado `Kimi_mod.asc` situa a interação, porém não define o falante. Falante, interlocutor e referente são gerados separadamente e os papéis sem prova permanecem desconhecidos.
+
+[A referência do formato TRA](https://github.com/adventuregamestudio/ags/blob/v3.6.1.25/Common/game/tra_file.cpp) e [a tabela do bytecode AGS](https://github.com/adventuregamestudio/ags/blob/v3.6.1.25/Engine/script/cc_instance.cpp) esclarecem o caminho de leitura e as regras nativas.

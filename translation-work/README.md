@@ -1,0 +1,63 @@
+# Área de localização
+
+**Projeto** The Crimson Diamond 1.10v6, build 24742677 para Windows, AGS 3.6.1.25. A primeira extração cobre as strings recuperadas por regras verificadas. Consulte [formato e limites](docs/formato-localizacao.md).
+
+## Preparação e handoff
+
+Use CPython 3.10 ou superior. A rotina usa a biblioteca padrão. Não exige Mono, .NET, DLL externa, pacote de sistema ou instalação do jogo para traduzir e compilar um catálogo já importado. O Windows foi usado para desenvolver e testar. A execução em Ubuntu Server 24.04 ARM64 fica pendente do primeiro preflight.
+
+Após clonar ou atualizar pelo Git, execute na máquina ARM64:
+
+```sh
+python3 -B translation-work/toolkit.py doctor
+```
+
+O comando lê os recibos, verifica arquitetura e ambiente, confere as fontes aceitas e executa uma leitura CLIB/SCOM seguida de reconstrução TRA numa fixture sintética em memória. Se falhar, encaminhe o erro exato à manutenção antes de editar os lotes. Em Windows, use `doctor --windows-development`.
+
+Leia o [briefing de jogo](docs/briefing-do-jogo.md), já pesquisado e preparado no desenvolvimento da toolkit, e o [fluxo de tradução](docs/fluxo-de-traducao.md). O tradutor mantém o [glossário](docs/glossario-ptbr.md) e as [diretrizes](docs/diretrizes-de-traducao.md). Esses arquivos recebem decisões linguísticas durante o trabalho.
+
+## Comandos
+
+Todos aceitam a execução a partir de outro diretório se o caminho para o script estiver correto. Os exemplos abaixo partem da raiz do projeto.
+
+| Comando depois de `python -B translation-work/toolkit.py` | Efeito |
+| --- | --- |
+| `extract --game-root "F:/caminho com espaços/jogo"` | Gera a primeira fonte EN e lotes de 500. Use `--batch-size` para alterar o tamanho na extração inicial. |
+| `update-sources --game-root "F:/caminho com espaços/jogo"` | Importa e sincroniza a instalação identificada. Para checar antes, acrescente `--dry-run`. |
+| `update-sources` | Usa `CRIMSON_GAME_ROOT` ou a biblioteca Steam detectada com AppID 1098770. Exige um único executável verificado. |
+| `sync` | Valida e aceita o catálogo candidato que já está em EN. |
+| `sync --source-file "caminho/crimson-english.json"` | Usa um catálogo extraído de outra localização. `--source-root` aceita sua pasta. |
+| `diff` | Exibe o último relatório de uma atualização aceita. Com `--source-file` ou `--source-root`, pré-visualiza uma comparação sem gravar. |
+| `status` e `resume` | Contam pendências e mostram o próximo grupo de IDs. |
+| `check` | Confere dados, fonte vigente, snapshot e estrutura de entradas, inclusive em projetos parciais. |
+| `apply caminho/payload.json` | Aceita propostas manuais nos IDs indicados. `--replace` é explícito para revisar uma tradução existente. |
+| `build` | Gera `PTBR/PTBR.tra` e o recibo externo somente com todas as entradas prontas. |
+| `verify-output` | Confere o estado atual, recibo de build e inventário PTBR sem reconstruir o arquivo. |
+| `recover` e `rollback` | Recuperam uma gravação interrompida ou revertem a última operação de dados. |
+| `gc --dry-run` e `gc` | Mostram ou removem snapshots concluídos que ultrapassam os limites. |
+
+Quando a instalação estiver em outro computador, transfira apenas o catálogo extraído autorizado e execute `sync --source-file`. A autodetecção é local. Uma nova edição com hash desconhecido precisa ser validada e incorporada ao perfil técnico antes da importação. Um executável modificado ou a cópia do teste visual anterior é rejeitado.
+
+## Estado, diffs e recuperação
+
+`EN/crimson-english.json` conserva chaves em inglês e coordenadas do jogo compilado. A versão aceita também é preservada, em forma compactada, em `translation-work/translations/source-catalog.json.zlib`. O catálogo anterior permite recuperar a origem mesmo se EN for substituído antes de `sync`. Alterações de contexto ou texto ficam sem PTBR e mantêm a versão anterior em `translation-work/reports/latest-sync.json`. O campo `to` indica o catálogo a que o relatório se refere. Uma falha de sincronização conserva o último relatório bem-sucedido.
+
+Os comandos de gravação usam trava, preparação no mesmo volume e recibo com hashes das trocas. Uma execução interrompida bloqueia operações até `recover`. Se houver mensagem de edição externa, guarde separadamente a edição e preserve os recibos para revisão. `rollback` restaura a última operação admissível. Para recuperar uma build anterior, use o commit correspondente no Git.
+
+O histórico local guarda até **10 snapshots completos ou 512 MiB**, respeitando o último snapshot recuperável. Ajuste os limites, se necessário, por `CRIMSON_TXN_MAX_COUNT` e `CRIMSON_TXN_MAX_MIB`. Só arquivos alterados são copiados. Uma alteração de tradução em um lote preserva os outros arquivos e seus horários. O espaço mínimo livre inclui as cópias necessárias e 16 MiB de reserva. Rode `gc --dry-run` para consultar a limpeza antes de usar `gc`. O histórico de longo prazo é o Git. Os recibos locais ignorados não acompanham um clone.
+
+## QA e distribuição
+
+```sh
+python -B -m unittest discover -s translation-work/tests -v
+python -B translation-work/toolkit.py check
+python -B translation-work/toolkit.py doctor --windows-development
+```
+
+O único arquivo nativo distribuível deste perfil é o TRA. Use o configurador para ativá-lo na pasta do jogo. Confira em execução a renderização dos glifos, os limites da interface e o contexto dos diálogos. As verificações estruturais não substituem a revisão em jogo.
+
+A publicação usa o conteúdo de PTBR e o recibo de build no mesmo commit. A automação da branch principal publica o primeiro pacote como `v1.0.0` e incrementa a revisão quando os bytes nativos mudam. O download `PTBR.zip` aparece nos anexos de Releases. Pushes de progresso fora de PTBR não publicam. O disparo manual existe para inicializar ou retomar a publicação de uma build completa na branch padrão. A API foi exercitada com simulação local, com execução real pendente de autorização.
+
+O README público usa o link permanente para Releases. Atualize a página pública apenas quando instruções, compatibilidade ou escopo realmente mudarem. Contagens, recibos e resultados de testes pertencem aqui ou nos relatórios técnicos.
+
+A licença pública e a permissão adicional estão nos documentos da raiz. O catálogo registra texto de origem protegido. Confirme a autorização aplicável para a redistribuição do catálogo e de pacotes que carregam essas chaves antes de tornar o material público. A cópia de trabalho não incorpora executáveis, salas, fontes, imagens ou áudio do jogo.
