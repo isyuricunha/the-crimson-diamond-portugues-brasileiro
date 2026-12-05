@@ -35,8 +35,24 @@
       "armario",
       "armário"
     ],
+    "curio cabinet": [
+      "vitrine",
+      "cristaleira",
+      "armário de vidro",
+      "armario de vidro"
+    ],
+    "curio cabinet key": [
+      "chave da vitrine",
+      "chave da cristaleira"
+    ],
     "door": [
       "porta"
+    ],
+    "drawer": [
+      "gaveta",
+      "gavetas",
+      "gaveta da vitrine",
+      "gaveta da cristaleira"
     ],
     "exit": [
       "sair",

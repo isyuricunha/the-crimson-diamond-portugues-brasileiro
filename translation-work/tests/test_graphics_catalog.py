@@ -13,10 +13,10 @@ class GraphicsCatalogTests(unittest.TestCase):
     def test_real_catalog_distinguishes_gameplay_and_asset_evidence(self):
         root = Path(__file__).resolve().parents[2]
         result = graphics_pending(root)
-        self.assertGreaterEqual(result["graphic_assets_pending"], 13)
+        self.assertGreaterEqual(result["graphic_assets_total"], 13)
         self.assertGreaterEqual(result["observed_in_game"], 3)
         self.assertGreaterEqual(result["asset_only"], 10)
-        self.assertEqual(result["graphic_assets_pending"],
+        self.assertEqual(result["graphic_assets_total"],
                          result["observed_in_game"] + result["asset_only"])
         self.assertTrue(any(row["sprite"] == 7907 and "Guest Bedroom 1" in row["EN"]
                             for row in result["entries"]))
@@ -29,6 +29,10 @@ class GraphicsCatalogTests(unittest.TestCase):
             self.assertEqual(by_sprite[sprite]["EN"], label)
             self.assertIn("gameplay top bar", by_sprite[sprite]["context"])
         self.assertEqual(by_sprite[7608]["evidence"], "gameplay")
+        self.assertEqual(result["graphic_assets_applied"], result["graphic_assets_total"])
+        self.assertEqual(result["graphic_assets_pending"], 0)
+        self.assertEqual(result["text_pending"], 0)
+        self.assertGreater(result["localized_gameplay_verified"], 0)
         self.assertFalse(result["source_verified"])
 
     def test_duplicate_and_unverified_source_rejected(self):

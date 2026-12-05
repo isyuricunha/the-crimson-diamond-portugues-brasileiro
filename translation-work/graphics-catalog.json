@@ -18,9 +18,11 @@
         200
       ],
       "EN": "Chapter 1: Introductions",
-      "PTBR": "",
+      "PTBR": "Capítulo 1:\nApresentações",
       "evidence": "gameplay",
-      "context": "chapter or time title card"
+      "context": "chapter or time title card",
+      "applied_sprite_sha256": "5e7f2586eac7619177ee51cecd5fd4a2ac05e018d6cfd5c0ddbe0c097b2b5c8c",
+      "localized_gameplay_verified": true
     },
     {
       "id": "acsprset.spr#sprite:2851",
@@ -30,9 +32,11 @@
         200
       ],
       "EN": "The Next Morning",
-      "PTBR": "",
+      "PTBR": "Na manhã\nseguinte",
       "evidence": "asset_only",
-      "context": "chapter or time title card"
+      "context": "chapter or time title card",
+      "applied_sprite_sha256": "9d917ac583d3f313c3e238c8094aacaad4116b279213118929cc043e3b8f16b3",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:3148",
@@ -42,9 +46,11 @@
         200
       ],
       "EN": "Chapter 2: Investigations",
-      "PTBR": "",
+      "PTBR": "Capítulo 2:\nInvestigações",
       "evidence": "asset_only",
-      "context": "chapter or time title card"
+      "context": "chapter or time title card",
+      "applied_sprite_sha256": "f45d3522637a8881047f21239651e7c9e5826317f56d08b0979a6d598484c0d7",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:4031",
@@ -54,9 +60,11 @@
         200
       ],
       "EN": "Chapter 2: Excursions",
-      "PTBR": "",
+      "PTBR": "Capítulo 2:\nExcursões",
       "evidence": "asset_only",
-      "context": "chapter or time title card"
+      "context": "chapter or time title card",
+      "applied_sprite_sha256": "da6d5bd7bad5d8f3f775110004ae52c1cc32e306a1dcc8606eab6a4981906b26",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:4032",
@@ -66,9 +74,11 @@
         200
       ],
       "EN": "Chapter 3: Investigations",
-      "PTBR": "",
+      "PTBR": "Capítulo 3:\nInvestigações",
       "evidence": "asset_only",
-      "context": "chapter or time title card"
+      "context": "chapter or time title card",
+      "applied_sprite_sha256": "d9e3df5966b88c0316ee9f076a0d6de0337b2e5ad81fbc5d36fa85c73d8c5c94",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:4033",
@@ -78,9 +88,11 @@
         200
       ],
       "EN": "Chapter 4: Tensions",
-      "PTBR": "",
+      "PTBR": "Capítulo 4:\nTensões",
       "evidence": "asset_only",
-      "context": "chapter or time title card"
+      "context": "chapter or time title card",
+      "applied_sprite_sha256": "d81fc8cf1862f808f4110fc1b8a4a3f1d8cd1126e630953c29b876b99b9569cf",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:4841",
@@ -90,9 +102,11 @@
         200
       ],
       "EN": "Chapter 5: Escalations",
-      "PTBR": "",
+      "PTBR": "Capítulo 5:\nEscalada",
       "evidence": "asset_only",
-      "context": "chapter or time title card"
+      "context": "chapter or time title card",
+      "applied_sprite_sha256": "4823d17e63c2007e388563285baf733e7fb83f32306e628ad67bd95418ac160d",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:4875",
@@ -102,9 +116,11 @@
         40
       ],
       "EN": "NOTES",
-      "PTBR": "",
+      "PTBR": "NOTAS",
       "evidence": "gameplay",
-      "context": "inventory notebook icon"
+      "context": "inventory notebook icon",
+      "applied_sprite_sha256": "077230d53ac3a83f104598eda5c7b42ec3b8779f5350a6650cc4e12ec289936d",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:6242",
@@ -114,9 +130,11 @@
         200
       ],
       "EN": "Chapter 6: Confrontations",
-      "PTBR": "",
+      "PTBR": "Capítulo 6:\nConfrontos",
       "evidence": "asset_only",
-      "context": "chapter or time title card"
+      "context": "chapter or time title card",
+      "applied_sprite_sha256": "475076e29e9ec1fade90d6c69638fa836691d216fa7c4ba056226f832b3cac34",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:7340",
@@ -126,9 +144,11 @@
         200
       ],
       "EN": "Chapter 7: Conclusions",
-      "PTBR": "",
+      "PTBR": "Capítulo 7:\nConclusões",
       "evidence": "asset_only",
-      "context": "chapter or time title card"
+      "context": "chapter or time title card",
+      "applied_sprite_sha256": "f7fb8d7ad24fd486bb72bff4a4ef54ce078d0b52283a929fb57b6f1533c5b4dc",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:7353",
@@ -138,9 +158,11 @@
         200
       ],
       "EN": "Dear Nancy",
-      "PTBR": "",
+      "PTBR": "Querida Nancy",
       "evidence": "asset_only",
-      "context": "handwritten letter greeting; remaining strokes are not legible text"
+      "context": "handwritten letter greeting; remaining strokes are not legible text",
+      "applied_sprite_sha256": "e8f457709edb340dafc09276b9a1e60695817c3665381c617f5b8925bb049852",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:7602",
@@ -150,9 +172,11 @@
         11
       ],
       "EN": "Inventory",
-      "PTBR": "",
+      "PTBR": "Inventário",
       "evidence": "asset_only",
-      "context": "gameplay top bar; GUI button bInventory; normal state"
+      "context": "gameplay top bar; GUI button bInventory; normal state",
+      "applied_sprite_sha256": "23088d95764768eaa14e30029031876de4db6d1b14287ee8ef92a69cfb15b4d8",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:7604",
@@ -162,9 +186,11 @@
         11
       ],
       "EN": "Notebook",
-      "PTBR": "",
+      "PTBR": "Caderno",
       "evidence": "gameplay",
-      "context": "gameplay top bar; GUI button bNotebook; normal state"
+      "context": "gameplay top bar; GUI button bNotebook; normal state",
+      "applied_sprite_sha256": "0031b597fe91c462865b266ba3576f6e98e48b70e64241e023ba7176d42a6dc0",
+      "localized_gameplay_verified": true
     },
     {
       "id": "acsprset.spr#sprite:7606",
@@ -174,9 +200,11 @@
         10
       ],
       "EN": "Save Game",
-      "PTBR": "",
+      "PTBR": "Salvar jogo",
       "evidence": "gameplay",
-      "context": "gameplay top bar; GUI button bStatusSave; normal state"
+      "context": "gameplay top bar; GUI button bStatusSave; normal state",
+      "applied_sprite_sha256": "0c5e7e170e6a761c3bb23c6298f9fa8c2eb0833ae7f532fdbf541c08a6037754",
+      "localized_gameplay_verified": true
     },
     {
       "id": "acsprset.spr#sprite:7607",
@@ -186,9 +214,11 @@
         11
       ],
       "EN": "Load Game",
-      "PTBR": "",
+      "PTBR": "Carregar",
       "evidence": "gameplay",
-      "context": "gameplay top bar; GUI button bStatusRestore; normal state"
+      "context": "gameplay top bar; GUI button bStatusRestore; normal state",
+      "applied_sprite_sha256": "23af814bd2346f507fea61c792d16e75e4ab5f31f03598890589af9a61528002",
+      "localized_gameplay_verified": true
     },
     {
       "id": "acsprset.spr#sprite:7608",
@@ -198,9 +228,11 @@
         11
       ],
       "EN": "Inventory",
-      "PTBR": "",
+      "PTBR": "Inventário",
       "evidence": "gameplay",
-      "context": "gameplay top bar; GUI button bInventory; mouseover state"
+      "context": "gameplay top bar; GUI button bInventory; mouseover state",
+      "applied_sprite_sha256": "540c5906d8d2349a3067e5f91850e4153898def71888f86c8bd4fe97026fedfc",
+      "localized_gameplay_verified": true
     },
     {
       "id": "acsprset.spr#sprite:7609",
@@ -210,9 +242,11 @@
         11
       ],
       "EN": "Load Game",
-      "PTBR": "",
+      "PTBR": "Carregar",
       "evidence": "asset_only",
-      "context": "gameplay top bar; GUI button bStatusRestore; mouseover state"
+      "context": "gameplay top bar; GUI button bStatusRestore; mouseover state",
+      "applied_sprite_sha256": "13c2d4de11b56bc48d68037c20b28bdae4cc107b23342e9cdebc7c952e381fa5",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:7611",
@@ -222,9 +256,11 @@
         11
       ],
       "EN": "Notebook",
-      "PTBR": "",
+      "PTBR": "Caderno",
       "evidence": "asset_only",
-      "context": "gameplay top bar; GUI button bNotebook; mouseover state"
+      "context": "gameplay top bar; GUI button bNotebook; mouseover state",
+      "applied_sprite_sha256": "9717f6bb0c5eb015ebfbd1bb64d6e7c8868760b203d1899ecfbe684c51228b10",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:7613",
@@ -234,9 +270,11 @@
         10
       ],
       "EN": "Save Game",
-      "PTBR": "",
+      "PTBR": "Salvar jogo",
       "evidence": "asset_only",
-      "context": "gameplay top bar; GUI button bStatusSave; mouseover state"
+      "context": "gameplay top bar; GUI button bStatusSave; mouseover state",
+      "applied_sprite_sha256": "77615cca898c5d285b583c63751f1e958e30a53163eb831c1f352ab0edbc3910",
+      "localized_gameplay_verified": false
     },
     {
       "id": "acsprset.spr#sprite:7907",
@@ -246,9 +284,11 @@
         200
       ],
       "EN": "Conservatory\nGround Plan\nStudy\nKitchen\nBilliards Room\nDining Room\nCloset\nBar\nPowder Room\nParlour\nFront Door\nMudroom\nInnkeeper's Quarters\nGuest Bedroom 1\nGuest Bedroom 2\nGuest Bedroom 3\nServant's Quarters\nLinen Closet\nBathroom\nSpare Room\nBalcony",
-      "PTBR": "",
+      "PTBR": "Estufa\nPlanta\nbaixa\nEstudo\nCozinha\nSala de\nbilhar\nSala de\njantar\nArmário\nBar\nLavabo\nSalão\nEntrada\nQuarto do\ndono\nHóspede 1\nHóspede 2\nHóspede 3\nQuarto de\nserviço\nRouparia\nBanheiro\nQuarto\nextra\nVaranda\nPorta",
       "evidence": "gameplay",
-      "context": "lodge map brochure; each line is a visible label"
+      "context": "lodge map brochure; each line is a visible label",
+      "applied_sprite_sha256": "29edd33b68f7d3041b24cfbb1e2ad7984edc20276c68df45c458575c6b8bb31e",
+      "localized_gameplay_verified": true
     },
     {
       "id": "acsprset.spr#sprite:7909",
@@ -258,9 +298,13 @@
         200
       ],
       "EN": "Conservatory\nGround Plan\nStudy\nKitchen\nBilliards Room\nDining Room\nCloset\nBar\nPowder Room\nParlour\nFront Door\nMudroom\nInnkeeper's Quarters\nGuest Bedroom 1\nGuest Bedroom 2\nGuest Bedroom 3\nServant's Quarters\nLinen Closet\nBathroom\nSpare Room\nBalcony",
-      "PTBR": "",
+      "PTBR": "Estufa\nPlanta\nbaixa\nEstudo\nCozinha\nSala de\nbilhar\nSala de\njantar\nArmário\nBar\nLavabo\nSalão\nEntrada\nQuarto do\ndono\nHóspede\nHóspede\nHóspede\nQuarto de\nserviço\nRouparia\nBanheiro\nQuarto\nextra\nVaranda",
       "evidence": "asset_only",
-      "context": "lodge map brochure; each line is a visible label"
+      "context": "lodge map brochure; each line is a visible label",
+      "applied_sprite_sha256": "028cb284e27ca281a6f19243f3ed2201fd71b106baa052450d499f3bdb67a480",
+      "localized_gameplay_verified": false
     }
-  ]
+  ],
+  "applied_delta_sha256": "9c0799804fa133cac8c77d95e10a8d41444728b4a299796a7895a8691ab9e2f7",
+  "localized_sha256": "e879b60b10eae6ead046307c6b7a56222c69ba40976491f0b8d6c3c41777917c"
 }

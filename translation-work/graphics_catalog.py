@@ -40,7 +40,25 @@ def graphics_pending(root, original=None):
         resource = archive(original)[doc["resource"]]
         if sha256(resource).hexdigest() != doc["resource_sha256"]:
             raise ValueError("pacote de sprites não reconhecido")
-    return {"graphic_assets_pending": len(rows),
+    applied = 0
+    receipt = doc.get("applied_delta_sha256")
+    if receipt is not None:
+        if not re.fullmatch(r"[0-9a-f]{64}", receipt) or not re.fullmatch(
+                r"[0-9a-f]{64}", doc.get("localized_sha256", "")):
+            raise ValueError("recibo gráfico inválido")
+        delta = safe_path(root, "PTBR/crimson-windows.bsdiff")
+        if delta.is_file() and sha256(delta.read_bytes()).hexdigest() == receipt:
+            for row in rows:
+                if row.get("applied_sprite_sha256") is not None:
+                    if not row["PTBR"] or not re.fullmatch(
+                            r"[0-9a-f]{64}", row["applied_sprite_sha256"]):
+                        raise ValueError("recibo de sprite inválido")
+                    applied += 1
+    return {"graphic_assets_total": len(rows),
+            "graphic_assets_applied": applied,
+            "graphic_assets_pending": len(rows) - applied,
+            "localized_gameplay_verified": sum(
+                row.get("localized_gameplay_verified") is True for row in rows) if applied else 0,
             "text_pending": sum(not row["PTBR"] for row in rows),
             "observed_in_game": sum(row["evidence"] == "gameplay" for row in rows),
             "asset_only": sum(row["evidence"] == "asset_only" for row in rows),

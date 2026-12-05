@@ -62,3 +62,20 @@ No original graphics or screenshots are included in the repository.
 - A conditional literal WTF was found by static extraction, not observed in gameplay.
 - Reading the newspaper, talking to Kimi, obtaining the brochure and walking
   into the corridor worked. No new crash observed.
+
+## Follow-up: localized build verification
+
+All 47 newly extracted text keys translated. The localized executable was
+reconstructed by the Go launcher and compared byte-for-byte with the verified
+candidate. All 21 replacement sprite payloads match the reviewed renders;
+all 2,655 original parser word groups remain unchanged.
+Gameplay confirmed QA-01 (abrir a gaveta), QA-02 (Enter para fechar fits),
+QA-03 (FALE notebook instruction), and QA-04 (Portuguese top bar including
+Inventory hover). Also verified the first chapter title, lodge map, and
+localized drawer description. REVISAR note was corrected in the catalog but
+not separately reproduced in gameplay. Later chapters and other hover states
+were not exercised. No audio changes.
+
+Open follow-up: olhar dentro gaveta works; olhar dentro da gaveta returns
+"Isso não parece funcionar" despite both aliases existing. Investigate
+multi-word parsing before promising natural-language coverage.

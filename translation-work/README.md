@@ -77,5 +77,11 @@ Os textos em gráficos estão em graphics-catalog.json: IDs de sprites,
 dimensões, texto de origem, tradução pendente e evidência de exibição
 em gameplay ou apenas identificação no recurso original.
 A cobertura TRA não representa cobertura gráfica. Preencher PTBR no
-inventário gráfico não aplica o texto ao sprite; a arte ainda precisa ser
-localizada e validada visualmente. Não são distribuídas imagens originais.
+inventário não aplica o texto ao sprite. O recibo gráfico associa o delta
+verificado aos hashes dos pixels BGRA localizados; pending-graphics distingue
+recursos aplicados, pendentes e observados na versão localizada.
+A manutenção usa update_graphics.py com Pillow e bsdiff4, PNGs extraídos
+localmente da build original e fontes instaladas localmente. Execute primeiro
+sem --apply para revisar as prévias, depois com --apply para reconstruir e
+verificar o delta. Nenhuma fonte, PNG original ou executável integral é
+distribuído. Recompile o launcher e regenere os recibos antes de publicar.
