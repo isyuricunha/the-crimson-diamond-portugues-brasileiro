@@ -234,7 +234,16 @@ DISPLAY_ARGUMENTS = {
 }
 
 
-def display_literals(compiled):
+WRAPPED_DISPLAY_ARGUMENTS = {
+    "MyLateDisplay": (0, "messages"), "AddNote": (0, "messages"),
+    **{name: (0, "dialogue") for name in
+       ("NancyHmph", "NancySurprised", "NancyScared", "NancyThinkScared", "NessaEnraged")},
+}
+AUDITED_DISPLAY_ARGUMENTS = DISPLAY_ARGUMENTS | WRAPPED_DISPLAY_ARGUMENTS
+
+
+def display_literals(compiled, *, include_wrappers=False):
+    display = AUDITED_DISPLAY_ARGUMENTS if include_wrappers else DISPLAY_ARGUMENTS
     regs = {}
     args = []
     stack = []
@@ -276,10 +285,13 @@ def display_literals(compiled):
             argc = operands[0]
         elif op == 45:
             obj = regs.get(operands[0])
+        elif op == 64 and include_wrappers:
+            # CREATESTRING converts a literal into a managed AGS String in the same register.
+            pass
         elif op == 33:
             fn = regs.get(operands[0])
-            if fn and fn[0] == "import" and fn[1] in DISPLAY_ARGUMENTS:
-                argument, category = DISPLAY_ARGUMENTS[fn[1]]
+            if fn and fn[0] == "import" and fn[1] in display:
+                argument, category = display[fn[1]]
                 if len(args) > argument and (argc is None or argc > argument):
                     value = args[-1 - argument]
                     if value and value[0] == "string" and value[1].strip():

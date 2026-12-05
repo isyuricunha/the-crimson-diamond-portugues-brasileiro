@@ -18,7 +18,7 @@
 
 1914. Uma notícia sobre um diamante leva Nancy Maple, uma jovem mineralogista, à cidade fantasma de Crimson. No Crimson Lodge, uma conversa ouvida pela metade pode valer tanto quanto uma amostra de rocha. Observe os arredores, confronte versões e tome nota do que cada pessoa conta.
 
-Com gráficos inspirados na paleta EGA e comandos digitados, a aventura de Julia Minamata recompensa a curiosidade. O projeto cobre diálogos, mensagens, itens, nomes de objetos e rótulos de interface carregados pelo sistema de tradução do jogo. O patch para Windows inclui fontes acentuadas, rótulos gráficos do menu e do tutorial e comandos experimentais em português, como `olhar` e `olhar Jack`. Os equivalentes em inglês continuam disponíveis.
+Com gráficos inspirados na paleta EGA e comandos digitados, a aventura de Julia Minamata recompensa a curiosidade. O projeto cobre diálogos, mensagens, itens, nomes de objetos e rótulos de interface carregados pelo sistema de tradução do jogo. O patch para Windows inclui fontes acentuadas, rótulos gráficos do menu e do tutorial e comandos experimentais em português, como `olhar` e `olhar Jack`. Os equivalentes em inglês continuam disponíveis. A tradução está em revisão. Algumas caixas, diálogos e anotações ainda aparecem em inglês.
 
 ## 📦 Download
 

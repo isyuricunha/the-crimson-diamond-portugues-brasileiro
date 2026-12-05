@@ -33,6 +33,7 @@ Todos aceitam a execução a partir de outro diretório se o caminho para o scri
 | `apply caminho/payload.json` | Aceita propostas manuais nos IDs indicados. `--replace` é explícito para revisar uma tradução existente. |
 | `build` | Gera `PTBR/PTBR.tra` e o recibo externo somente com todas as entradas prontas. |
 | `verify-output` | Confere o estado atual, recibo de build e inventário PTBR sem reconstruir o arquivo. |
+| `audit-display --game-root CAMINHO` | Compara as chamadas de exibição diretas e as funções de exibição e anotação conhecidas com o TRA gerado. Lista chaves sem tradução e onde aparecem. |
 | `recover` e `rollback` | Recuperam uma gravação interrompida ou revertem a última operação de dados. |
 | `gc --dry-run` e `gc` | Mostram ou removem snapshots concluídos que ultrapassam os limites. |
 
@@ -56,7 +57,7 @@ python -B translation-work/toolkit.py doctor --windows-development
 
 O único arquivo nativo distribuível deste perfil é o TRA. Use o configurador para ativá-lo na pasta do jogo. Confira em execução a renderização dos glifos, os limites da interface e o contexto dos diálogos. As verificações estruturais não substituem a revisão em jogo.
 
-A publicação usa o conteúdo de PTBR e o recibo de build no mesmo commit. A automação da branch principal publica o primeiro pacote como `v1.0.0` e incrementa a revisão quando qualquer arquivo do pacote muda. A release para Windows inclui `PTBR.tra`, `aplicar-ptbr.py` e o delta `crimson-windows.bsdiff`. O instalador valida os hashes da build original e da cópia localizada. O arquivo `tra-overrides.json` registra 37 adaptações do teste do tutorial e da interface e é validado e aplicado durante a build. Se uma tradução correspondente do catálogo mudar, revise o valor anterior na sobrescrita antes de reconstruir. O download `PTBR.zip` aparece nos anexos de Releases. Pushes de progresso fora de PTBR não publicam. O disparo manual existe para inicializar ou retomar a publicação de uma build completa na branch padrão. A API foi exercitada com simulação local, com execução real pendente de autorização.
+A publicação usa o conteúdo de PTBR e o recibo de build no mesmo commit. A automação da branch principal publica o primeiro pacote como `v1.0.0` e incrementa a revisão quando qualquer arquivo do pacote muda. A release para Windows inclui `PTBR.tra`, `aplicar-ptbr.py` e o delta `crimson-windows.bsdiff`. O instalador valida os hashes da build original e da cópia localizada. O arquivo `tra-overrides.json` registra adaptações do tutorial e da interface e é validado e aplicado durante a build. Se uma tradução correspondente do catálogo mudar, revise o valor anterior na sobrescrita antes de reconstruir. O download `PTBR.zip` aparece nos anexos de Releases. Pushes de progresso fora de PTBR não publicam. O disparo manual existe para inicializar ou retomar a publicação de uma build completa na branch padrão. A API foi exercitada com simulação local, com execução real pendente de autorização.
 
 O README público usa o link permanente para Releases. Atualize a página pública apenas quando instruções, compatibilidade ou escopo realmente mudarem. Contagens, recibos e resultados de testes pertencem aqui ou nos relatórios técnicos.
 

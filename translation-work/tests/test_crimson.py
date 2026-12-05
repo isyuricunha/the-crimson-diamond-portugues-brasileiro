@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from build import build, verify
 from catalog import SOURCE, SOURCE_BUILD, dialogue_context
-from crimson_ags import PATCH, archive, decode_tra, display_literals, encode_tra, game_header, scripts, room_blocks, room_names
+from crimson_ags import PATCH, Script, archive, decode_tra, display_literals, encode_tra, game_header, scripts, room_blocks, room_names
 from native_fixture import fixture
 from sources import installation, update
 from toolkit import apply, load, source_checks
@@ -48,6 +48,15 @@ class NativeTests(unittest.TestCase):
             encode_tra({"Fixture": "é"*1023})
         with self.assertRaises(UnicodeError):
             encode_tra({"Fixture": "日本"})
+
+    def test_audit_finds_managed_string_passed_to_display_wrapper(self):
+        line = "To move Nancy, you can click the 'feet' icon on your target destination."
+        code = (36, 3573, 6, 3, 40, 34, 3, 6, 3, 0, 64, 3, 34, 3,
+                39, 2, 6, 3, 0, 33, 3, 35, 2, 5)
+        program = Script(code, {9: 3, 18: 4}, ["MyLateDisplay"], {}, [("room21.asc", 0)], {9: line})
+        self.assertEqual(list(display_literals(program)), [])
+        unit, = display_literals(program, include_wrappers=True)
+        self.assertEqual(unit[1:5], (3573, "MyLateDisplay", "messages", line))
 
     def test_speaker_does_not_set_referent(self):
         context = dialogue_context(("import", "player"), "fixture.asc")

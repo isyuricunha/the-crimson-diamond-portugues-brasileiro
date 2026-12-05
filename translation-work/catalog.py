@@ -44,7 +44,7 @@ def dialogue_context(actor, section):
             "referent": {"certainty": "unknown"}, "script": section}
 
 
-def from_installation(data):
+def from_installation(data, *, include_wrappers=False):
     digest = sha256(data).hexdigest()
     if digest != PRISTINE:
         raise ValueError(f"executável não reconhecido ({digest}); use uma cópia original verificada da build 24742677")
@@ -81,7 +81,8 @@ def from_installation(data):
                 raise ValueError(f"SCOM sem sessão única em {asset}")
             section = compiled.sections[0][0]
             ordinal = defaultdict(int)
-            for pc, line, api, category, text, actor in display_literals(compiled):
+            visible = display_literals(compiled, include_wrappers=include_wrappers)
+            for pc, line, api, category, text, actor in visible:
                 if len(text.encode("cp1252")) > 1022:
                     raise ValueError(f"string de exibição excede limite TRA em {section}:{line}")
                 scope = (line, api)
