@@ -18,7 +18,7 @@
 
 1914. Uma notícia sobre um diamante leva Nancy Maple, uma jovem mineralogista, à cidade fantasma de Crimson. No Crimson Lodge, uma conversa ouvida pela metade pode valer tanto quanto uma amostra de rocha. Observe os arredores, confronte versões e tome nota do que cada pessoa conta.
 
-Com gráficos inspirados na paleta EGA e comandos digitados, a aventura de Julia Minamata recompensa a curiosidade. O projeto cobre diálogos, mensagens, itens, nomes de objetos e rótulos de interface carregados pelo sistema de tradução do jogo. Os comandos digitados seguem em inglês, assim como os dizeres desenhados nas imagens e o guia externo.
+Com gráficos inspirados na paleta EGA e comandos digitados, a aventura de Julia Minamata recompensa a curiosidade. O projeto cobre diálogos, mensagens, itens, nomes de objetos e rótulos de interface carregados pelo sistema de tradução do jogo. O patch para Windows inclui fontes acentuadas, rótulos gráficos do menu e do tutorial e comandos experimentais em português, como `olhar` e `olhar Jack`. Os equivalentes em inglês continuam disponíveis.
 
 ## 📦 Download
 
@@ -26,14 +26,19 @@ Consulte as [Releases](https://github.com/isyuricunha/the-crimson-diamond-portug
 
 ## Como instalar
 
-1. Feche o jogo. No Steam, clique com o botão direito no jogo e use **Gerenciar → Explorar arquivos locais**. Use a pasta que contém *The Crimson Diamond - Full Game.exe* e *winsetup.exe*.
-2. Guarde uma cópia de `acsetup.cfg` e de qualquer `PTBR.tra` anterior. Extraia o ZIP diretamente na pasta do jogo, deixando `PTBR.tra` ao lado do executável.
-3. Abra `winsetup.exe`, selecione **PTBR** no campo de tradução, salve a configuração e inicie o jogo.
-4. Para atualizar, substitua apenas `PTBR.tra`. Para voltar ao inglês, selecione o idioma padrão no configurador e retire o arquivo da tradução. Você também pode restaurar sua cópia de `acsetup.cfg`.
+1. Feche o jogo. No Steam, use **Gerenciar → Explorar arquivos locais** para encontrar a pasta de `The Crimson Diamond - Full Game.exe`.
+2. Extraia `PTBR.zip` em uma pasta de sua preferência. Com Python 3.10 ou mais recente instalado, abra um terminal nessa pasta e execute:
+
+   ```powershell
+   py -3 aplicar-ptbr.py "C:\pasta do jogo"
+   ```
+
+3. Abra `Jogar PT-BR.cmd` na pasta do jogo. O instalador verifica a versão e cria `The Crimson Diamond - PT-BR.exe` ao lado do original.
+4. Para atualizar uma instalação PT-BR, feche o jogo e repita o comando com `--substituir`. Para jogar em inglês, use o executável original com o idioma padrão selecionado no configurador.
 
 ## Compatibilidade e ajuda
 
-O pacote é preparado para **Windows, versão 1.10v6, build 24742677**. Consulte a versão indicada nas notas antes de instalar. Se o idioma não aparecer, confira se o arquivo foi extraído ao lado do executável, sem uma subpasta adicional. Em caso de texto cortado ou incorreto, envie a versão do jogo, a tela ou cena e, se possível, uma captura.
+O pacote é preparado para **Windows, versão 1.10v6, build 24742677**. Em caso de texto cortado ou incorreto, envie a versão do jogo, a tela ou cena e, se possível, uma captura.
 
 Use as [Issues](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/issues) ou a comunidade [Vai Brasil no Discord](https://discord.gg/uFEwSMwUYb). O [Portal de Traduções](https://traducao.yuricunha.com/) reúne outros projetos. Se quiser apoiar voluntariamente, a chave Pix é `pix@yuricunha.com`.
 

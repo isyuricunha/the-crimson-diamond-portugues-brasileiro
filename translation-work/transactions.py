@@ -49,7 +49,7 @@ def safe_path(root, name):
 def managed(root, name):
     if not (name.startswith(("EN/", "PTBR/", "translation-work/translations/",
                              "translation-work/reports/"))
-            or name == "translation-work/build-manifest.json"):
+            or name in {"translation-work/build-manifest.json", "translation-work/tra-overrides.json"}):
         raise ValueError(f"arquivo fora das áreas gerenciadas: {name}")
     return safe_path(root, name)
 

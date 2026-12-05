@@ -14,7 +14,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from build import verify
+from build import ALLOWED_PACKAGES, WINDOWS_PACKAGE, verify
 from crimson_ags import PATCH
 from toolkit import ROOT, WORK, load, source_checks
 from transactions import managed, read
@@ -107,21 +107,32 @@ def git(root, *args):
 
 
 def package(root, receipt):
-    if set(receipt["output"]) != {PATCH}:
+    if set(receipt["output"]) not in ALLOWED_PACKAGES:
         raise ValueError("inventário de arquivos não autorizado no ZIP")
-    native = read(managed(root, f"PTBR/{PATCH}"))
-    if not native or sha256(native).hexdigest() != receipt["output"][PATCH]:
-        raise ValueError("o arquivo nativo mudou após a verificação")
+    files = {}
+    for name, digest in sorted(receipt["output"].items()):
+        content = read(managed(root, f"PTBR/{name}"))
+        if not content or sha256(content).hexdigest() != digest:
+            raise ValueError(f"arquivo mudou após a verificação: {name}")
+        files[name] = content
     output = BytesIO()
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as zip_file:
-        info = ZipInfo(PATCH, date_time=(1980, 1, 1, 0, 0, 0))
-        info.external_attr = 0o100644 << 16
-        zip_file.writestr(info, native, compress_type=ZIP_DEFLATED)
+        for name, content in files.items():
+            info = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.external_attr = 0o100644 << 16
+            zip_file.writestr(info, content, compress_type=ZIP_DEFLATED)
     data = output.getvalue()
     with ZipFile(BytesIO(data)) as zip_file:
-        if zip_file.namelist() != [PATCH] or zip_file.testzip() or zip_file.read(PATCH) != native:
+        if (zip_file.namelist() != list(files) or zip_file.testzip()
+                or any(zip_file.read(name) != content for name, content in files.items())):
             raise ValueError("ZIP inválido")
     return data
+
+
+def historic_output(root, commit):
+    paths = git(root, "ls-tree", "-r", "--name-only", commit, "--", "PTBR").decode().splitlines()
+    return {path.removeprefix("PTBR/"): sha256(git(root, "show", f"{commit}:{path}")).hexdigest()
+            for path in paths}
 
 
 def historic(root, commit):
@@ -146,20 +157,27 @@ def changes(previous, current):
             for (label, verb), count in sorted(counts.items())]
 
 
-def notes(tag, previous_tag, changelog, version):
+def notes(tag, previous_tag, changelog, version, windows_patch=False):
     summary = "\n".join(changelog or [
         "- Atualização do pacote nativo com os mesmos textos em português."
     ])
     comparison = f"\n\n[Comparar versões]({WEB}/compare/{previous_tag}...{tag})" if previous_tag else ""
+    install = (
+        "Feche o jogo e extraia o ZIP em uma pasta de sua preferência. "
+        "Com Python 3.10 ou mais recente, rode "
+        '`py -3 aplicar-ptbr.py "C:\\pasta do jogo"` na pasta extraída. '
+        "Depois abra `Jogar PT-BR.cmd` na pasta do jogo."
+        if windows_patch else
+        "Feche o jogo e extraia o ZIP na pasta do executável. "
+        f"Deixe `{PATCH}` ao lado do jogo e selecione PTBR no configurador."
+    )
     return (
         f"# The Crimson Diamond em português brasileiro · {tag}\n\n"
         f"## 📦 Download\n\n[Baixar PTBR.zip]({WEB}/releases/download/{tag}/{ASSET}). "
         "O arquivo instalável está em Assets. Os arquivos Source code contêm o projeto.\n\n"
         f"## ✨ O que mudou\n\n{summary}{comparison}\n\n"
         "## 🛠️ Como instalar ou atualizar\n\n"
-        "Feche o jogo e guarde uma cópia do pacote PT-BR anterior, se houver. "
-        "Extraia o ZIP na pasta que contém o executável do jogo. "
-        f"O arquivo deve ficar em `{PATCH}`. Selecione PTBR no configurador do jogo. [Guia completo]({WEB}#como-instalar).\n\n"
+        f"{install} [Guia completo]({WEB}#como-instalar).\n\n"
         f"## 🎮 Compatibilidade\n\nPacote gerado para The Crimson Diamond {version} no Windows. "
         "Confira a versão do seu jogo antes da instalação.\n\n"
         "## 💬 Comunidade e suporte\n\n"
@@ -213,6 +231,7 @@ def publish(root, client, commit, ref):
             raise ValueError("releases estáveis duplicadas")
         stable[version] = release
     previous_tag = previous_sha = None
+    previous_output = {}
     if stable:
         version = max(stable)
         previous = stable[version]
@@ -223,11 +242,10 @@ def publish(root, client, commit, ref):
             raise ValueError("tag da release anterior ausente")
         git(root, "merge-base", "--is-ancestor", previous_sha, commit)
         previous_hashes = NATIVE_RECEIPT.findall(previous.get("body") or "")
-        previous_native = git(root, "show", f"{previous_sha}:PTBR/{PATCH}")
-        previous_hash = sha256(previous_native).hexdigest()
-        if previous_hashes and previous_hashes != [previous_hash]:
+        previous_output = historic_output(root, previous_sha)
+        if previous_hashes and previous_hashes != [previous_output.get(PATCH)]:
             raise ValueError("recibo da release anterior diverge do arquivo na tag")
-        if previous_hash == receipt["output"][PATCH]:
+        if previous_output == receipt["output"]:
             return {"status": "unchanged", "tag": previous_tag}
         major, minor, patch = version
         tag = f"v{major}.{minor}.{patch + 1}"
@@ -240,8 +258,13 @@ def publish(root, client, commit, ref):
     if tag_sha and tag_sha != commit:
         raise ValueError(f"tag aponta para outro commit: {tag}")
     zipped = package(root, receipt)
-    body = notes(tag, previous_tag, changes(historic(root, previous_sha) if previous_sha else {},
-                                            historic(root, commit)), receipt["source_build"]["version"])
+    changelog = changes(historic(root, previous_sha) if previous_sha else {}, historic(root, commit))
+    windows_patch = set(receipt["output"]) == WINDOWS_PACKAGE
+    if windows_patch and previous_output.get("crimson-windows.bsdiff") != receipt["output"]["crimson-windows.bsdiff"]:
+        changelog.append("- Patch Windows com menu, fontes acentuadas, tutorial e comandos em português em teste.")
+    if windows_patch and previous_output and previous_output.get(PATCH) != receipt["output"][PATCH] and not changelog:
+        changelog.append("- Textos da tradução atualizados.")
+    body = notes(tag, previous_tag, changelog, receipt["source_build"]["version"], windows_patch)
     body += f"\n<!-- crimson-tra-sha256: {receipt['output'][PATCH]} -->\n"
     payload = {"tag_name": tag, "target_commitish": commit, "name": f"The Crimson Diamond PT-BR {tag}",
                "body": body, "draft": True, "prerelease": False}

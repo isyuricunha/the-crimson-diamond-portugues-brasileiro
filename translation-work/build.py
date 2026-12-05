@@ -8,6 +8,27 @@ import transactions as txn
 from workspace import canonical_json, fingerprint, immutable
 
 BUILD = "translation-work/build-manifest.json"
+OVERRIDES = "translation-work/tra-overrides.json"
+WINDOWS_FILES = frozenset({"aplicar-ptbr.py", "crimson-windows.bsdiff"})
+NATIVE_FILES = frozenset({PATCH})
+WINDOWS_PACKAGE = NATIVE_FILES | WINDOWS_FILES
+ALLOWED_PACKAGES = (NATIVE_FILES, WINDOWS_PACKAGE)
+
+
+def release_inputs(root, files):
+    overrides = txn.read(txn.managed(root, OVERRIDES))
+    expected_files = WINDOWS_PACKAGE if overrides is not None else NATIVE_FILES
+    required_assets = expected_files - NATIVE_FILES
+    if files.keys() - expected_files or required_assets - files.keys():
+        raise ValueError("PTBR contém arquivos fora do layout de publicação ou está incompleta")
+    return overrides
+
+
+def release_receipt(manifest, records, overrides, output):
+    receipt = {**expected(manifest, records), "output": output}
+    if overrides is not None:
+        receipt["tra_overrides_sha256"] = txn.digest(overrides)
+    return receipt
 
 
 def expected(manifest, records):
@@ -62,14 +83,20 @@ def build(root, load, check_sources):
             if source in entries and entries[source] != localized:
                 raise ValueError(f"traduções diferentes para a mesma chave nativa: {row['id']}")
             entries[source] = localized
+        files = output_files(root)
+        overrides = release_inputs(root, files)
+        observed[OVERRIDES] = txn.digest(overrides)
+        if overrides is not None:
+            for source, override in json.loads(overrides).items():
+                if entries.get(source) != override["previous"]:
+                    raise ValueError(f"texto de origem da sobrescrita mudou: {source!r}")
+                entries[source] = override["text"]
         data = encode_tra(entries)
         if decode_tra(data) != entries:
             raise ValueError("round-trip TRA divergiu")
-        files = output_files(root)
-        if files.keys() - {PATCH}:
-            raise ValueError("PTBR contém arquivos fora do layout de publicação")
+        observed.update({f"PTBR/{name}": digest for name, digest in files.items()})
         observed[f"PTBR/{PATCH}"] = files.get(PATCH)
-        receipt = {**expected(manifest, records), "output": {PATCH: txn.digest(data)}}
+        receipt = release_receipt(manifest, records, overrides, {**files, PATCH: txn.digest(data)})
         txn.commit(root, {f"PTBR/{PATCH}": data, BUILD: canonical_json(receipt)}, observed=observed)
         return receipt
 
@@ -83,7 +110,7 @@ def verify(root, load, check_sources):
         raise ValueError("recibo da build ausente")
     receipt = json.loads(raw)
     output = output_files(root)
-    if (set(output) != {PATCH} or receipt.get("output") != output
-            or receipt != {**expected(manifest, records), "output": output}):
+    overrides = release_inputs(root, output)
+    if PATCH not in output or receipt != release_receipt(manifest, records, overrides, output):
         raise ValueError("a saída PTBR está alterada, incompleta ou desatualizada")
     return receipt

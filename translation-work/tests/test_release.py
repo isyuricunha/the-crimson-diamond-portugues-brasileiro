@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 WORK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WORK))
-from build import expected
+from build import OVERRIDES, WINDOWS_FILES
 from catalog import SOURCE_BUILD
 from sources import update
 from toolkit import apply, load
@@ -28,6 +28,7 @@ class GitHub:
         self.calls = []
         self.head = None
         self.fail_upload = False
+        self.members = {PATCH}
 
     def __call__(self, request):
         parsed = urlsplit(request.full_url)
@@ -73,7 +74,7 @@ class GitHub:
                     self.fail_upload = False
                     return 503, b"{}"
                 with ZipFile(BytesIO(request.data)) as zipped:
-                    assert zipped.namelist() == [PATCH]
+                    assert zipped.namelist() == sorted(self.members)
                 asset = {"name": ASSET, "state": "uploaded", "size": len(request.data),
                          "digest": "sha256:" + sha256(request.data).hexdigest()}
                 payload["assets"].append(asset)
@@ -157,6 +158,20 @@ class ReleaseTests(unittest.TestCase):
         body = notes("v1.0.1", "v1.0.0", [], "1.10v6")
         self.assertIn("mesmos textos", body)
         self.assertIn("PTBR.tra", body)
+
+    def test_release_when_only_windows_package_changes(self):
+        first = self.commit_build(b"original")
+        self.run_publish(first)
+        tra = (self.root / "PTBR" / PATCH).read_bytes()
+        self.write(OVERRIDES, b"{}")
+        for name in WINDOWS_FILES:
+            self.write(f"PTBR/{name}", b"fixture for the Windows package")
+        self.server.members.update(WINDOWS_FILES)
+        second = self.commit_build(b"original")
+        self.assertEqual((self.root / "PTBR" / PATCH).read_bytes(), tra)
+        self.assertEqual(self.run_publish(second)["tag"], "v1.0.1")
+        self.assertIn("Jogar PT-BR.cmd", self.server.releases[2]["body"])
+        self.assertEqual(self.run_publish(second)["status"], "unchanged")
 
     def test_resume_interrupted_draft(self):
         sha = self.commit_build(b"native v1")
