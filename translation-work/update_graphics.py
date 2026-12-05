@@ -49,8 +49,95 @@ def center(im,text,font,box,color,shadow=None):
         im.paste(shadow,(loc[0]+2,loc[1]+2),m)
     im.paste(color,loc,m)
 
+HELP_LINES = [
+    (7,18,280,"Ajuda e atalhos de comandos",""),
+    (7,33,139,"Espaço"," - Repetir comando"),
+    (7,44,139,"ESC ou F1"," - Menu principal"),
+    (7,55,139,"i ou TAB"," - Inventário"),
+    (7,66,139,"n"," - Caderno"),
+    (7,77,139,"l / Ctrl+l"," - Olhar"),
+    (7,88,139,"x / Ctrl+e"," - Examinar"),
+    (7,99,139,"s"," - Procurar"),
+    (7,110,139,"g"," - Pegar"),
+    (7,121,139,"t / Ctrl+t"," - Falar com"),
+    (7,132,139,"a ab / Ctrl+a"," - Perguntar..."),
+    (153,33,310,"o"," - Abrir (o d = abrir porta)"),
+    (153,44,310,"c"," - Fechar (c d = fechar porta)"),
+    (153,55,310,"F5 / Ctrl+s"," - Salvar jogo"),
+    (153,66,310,"F7 / Ctrl+r"," - Carregar jogo"),
+    (153,77,310,"\\ / PAUSAR"," - Pausar"),
+    (153,94,216,"mm"," - Margot"),
+    (153,105,216,"aa"," - Albert"),
+    (153,116,216,"cc"," - Corvus"),
+    (153,127,216,"ss"," - Nessa"),
+    (222,94,310,"nn"," - Nathan"),
+    (222,105,310,"kk"," - Kimi"),
+    (222,116,310,"ee"," - Evan"),
+    (222,127,310,"jj"," - Jack"),
+    (7,150,310,"a ab hospedaria"," = Perguntar sobre a hospedaria"),
+    (7,161,310,"l aa"," = Olhar para Albert"),
+    (7,179,310,"ww + direção"," = Andar (ww e = andar para leste)"),
+]
+
+def render_help(original, font_source):
+    im=original.convert("RGBA")
+    # Preserve the original frame and close button; replace text only.
+    draw=ImageDraw.Draw(im)
+    draw.rectangle((5,14,284,36),fill=(85,85,85,255))
+    draw.rectangle((5,32,314,191),fill=(85,85,85,255))
+    for x,y,right,key,description in HELP_LINES:
+        color=(255,255,255,255) if y==18 else (255,255,85,255)
+        if y==77 and key.endswith(" / PAUSAR"):
+            key=chr(92)+" / PAUSAR"
+        for size in ((16,14,12) if y==18 else (14,12,10)):
+            font_source.seek(0)
+            font=ImageFont.truetype(font_source,size)
+            l,t,r,b=font.getbbox(key+description)
+            if r-l<=right-x and b-t<=(14 if y in (18,179) else 11): break
+        else:
+            raise ValueError(f"help label exceeds available width: {key}")
+        # Use a shared baseline for both colors, and snap to the EGA palette.
+        mask=Image.new("L",(max(1,r-l),max(1,b-t)))
+        drawmask=ImageDraw.Draw(mask)
+        drawmask.text((-l,-t),key,font=font,fill=255)
+        mask=mask.point(lambda value:255 if value>=100 else 0)
+        im.paste(color,(x+l,y),mask)
+        mask=Image.new("L",(max(1,r-l),max(1,b-t)))
+        ImageDraw.Draw(mask).text((font.getlength(key)-l,-t),description,font=font,fill=255)
+        im.paste((255,255,255,255),(x+l,y),mask.point(lambda v:255 if v>=100 else 0))
+    return im
+
+INTRO_FRAMES = {i: ("apresenta"[:i-6116] if i<6124 else "apresenta")
+                for i in range(6117,6125)}
+
+
+def render_intro(n, original):
+    # Glyph bounds of the original 320x200 type-on animation. Each prefix
+    # uses only letters already present in that original frame. Preserve
+    # the creator's name exactly and reuse original pixel glyphs.
+    im=original.convert("RGBA")
+    boxes={"a":(80,128,100,160), "p":(7,160,27,192),
+           "r":(30,160,46,192), "e":(49,160,69,192),
+           "s":(72,160,88,192), "n":(115,160,135,192),
+           "t":(138,160,154,192)}
+    glyphs={k:im.crop(box) for k,box in boxes.items()}
+    im.paste(im.getpixel((0,199)),(0,160,320,200))
+    x=7
+    for char in INTRO_FRAMES[n]:
+        glyph=glyphs[char]
+        if glyph.getextrema()[3][1]==0:
+            raise ValueError(f"missing intro glyph {char} in {n}")
+        im.paste(glyph,(x,160))
+        x+=glyph.width+3
+    return im
+
+
 def render(n,original,pixel_font,script_font,map_font):
     im=original.convert("RGBA")
+    if n in INTRO_FRAMES:
+        return render_intro(n,original)
+    if n==3722:
+        return render_help(original,pixel_font)
     if n in TITLES:
         transparent=im.getextrema()[3][0]==0
         im=Image.new("RGBA",im.size,(255,0,255,0) if transparent else (0,0,0,255))
@@ -229,6 +316,7 @@ def main():
     p.add_argument("--preview",required=True,type=Path)
     p.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1])
     p.add_argument("--apply",action="store_true")
+    p.add_argument("--sprite",type=int,action="append",help="Update only these catalogued sprites")
     ns=p.parse_args()
     root=ns.root
     original=ns.original.read_bytes()
@@ -250,11 +338,13 @@ def main():
     ns.preview.mkdir(parents=True,exist_ok=True)
     for row in doc["entries"]:
         n=row["sprite"]
+        if ns.sprite and n not in ns.sprite: continue
         im=Image.open(ns.sprites/f"spr{n:05}.png")
         if list(im.size)!=row["size"]: raise ValueError(f"unexpected dimensions {n}")
-        result=render(n,im,BytesIO(assets["agsfnt5.ttf"]),ns.script_font,ns.map_font)
+        result=render(n,im,BytesIO(assets["agsfnt6.ttf" if n==3722 else "agsfnt5.ttf"]),ns.script_font,ns.map_font)
         result.save(ns.preview/f"pt-{n:05}.png")
         images[n]=result
+    if ns.sprite and set(images)!=set(ns.sprite): raise ValueError("unknown sprite selection")
     if not ns.apply:
         print(f"Rendered {len(images)} previews")
         return

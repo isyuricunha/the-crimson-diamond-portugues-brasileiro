@@ -32,6 +32,23 @@ class ParserVocabularyTests(unittest.TestCase):
         self.assertEqual(result[end:], b"SCOMfixture")
         self.assertEqual(add_words(result, profile), result)
 
+    def test_compound_commands_preserve_original_words_and_are_idempotent(self):
+        original = fixture([("size", 638), ("check", 11), ("look", 11)])
+        profile = {"synonyms": {}, "verbs_with_articles": {},
+                   "compound_commands": [{"original": "size check",
+                                          "aliases": ["verificar tamanhos"],
+                                          "group": 10000}]}
+        result = add_words(original, profile)
+        words, end, _ = read_words(result)
+        self.assertEqual(words["size"], [638])
+        self.assertEqual(words["check"], [11])
+        self.assertEqual(words["size check"], [10000])
+        self.assertEqual(words["verificar tamanhos"], [10000])
+        self.assertEqual(add_words(result, profile), result)
+        self.assertEqual(result[end:], b"SCOMfixture")
+        with self.assertRaises(ValueError):
+            add_words(fixture([("size", 638), ("check", 11), ("other", 10000)]), profile)
+
     def test_collision_does_not_replace_original_word(self):
         original = fixture([("cupboard", 10), ("door", 11), ("armário", 11)])
         with self.assertRaises(ValueError):

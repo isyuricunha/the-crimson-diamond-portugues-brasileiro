@@ -98,3 +98,27 @@ The later investigation state was not reached, so the fingerprint command
 is statically verified, not yet gameplay verified. SIZE CHECK remains
 in English in two hints: the native script expects size then check, and
 a natural reversed Portuguese phrase needs a separately tested solution.
+
+## Follow-up: compound commands and additional graphic localization
+
+- SIZE CHECK and VER TAMANHOS produce the same in-game response in Chapter 1.
+  Added 8 PT-BR compound variants and preserved the original phrase.
+  The late-game shoe-size investigation was not reached.
+- COMPARAR DIGITAIS triggered the correct Portuguese no-fingerprints message.
+  Comparing actual collected evidence still needs later-chapter coverage.
+- Existing Chapter 1 autosave loaded in both updated executables.
+- AJUDA revealed a fully English graphical shortcuts screen, sprite 3722.
+  Localized, viewed in-game from the menu, and close button verified.
+- Added Portuguese lodge/direction aliases. A AB HOSPEDARIA reached the
+  normal pre-conversation guard; later dialogue options remain untested.
+- Intro credit "Julia Minamata presents" occurs in sprites 6117-6124.
+  Localized the 8 animation frames, preserving the creator's name and
+  original glyphs. Verified sprite data and preview; the new executable
+  reached the main menu, but the complete intro animation was not captured.
+- Total 30 catalogued graphics applied. All preexisting sprite payloads
+  and dictionary groups remained identical outside the nine new sprite
+  replacements and 25 dictionary entries.
+- The original autosave label !:Ch1 Start! is visible in the load list.
+  Kept unchanged for now because it is a persisted internal save name;
+  investigate safe display-only localization separately.
+- No audio changes. Full game playthrough remains unverified.

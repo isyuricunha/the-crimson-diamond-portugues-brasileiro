@@ -33,3 +33,10 @@ reconstrói somente o dicionário e a tabela CLIB, preserva os outros recursos e
 o delta contra o original antes de atualizar os artefatos. Em seguida, execute build,
 verify-release e os testes de regressão; recompile e teste o launcher em uma nova cópia.
 Não execute a manutenção sobre a instalação original.
+
+Expressões compostas que exigem inversão de ordem usam compound_commands:
+a frase original e as variantes PT-BR recebem um grupo novo, livre e abaixo
+dos grupos reservados ANYWORD/RESTOFLINE. Não altere grupos de palavras
+originais nem utilize grupos já ocupados. Para SIZE CHECK, o grupo 10000
+aceita VER TAMANHOS, VERIFICAR TAMANHOS, CONFERIR TAMANHOS e CONSULTAR
+TAMANHOS (com ou sem artigo). O padrão Said original foi preservado.

@@ -53,6 +53,20 @@
       "localized_gameplay_verified": false
     },
     {
+      "id": "acsprset.spr#sprite:3722",
+      "sprite": 3722,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Help + Parser shortcuts\nSpacebar — Repeat last parse\nESC or F1 — Main Menu\ni or TAB — Inventory\nn — Notebook\nl (or Ctrl+l) — Look (at)\nx (or Ctrl+e) — Examine\ns — Search\ng — Get/take\nt (Ctrl+t) — Talk to\na ab (or Ctrl+a) — Ask about...\no — Open (o d = Open door)\nc — Close (c d = Close door)\nF5 (or Ctrl+s) — Save game\nF7 (or Ctrl+r) — Restore game\nBackslash (or pause in parser) — Pause\nmm Margot; aa Albert; cc Corvus; ss Nessa; nn Nathan; kk Kimi; ee Evan; jj Jack\nExample: a ab lodge = Ask about lodge\nExample: l aa = Look (at) Albert\nww+compass direction = Walk towards (ww e = Walk east)",
+      "PTBR": "Ajuda e atalhos de comandos\nEspaço - Repetir comando\nESC ou F1 - Menu principal\ni ou TAB - Inventário\nn - Caderno\nl / Ctrl+l - Olhar\nx / Ctrl+e - Examinar\ns - Procurar\ng - Pegar\nt / Ctrl+t - Falar com\na ab / Ctrl+a - Perguntar...\no - Abrir (o d = abrir porta)\nc - Fechar (c d = fechar porta)\nF5 / Ctrl+s - Salvar jogo\nF7 / Ctrl+r - Carregar jogo\n\\ / PAUSAR - Pausar\nmm - Margot\naa - Albert\ncc - Corvus\nss - Nessa\nnn - Nathan\nkk - Kimi\nee - Evan\njj - Jack\na ab hospedaria = Perguntar sobre a hospedaria\nl aa = Olhar para Albert\nww + direção = Andar (ww e = andar para leste)",
+      "evidence": "gameplay",
+      "context": "Full-screen parser help, retaining original shortcut keys and close button",
+      "applied_sprite_sha256": "dd622631ecc4ba5168f8e6d14fbb70ab367d8e16dcb1ccc416bc1725498199f4",
+      "localized_gameplay_verified": true
+    },
+    {
       "id": "acsprset.spr#sprite:4031",
       "sprite": 4031,
       "size": [
@@ -120,6 +134,118 @@
       "evidence": "gameplay",
       "context": "inventory notebook icon",
       "applied_sprite_sha256": "077230d53ac3a83f104598eda5c7b42ec3b8779f5350a6650cc4e12ec289936d",
+      "localized_gameplay_verified": false
+    },
+    {
+      "id": "acsprset.spr#sprite:6117",
+      "sprite": 6117,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Julia Minamata\np",
+      "PTBR": "Julia Minamata\na",
+      "evidence": "asset_only",
+      "context": "Intro credit type-on animation; preserve the original name and frame timing",
+      "applied_sprite_sha256": "e649e0ad4745650391e8fe57159cebf8b5da0c8f9e65cd756d283de476310cb0",
+      "localized_gameplay_verified": false
+    },
+    {
+      "id": "acsprset.spr#sprite:6118",
+      "sprite": 6118,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Julia Minamata\npr",
+      "PTBR": "Julia Minamata\nap",
+      "evidence": "asset_only",
+      "context": "Intro credit type-on animation; preserve the original name and frame timing",
+      "applied_sprite_sha256": "0702c289b91746e41bdd18d2d588efc5166b18a6ecba02573483923dffb776a0",
+      "localized_gameplay_verified": false
+    },
+    {
+      "id": "acsprset.spr#sprite:6119",
+      "sprite": 6119,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Julia Minamata\npre",
+      "PTBR": "Julia Minamata\napr",
+      "evidence": "asset_only",
+      "context": "Intro credit type-on animation; preserve the original name and frame timing",
+      "applied_sprite_sha256": "8d0559c6eaade9afd89272cc8f46b428636119ac3786673419599fc40d31ba9e",
+      "localized_gameplay_verified": false
+    },
+    {
+      "id": "acsprset.spr#sprite:6120",
+      "sprite": 6120,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Julia Minamata\npres",
+      "PTBR": "Julia Minamata\napre",
+      "evidence": "asset_only",
+      "context": "Intro credit type-on animation; preserve the original name and frame timing",
+      "applied_sprite_sha256": "e9774b07eab8009c09202ea1eaa28b4d35ee9976108c6bd0d4f93916cea80e9b",
+      "localized_gameplay_verified": false
+    },
+    {
+      "id": "acsprset.spr#sprite:6121",
+      "sprite": 6121,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Julia Minamata\nprese",
+      "PTBR": "Julia Minamata\napres",
+      "evidence": "asset_only",
+      "context": "Intro credit type-on animation; preserve the original name and frame timing",
+      "applied_sprite_sha256": "8d0c21205b45c1fff728df8fabf5774ff26a3a428d8d3cc5bcf44594ddb1945a",
+      "localized_gameplay_verified": false
+    },
+    {
+      "id": "acsprset.spr#sprite:6122",
+      "sprite": 6122,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Julia Minamata\npresen",
+      "PTBR": "Julia Minamata\naprese",
+      "evidence": "asset_only",
+      "context": "Intro credit type-on animation; preserve the original name and frame timing",
+      "applied_sprite_sha256": "193a95764cef170b3b2c7107c9924e1cc6ceebf20e3f6271461465594dc0b4ea",
+      "localized_gameplay_verified": false
+    },
+    {
+      "id": "acsprset.spr#sprite:6123",
+      "sprite": 6123,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Julia Minamata\npresent",
+      "PTBR": "Julia Minamata\napresen",
+      "evidence": "asset_only",
+      "context": "Intro credit type-on animation; preserve the original name and frame timing",
+      "applied_sprite_sha256": "4e1789f94b8225f4f6ba71401d60712cd2ff9627fc484ecb45ee5b2aa5c5f3e7",
+      "localized_gameplay_verified": false
+    },
+    {
+      "id": "acsprset.spr#sprite:6124",
+      "sprite": 6124,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Julia Minamata\npresents",
+      "PTBR": "Julia Minamata\napresenta",
+      "evidence": "gameplay",
+      "context": "Intro credit type-on animation; preserve the original name and frame timing",
+      "applied_sprite_sha256": "5ed20f9c230bfa68e46591342555c54e71c7201a6e3398a620ac6a0edca593f4",
       "localized_gameplay_verified": false
     },
     {
@@ -305,6 +431,6 @@
       "localized_gameplay_verified": false
     }
   ],
-  "applied_delta_sha256": "9c0799804fa133cac8c77d95e10a8d41444728b4a299796a7895a8691ab9e2f7",
-  "localized_sha256": "e879b60b10eae6ead046307c6b7a56222c69ba40976491f0b8d6c3c41777917c"
+  "applied_delta_sha256": "beca1059d3872a3c9aa013914c8bfc939c77165246646c8ed2aaa6e44ee2da25",
+  "localized_sha256": "8497e88ff7e7733b349ee143b68816a3558192ca38e1c4a6b2e953f14f872f5c"
 }

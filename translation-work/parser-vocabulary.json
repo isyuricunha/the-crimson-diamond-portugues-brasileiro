@@ -1,4 +1,20 @@
 {
+  "compound_commands": [
+    {
+      "aliases": [
+        "verificar tamanhos",
+        "verificar os tamanhos",
+        "conferir tamanhos",
+        "conferir os tamanhos",
+        "ver tamanhos",
+        "ver os tamanhos",
+        "consultar tamanhos",
+        "consultar os tamanhos"
+      ],
+      "group": 10000,
+      "original": "size check"
+    }
+  ],
   "synonyms": {
     "about": [
       "sobre",
@@ -54,6 +70,9 @@
       "gaveta da vitrine",
       "gaveta da cristaleira"
     ],
+    "east": [
+      "leste"
+    ],
     "exit": [
       "sair",
       "saia"
@@ -72,6 +91,14 @@
       "chao",
       "chão"
     ],
+    "go": [
+      "ir",
+      "ir para",
+      "vá",
+      "va",
+      "vá para",
+      "va para"
+    ],
     "hat": [
       "chapeu",
       "chapéu"
@@ -87,6 +114,9 @@
       "dentro da",
       "dentro dos",
       "dentro das"
+    ],
+    "inn": [
+      "estalagem"
     ],
     "inventory": [
       "inventario",
@@ -113,6 +143,11 @@
       "carregue",
       "carregar jogo",
       "carregar o jogo"
+    ],
+    "lodge": [
+      "hospedaria",
+      "alojamento",
+      "pousada"
     ],
     "look in": [
       "olhar dentro",
@@ -157,6 +192,9 @@
       "nao",
       "não"
     ],
+    "north": [
+      "norte"
+    ],
     "note": [
       "anotacoes",
       "notas",
@@ -198,6 +236,15 @@
       "tamanho",
       "tamanhos"
     ],
+    "south": [
+      "sul"
+    ],
+    "southeast": [
+      "sudeste"
+    ],
+    "southwest": [
+      "sudoeste"
+    ],
     "talk": [
       "bater papo",
       "bater papo com",
@@ -221,6 +268,9 @@
       "andar",
       "ande",
       "caminhar"
+    ],
+    "west": [
+      "oeste"
     ],
     "window": [
       "janela"

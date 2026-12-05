@@ -50,6 +50,28 @@ def add_words(data, profile):
         if word in added and added[word] != group:
             raise ValueError(f"alias ambíguo: {word}")
         added[word] = group
+    # A compound command may need a dedicated group when natural PT-BR
+    # reverses the original word order. Register the original phrase too,
+    # so the existing Said() pattern resolves to exactly the same group.
+    for phrase in profile.get("compound_commands", []):
+        group = phrase["group"]
+        variants = [phrase["original"], *phrase["aliases"]]
+        if type(group) is not int or not 1 <= group < 29999:
+            raise ValueError("invalid compound command group")
+        occupied = {word for word, groups in words.items() if group in groups}
+        if occupied - set(variants) or group in added.values():
+            raise ValueError("compound command group already occupied")
+        if len(set(variants)) != len(variants) or len(variants) < 2:
+            raise ValueError("invalid compound command variants")
+        for word in variants:
+            if len(word.split()) < 2 or word != word.lower():
+                raise ValueError("compound command must be a lowercase phrase")
+            if word in words and words[word] != [group]:
+                raise ValueError(f"compound command collides with {word}")
+            if word in added:
+                raise ValueError(f"compound command collides with alias {word}")
+            if word not in words:
+                added[word] = group
     payload = bytearray()
     for word, group in added.items():
         entry = crypt(word.encode("cp1252") + b"\0", 1)

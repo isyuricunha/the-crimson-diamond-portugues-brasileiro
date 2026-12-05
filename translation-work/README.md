@@ -85,3 +85,9 @@ localmente da build original e fontes instaladas localmente. Execute primeiro
 sem --apply para revisar as prévias, depois com --apply para reconstruir e
 verificar o delta. Nenhuma fonte, PNG original ou executável integral é
 distribuído. Recompile o launcher e regenere os recibos antes de publicar.
+
+A opção --sprite ID de update_graphics.py, repetível, permite regenerar
+somente os recursos afetados. Verifique os hashes dos demais sprites antes
+de atualizar o recibo gráfico. A tela de ajuda usa a fonte nativa AGS;
+os oito quadros do crédito de abertura reutilizam os glifos originais
+para preservar a identidade e a animação.

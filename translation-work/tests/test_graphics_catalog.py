@@ -33,6 +33,11 @@ class GraphicsCatalogTests(unittest.TestCase):
         self.assertEqual(result["graphic_assets_pending"], 0)
         self.assertEqual(result["text_pending"], 0)
         self.assertGreater(result["localized_gameplay_verified"], 0)
+        self.assertIn("Ajuda e atalhos", by_sprite[3722]["PTBR"])
+        self.assertTrue(by_sprite[3722]["localized_gameplay_verified"])
+        for sprite in range(6117,6125):
+            self.assertTrue(by_sprite[sprite]["PTBR"].startswith("Julia Minamata"))
+        self.assertEqual(by_sprite[6124]["PTBR"], "Julia Minamata\napresenta")
         self.assertFalse(result["source_verified"])
 
     def test_duplicate_and_unverified_source_rejected(self):
