@@ -30,6 +30,7 @@ Todos aceitam a execução a partir de outro diretório se o caminho para o scri
 | `diff` | Exibe o último relatório de uma atualização aceita. Com `--source-file` ou `--source-root`, pré-visualiza uma comparação sem gravar. |
 | `status` e `resume` | Contam pendências e mostram o próximo grupo de IDs. |
 | `pending` | Lista IDs, textos em inglês e contexto dos lotes do clone, com contagem por categoria. Exemplo: `pending --category dialogue --limit 20`. |
+| `pending-graphics` | Lista textos incorporados aos sprites, separados do TRA. Use `--game-root CAMINHO` para conferir o hash do pacote original. |
 | `check` | Confere dados, fonte vigente, snapshot e estrutura de entradas, inclusive em projetos parciais. |
 | `apply caminho/payload.json` | Aceita propostas manuais nos IDs indicados. `--replace` é explícito para revisar uma tradução existente. |
 | `build` | Gera `PTBR/PTBR.tra` e o recibo externo somente com todas as entradas prontas. |
@@ -64,3 +65,17 @@ A publicação exige que todas as chaves do inventário `release-coverage.json` 
 O README público usa o link permanente para Releases. Atualize a página pública apenas quando instruções, compatibilidade ou escopo realmente mudarem. Contagens, recibos e resultados de testes pertencem aqui ou nos relatórios técnicos.
 
 A licença pública e a permissão adicional estão nos documentos da raiz. O catálogo registra texto de origem protegido. Confirme a autorização aplicável para a redistribuição do catálogo e de pacotes que carregam essas chaves antes de tornar o material público. A cópia de trabalho não incorpora executáveis, salas, fontes, imagens ou áudio do jogo.
+
+## Cobertura de textos visíveis em gameplay
+
+A auditoria inclui as duas descrições de conteúdo encaminhadas por
+OpenCupboard, Open2xCupboard, Open3xCupboard e OpenCupboardRegional
+em Eavesdrop_mod.asc. Os argumentos são os índices zero-based
+(5,10), (6,11), (7,12) e (6,11), respectivamente. A extração
+adiciona as novas chaves depois das passagens anteriores para preservar os IDs.
+Os textos em gráficos estão em graphics-catalog.json: IDs de sprites,
+dimensões, texto de origem, tradução pendente e evidência de exibição
+em gameplay ou apenas identificação no recurso original.
+A cobertura TRA não representa cobertura gráfica. Preencher PTBR no
+inventário gráfico não aplica o texto ao sprite; a arte ainda precisa ser
+localizada e validada visualmente. Não são distribuídas imagens originais.

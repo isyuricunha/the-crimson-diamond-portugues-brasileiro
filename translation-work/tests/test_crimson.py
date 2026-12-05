@@ -67,6 +67,28 @@ class NativeTests(unittest.TestCase):
         unit, = display_literals(program, include_wrappers=True, include_local=True)
         self.assertEqual(unit[1:5], (4650, "MyLateDisplay", "messages", "Jack is here."))
 
+    def test_cupboard_audit_extracts_only_the_two_display_parameters(self):
+        from crimson_ags import CUPBOARD_DISPLAY_ARGUMENTS
+        for name, positions in CUPBOARD_DISPLAY_ARGUMENTS.items():
+            count = max(positions) + 1
+            code = [36, 899]
+            fixups, strings = {}, {}
+            for index in reversed(range(count)):
+                code.extend([6, 3, index])
+                fixups[len(code)-1] = 3
+                strings[len(code)-1] = f"argument {index}"
+                code.extend([64, 3, 34, 3])
+            code.extend([39, count, 6, 3, 0])
+            fixups[len(code)-1] = 4
+            code.extend([33, 3, 35, count, 5])
+            program = Script(tuple(code), fixups, [name], {},
+                             [("room21.asc", 0)], strings)
+            self.assertEqual(list(display_literals(program, include_wrappers=True)), [])
+            visible = list(display_literals(program, include_wrappers=True,
+                                            include_cupboards=True))
+            self.assertEqual([row[4] for row in visible],
+                             [f"argument {index}" for index in positions])
+
     def test_speaker_does_not_set_referent(self):
         context = dialogue_context(("import", "player"), "fixture.asc")
         self.assertEqual(context["speaker"]["gender"], "feminine")
@@ -81,6 +103,7 @@ class DiscoveryTests(unittest.TestCase):
         extra = [{"key": "three", "EN": "New"}, {"key": "four", "EN": "New"}]
         with patch("catalog.from_installation", side_effect=[
             canonical_json({"records": baseline}),
+            canonical_json({"records": [*baseline, *extra]}),
             canonical_json({"records": [*baseline, *extra]}),
             canonical_json({"records": [*baseline, *extra]}),
         ]):

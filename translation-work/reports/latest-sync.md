@@ -1,15 +1,15 @@
 # Última sincronização aceita
 
-Origem anterior — `bcca3dea3b8bd3cdf860b531382ceb986baeedfb015be1e6dfeb9c44a83d4d5b`
-Origem atual — `7bfd7f5bbe47e1ffd1c1b0f21f2779c4b51d77a96745ffe8e0a16cefea4ece7b`
+Origem anterior — `7bfd7f5bbe47e1ffd1c1b0f21f2779c4b51d77a96745ffe8e0a16cefea4ece7b`
+Origem atual — `121d581f59100806ee2752fbd410b2e40ac35b5b57624cd5ac738fb568f0d961`
 
-- Novas — 426
+- Novas — 47
 - Alteradas — 0
 - Removidas — 0
 - Reposicionadas — 0
-- Inalteradas — 15131
-- Pendentes — 426
-- Traduções preservadas — 15131
+- Inalteradas — 15557
+- Pendentes — 47
+- Traduções preservadas — 15557
 - Traduções a revisar — 0
 
 O [relatório completo](latest-sync.json) contém os IDs, antes/depois,

@@ -241,8 +241,19 @@ WRAPPED_DISPLAY_ARGUMENTS = {
 }
 AUDITED_DISPLAY_ARGUMENTS = DISPLAY_ARGUMENTS | WRAPPED_DISPLAY_ARGUMENTS
 
+# Eavesdrop_mod.asc passes these two parameters to MyLateDisplay.
+# Stack offsets 8 + 4 * argument_index in the exported implementations
+# identify both the default and conditional descriptions of the contents.
+CUPBOARD_DISPLAY_ARGUMENTS = {
+    "OpenCupboard": (5, 10),
+    "Open2xCupboard": (6, 11),
+    "Open3xCupboard": (7, 12),
+    "OpenCupboardRegional": (6, 11),
+}
 
-def display_literals(compiled, *, include_wrappers=False, include_local=False):
+
+def display_literals(compiled, *, include_wrappers=False, include_local=False,
+                     include_cupboards=False):
     display = AUDITED_DISPLAY_ARGUMENTS if include_wrappers else DISPLAY_ARGUMENTS
     regs = {}
     args = []
@@ -293,12 +304,18 @@ def display_literals(compiled, *, include_wrappers=False, include_local=False):
             pass
         elif op == 33:
             fn = regs.get(operands[0])
-            if fn and fn[0] == "import" and fn[1] in display:
-                argument, category = display[fn[1]]
-                if len(args) > argument and (argc is None or argc > argument):
-                    value = args[-1 - argument]
-                    if value and value[0] == "string" and value[1].strip():
-                        yield pc, line, fn[1], category, value[1], obj
+            if fn and fn[0] == "import":
+                arguments = []
+                if fn[1] in display:
+                    arguments.append(display[fn[1]])
+                if include_wrappers and include_cupboards:
+                    arguments.extend((index, "messages") for index in
+                                     CUPBOARD_DISPLAY_ARGUMENTS.get(fn[1], ()))
+                for argument, category in arguments:
+                    if len(args) > argument and (argc is None or argc > argument):
+                        value = args[-1 - argument]
+                        if value and value[0] == "string" and value[1].strip():
+                            yield pc, line, fn[1], category, value[1], obj
             regs.clear()
             obj, argc = None, None
         elif op == 35:

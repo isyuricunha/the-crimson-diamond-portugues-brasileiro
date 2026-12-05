@@ -178,6 +178,8 @@ def main(argv=None, root=ROOT):
     commands.add_parser("build")
     commands.add_parser("verify-output")
     commands.add_parser("verify-release")
+    graphics = commands.add_parser("pending-graphics")
+    graphics.add_argument("--game-root", type=Path)
     pending = commands.add_parser("pending")
     pending.add_argument("--category")
     pending.add_argument("--limit", type=int)
@@ -199,6 +201,11 @@ def main(argv=None, root=ROOT):
     try:
         if args.command in {"check", "status", "resume"}:
             result = status(root, check_sources=args.command == "check")
+        elif args.command == "pending-graphics":
+            from graphics_catalog import graphics_pending
+            from sources import installation
+            original = installation(args.game_root)[1] if args.game_root else None
+            result = graphics_pending(root, original)
         elif args.command == "pending":
             if args.limit is not None and args.limit < 1:
                 raise ValueError("--limit precisa ser maior que zero")
@@ -228,7 +235,8 @@ def main(argv=None, root=ROOT):
             from sources import installation
 
             _, original = installation(args.game_root)
-            records = read_json(from_installation(original, include_wrappers=True, include_local=True))["records"]
+            records = read_json(from_installation(original, include_wrappers=True,
+                                                  include_local=True, include_cupboards=True))["records"]
             if args.command == "release-coverage":
                 result = coverage(record["EN"] for record in records)
             else:

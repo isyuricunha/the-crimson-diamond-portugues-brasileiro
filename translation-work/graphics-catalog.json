@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "source_build": {
+    "version": "1.10v6",
+    "build": "24742677",
+    "platform": "Windows",
+    "engine": "3.6.1.25"
+  },
+  "source_sha256": "e94e0894272785396f11ab796d9f9f91ca504ade29f33c5bf05cae8d555356e0",
+  "resource": "acsprset.spr",
+  "resource_sha256": "32e65a55d3bf5c21fef2e932145392cf7abe3f75cad5db4f28b1ccc2263e88f7",
+  "entries": [
+    {
+      "id": "acsprset.spr#sprite:2745",
+      "sprite": 2745,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Chapter 1: Introductions",
+      "PTBR": "",
+      "evidence": "gameplay",
+      "context": "chapter or time title card"
+    },
+    {
+      "id": "acsprset.spr#sprite:2851",
+      "sprite": 2851,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "The Next Morning",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "chapter or time title card"
+    },
+    {
+      "id": "acsprset.spr#sprite:3148",
+      "sprite": 3148,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Chapter 2: Investigations",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "chapter or time title card"
+    },
+    {
+      "id": "acsprset.spr#sprite:4031",
+      "sprite": 4031,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Chapter 2: Excursions",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "chapter or time title card"
+    },
+    {
+      "id": "acsprset.spr#sprite:4032",
+      "sprite": 4032,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Chapter 3: Investigations",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "chapter or time title card"
+    },
+    {
+      "id": "acsprset.spr#sprite:4033",
+      "sprite": 4033,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Chapter 4: Tensions",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "chapter or time title card"
+    },
+    {
+      "id": "acsprset.spr#sprite:4841",
+      "sprite": 4841,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Chapter 5: Escalations",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "chapter or time title card"
+    },
+    {
+      "id": "acsprset.spr#sprite:4875",
+      "sprite": 4875,
+      "size": [
+        40,
+        40
+      ],
+      "EN": "NOTES",
+      "PTBR": "",
+      "evidence": "gameplay",
+      "context": "inventory notebook icon"
+    },
+    {
+      "id": "acsprset.spr#sprite:6242",
+      "sprite": 6242,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Chapter 6: Confrontations",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "chapter or time title card"
+    },
+    {
+      "id": "acsprset.spr#sprite:7340",
+      "sprite": 7340,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Chapter 7: Conclusions",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "chapter or time title card"
+    },
+    {
+      "id": "acsprset.spr#sprite:7353",
+      "sprite": 7353,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Dear Nancy",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "handwritten letter greeting; remaining strokes are not legible text"
+    },
+    {
+      "id": "acsprset.spr#sprite:7907",
+      "sprite": 7907,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Conservatory\nGround Plan\nStudy\nKitchen\nBilliards Room\nDining Room\nCloset\nBar\nPowder Room\nParlour\nFront Door\nMudroom\nInnkeeper's Quarters\nGuest Bedroom 1\nGuest Bedroom 2\nGuest Bedroom 3\nServant's Quarters\nLinen Closet\nBathroom\nSpare Room\nBalcony",
+      "PTBR": "",
+      "evidence": "gameplay",
+      "context": "lodge map brochure; each line is a visible label"
+    },
+    {
+      "id": "acsprset.spr#sprite:7909",
+      "sprite": 7909,
+      "size": [
+        320,
+        200
+      ],
+      "EN": "Conservatory\nGround Plan\nStudy\nKitchen\nBilliards Room\nDining Room\nCloset\nBar\nPowder Room\nParlour\nFront Door\nMudroom\nInnkeeper's Quarters\nGuest Bedroom 1\nGuest Bedroom 2\nGuest Bedroom 3\nServant's Quarters\nLinen Closet\nBathroom\nSpare Room\nBalcony",
+      "PTBR": "",
+      "evidence": "asset_only",
+      "context": "lodge map brochure; each line is a visible label"
+    }
+  ]
+}
