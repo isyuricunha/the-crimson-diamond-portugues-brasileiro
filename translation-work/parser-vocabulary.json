@@ -13,8 +13,27 @@
     "an": [
       "por favor"
     ],
+    "behind": [
+      "atras",
+      "atras de",
+      "atras da",
+      "atras do",
+      "atrás",
+      "atrás de",
+      "atrás do",
+      "atrás da"
+    ],
+    "brochure": [
+      "folheto",
+      "panfleto"
+    ],
+    "compare": [
+      "comparar",
+      "compare"
+    ],
     "cupboard": [
-      "armario"
+      "armario",
+      "armário"
     ],
     "door": [
       "porta"
@@ -25,13 +44,21 @@
     ],
     "fingerprint": [
       "impressao digital",
-      "impressao"
+      "impressao",
+      "impressoes digitais",
+      "digitais",
+      "digital",
+      "impressão digital",
+      "impressão",
+      "impressões digitais"
     ],
     "floor": [
-      "chao"
+      "chao",
+      "chão"
     ],
     "hat": [
-      "chapeu"
+      "chapeu",
+      "chapéu"
     ],
     "help": [
       "ajuda",
@@ -46,10 +73,24 @@
       "dentro das"
     ],
     "inventory": [
-      "inventario"
+      "inventario",
+      "inventário"
     ],
     "key": [
       "chave"
+    ],
+    "knock": [
+      "bater",
+      "bater na",
+      "bater no"
+    ],
+    "listen door": [
+      "escutar a porta",
+      "escutar na porta",
+      "ouvir a porta",
+      "ouvir na porta",
+      "escutar pela porta",
+      "ouvir pela porta"
     ],
     "load": [
       "carregar",
@@ -96,6 +137,15 @@
     "newspaper": [
       "jornal"
     ],
+    "no": [
+      "nao",
+      "não"
+    ],
+    "note": [
+      "anotacoes",
+      "notas",
+      "anotações"
+    ],
     "notebook": [
       "caderno"
     ],
@@ -124,6 +174,14 @@
       "salvar jogo",
       "salvar o jogo"
     ],
+    "shoe": [
+      "sapato",
+      "sapatos"
+    ],
+    "size": [
+      "tamanho",
+      "tamanhos"
+    ],
     "talk": [
       "bater papo",
       "bater papo com",
@@ -132,6 +190,16 @@
     ],
     "tutorial": [
       "tutorial"
+    ],
+    "under": [
+      "embaixo",
+      "embaixo de",
+      "embaixo da",
+      "embaixo do",
+      "debaixo",
+      "debaixo de",
+      "debaixo da",
+      "debaixo do"
     ],
     "walk": [
       "andar",
@@ -144,6 +212,9 @@
     "woman": [
       "mulher",
       "mulheres"
+    ],
+    "yes": [
+      "sim"
     ]
   },
   "verbs_with_articles": {
@@ -153,29 +224,45 @@
       "perguntar a",
       "pergunte a",
       "perguntar ao",
-      "pergunte ao"
+      "pergunte ao",
+      "questionar",
+      "questionar a",
+      "questionar ao"
     ],
     "close": [
       "fechar",
       "feche"
     ],
+    "enter": [
+      "entrar",
+      "entre",
+      "entrar em",
+      "entrar na",
+      "entrar no"
+    ],
     "examine": [
       "examinar",
       "examine",
       "inspecionar",
-      "inspecione"
+      "inspecione",
+      "analisar",
+      "analise",
+      "checar",
+      "cheque"
     ],
     "give": [
       "dar",
       "de",
       "entregar",
-      "entregue"
+      "entregue",
+      "dê"
     ],
     "listen": [
       "escutar",
       "escute",
       "ouvir",
-      "ouca"
+      "ouca",
+      "ouça"
     ],
     "look": [
       "olhar",
@@ -183,7 +270,11 @@
       "observar",
       "observe",
       "olhar para",
-      "olhe para"
+      "olhe para",
+      "ver",
+      "veja",
+      "observar para",
+      "observe para"
     ],
     "open": [
       "abrir",
@@ -203,6 +294,14 @@
       "remover",
       "remova"
     ],
+    "search": [
+      "procurar",
+      "procure",
+      "vasculhar",
+      "vasculhe",
+      "revistar",
+      "reviste"
+    ],
     "show": [
       "mostrar",
       "mostre"
@@ -211,7 +310,11 @@
       "pegar",
       "pegue",
       "apanhar",
-      "apanhe"
+      "apanhe",
+      "recolher",
+      "recolha",
+      "coletar",
+      "colete"
     ],
     "talk": [
       "falar",
@@ -221,7 +324,11 @@
       "falar com",
       "fale com",
       "conversar com",
-      "converse com"
+      "converse com",
+      "dialogar com",
+      "dialogar",
+      "conversar a",
+      "conversar ao"
     ],
     "tell": [
       "contar",

@@ -1,1 +1,174 @@
-{"Jack is a tall, lean man with a shiny bald head. He is Mr. Richards' employee, and is in charge of the cooking, cleaning, gardening, and myriad other tasks the lodge might require. He's weary, but still seems to be in decent spirits. Jack is somewhere in his forties.":{"previous":null,"text":"Jack é alto, magro e tem uma careca reluzente. Trabalha para o sr. Richards e cuida da cozinha, da limpeza, do jardim e de tudo mais que o alojamento precisar. Parece cansado, mas ainda está de bom humor. Tem uns quarenta e poucos anos."},"Look at hat":{"previous":null,"text":"olhar o chapeu"},"Press ENTER to advance text, ESC to Skip Cutscene.":{"previous":"Pressione ENTER para avançar o texto e ESC para pular a cena.","text":"ENTER: avançar. ESC: pular."},"Press ENTER to advance text, ESC to Skip Intro.":{"previous":"Pressione ENTER para avançar o texto ou ESC para pular a introdução.","text":"ENTER: avançar. ESC: pular."},"Press ENTER to advance text, ESC to skip cutscene.":{"previous":"Pressione ENTER para avançar o texto e ESC para pular a cena.","text":"ENTER: avançar. ESC: pular."},"Press ENTER to continue, ESC to Skip Cutscene.":{"previous":"Pressione ENTER para continuar e ESC para pular a cena.","text":"ENTER: avançar. ESC: pular."},"Press ENTER to continue, press ESC to Skip Intro.":{"previous":"Pressione ENTER para continuar ou ESC para pular a introdução.","text":"ENTER: avançar. ESC: pular."},"The cupboard is made of a lovely fine-grained wood, though it's seen better days.":{"previous":null,"text":"O armário é de uma bela madeira de veios finos, mas já viu dias melhores."},"The inside of the cupboard is huge!":{"previous":null,"text":"O armário é enorme por dentro!"},"Tutorial Boxes":{"previous":"Caixas de tutorial","text":"Dicas na tela"}}
+{
+  "'Ask about tutorial' will also work!": {
+    "previous": "'Ask about tutorial' também funciona!",
+    "text": "'perguntar sobre o tutorial' também funciona!"
+  },
+  "'Look man' or 'look person' will work too, if you're having trouble with names!": {
+    "previous": "'Look man' ou 'look person' também funcionam, se você tiver dificuldade com os nomes!",
+    "text": "'olhar o homem' ou 'olhar a pessoa' também funcionam, se você tiver dificuldade com os nomes!"
+  },
+  "I should 'ask Jack about cupboard'!": {
+    "previous": "Preciso digitar 'ask Jack about cupboard'!",
+    "text": "Preciso digitar 'perguntar ao Jack sobre o armário'!"
+  },
+  "I should 'ask Jack about inventory'!": {
+    "previous": "Preciso digitar 'ask Jack about inventory'!",
+    "text": "Preciso digitar 'perguntar ao Jack sobre o inventário'!"
+  },
+  "I should 'ask Jack about notebook'!": {
+    "previous": "Preciso digitar 'ask Jack about notebook'!",
+    "text": "Preciso digitar 'perguntar ao Jack sobre o caderno'!"
+  },
+  "I should 'look Jack'!": {
+    "previous": "Preciso digitar 'look Jack'!",
+    "text": "Preciso digitar 'olhar para Jack'!"
+  },
+  "I should 'look at hat'!": {
+    "previous": "Preciso digitar 'look at hat'!",
+    "text": "Preciso digitar 'olhar o chapéu'!"
+  },
+  "I should 'look in cupboard'!": {
+    "previous": "Preciso digitar 'look in cupboard'!",
+    "text": "Preciso digitar 'olhar dentro do armário'!"
+  },
+  "I should 'look'!": {
+    "previous": "Preciso digitar 'look'!",
+    "text": "Preciso digitar 'olhar'!"
+  },
+  "I should 'open cupboard'!": {
+    "previous": "Preciso digitar 'open cupboard'!",
+    "text": "Preciso digitar 'abrir o armário'!"
+  },
+  "I should 'open door'. I'm finished with the tutorial!": {
+    "previous": "Preciso digitar 'open door'. Terminei o tutorial!",
+    "text": "Preciso digitar 'abrir a porta'. Terminei o tutorial!"
+  },
+  "I should 'take hat'!": {
+    "previous": "Preciso digitar 'take hat'!",
+    "text": "Preciso digitar 'pegar o chapéu'!"
+  },
+  "I should 'talk Jack'!": {
+    "previous": "Preciso digitar 'talk Jack'!",
+    "text": "Preciso digitar 'falar com Jack'!"
+  },
+  "If you 'look IN cupboard', the game will tell you what's INSIDE the cupboard!": {
+    "previous": "Se digitar 'look IN cupboard', o jogo diz o que há DENTRO do armário!",
+    "text": "Se digitar 'olhar dentro do armário', o jogo diz o que há DENTRO do armário!"
+  },
+  "If you 'look cupboard', the game will tell you what the cupboard looks like.": {
+    "previous": "Se digitar 'look cupboard', o jogo descreve o armário.",
+    "text": "Se digitar 'olhar o armário', o jogo descreve o armário."
+  },
+  "If you type 'open door' it'll open the green door, and not the cupboard door!": {
+    "previous": "Se digitar 'open door', vai abrir a porta verde, não a porta do armário!",
+    "text": "Se digitar 'abrir a porta', vai abrir a porta verde, não a porta do armário!"
+  },
+  "Jack is a tall, lean man with a shiny bald head. He is Mr. Richards' employee, and is in charge of the cooking, cleaning, gardening, and myriad other tasks the lodge might require. He's weary, but still seems to be in decent spirits. Jack is somewhere in his forties.": {
+    "previous": null,
+    "text": "Jack é alto, magro e tem uma careca reluzente. Trabalha para o sr. Richards e cuida da cozinha, da limpeza, do jardim e de tudo mais que o alojamento precisar. Parece cansado, mas ainda está de bom humor. Tem uns quarenta e poucos anos."
+  },
+  "Look at hat": {
+    "previous": null,
+    "text": "olhar o chapéu"
+  },
+  "Press ENTER to advance text, ESC to Skip Cutscene.": {
+    "previous": "Pressione ENTER para avançar o texto e ESC para pular a cena.",
+    "text": "ENTER: avançar. ESC: pular."
+  },
+  "Press ENTER to advance text, ESC to Skip Intro.": {
+    "previous": "Pressione ENTER para avançar o texto ou ESC para pular a introdução.",
+    "text": "ENTER: avançar. ESC: pular."
+  },
+  "Press ENTER to advance text, ESC to skip cutscene.": {
+    "previous": "Pressione ENTER para avançar o texto e ESC para pular a cena.",
+    "text": "ENTER: avançar. ESC: pular."
+  },
+  "Press ENTER to continue, ESC to Skip Cutscene.": {
+    "previous": "Pressione ENTER para continuar e ESC para pular a cena.",
+    "text": "ENTER: avançar. ESC: pular."
+  },
+  "Press ENTER to continue, press ESC to Skip Intro.": {
+    "previous": "Pressione ENTER para continuar ou ESC para pular a introdução.",
+    "text": "ENTER: avançar. ESC: pular."
+  },
+  "That's my green hat! Try 'take hat'!": {
+    "previous": "É o meu chapéu verde! Experimente 'take hat'!",
+    "text": "É o meu chapéu verde! Experimente 'pegar o chapéu'!"
+  },
+  "The cupboard is made of a lovely fine-grained wood, though it's seen better days.": {
+    "previous": null,
+    "text": "O armário é de uma bela madeira de veios finos, mas já viu dias melhores."
+  },
+  "The inside of the cupboard is huge!": {
+    "previous": null,
+    "text": "O armário é enorme por dentro!"
+  },
+  "The notebook will be displayed if you type 'note', or 'n'.": {
+    "previous": "Digite NOTE ou N para abrir o caderno.",
+    "text": "Digite CADERNO ou N para abrir o caderno."
+  },
+  "Try 'Ask KIMI about BROCHURE' or just 'Ask about BROCHURE'.": {
+    "previous": "Tente 'Ask KIMI about BROCHURE' ou só 'Ask about BROCHURE'.",
+    "text": "Tente 'perguntar a Kimi sobre o folheto' ou só 'perguntar sobre o folheto'."
+  },
+  "Try 'ask Jack about notebook'.": {
+    "previous": "Experimente 'ask Jack about notebook'.",
+    "text": "Experimente 'perguntar ao Jack sobre o caderno'."
+  },
+  "Tutorial Boxes": {
+    "previous": "Caixas de tutorial",
+    "text": "Dicas na tela"
+  },
+  "Type 'ASK ABOUT...' to ask questions, and 'TALK TO...' for general conversation.": {
+    "previous": "Digite 'ASK ABOUT...' para fazer perguntas e 'TALK TO...' para conversar.",
+    "text": "Digite 'perguntar sobre...' para fazer perguntas e 'falar com...' para conversar."
+  },
+  "Type 'MAP' into the parser to open up the lodge brochure and see the map inside! Or you can look at the brochure in your inventory.": {
+    "previous": "Digite MAP para abrir o folheto do alojamento e ver o mapa. Você também pode consultar o folheto no inventário.",
+    "text": "Digite MAPA para abrir o folheto do alojamento e ver o mapa. Também pode consultar o folheto no inventário."
+  },
+  "Type 'REVIEW' at any time to check your current goals!": {
+    "previous": "Digite REVIEW a qualquer momento para conferir seus objetivos.",
+    "text": "Digite REVISAR a qualquer momento para conferir seus objetivos."
+  },
+  "Type 'examine the cupboard' to learn more about it.": {
+    "previous": "Digite 'examine the cupboard' pra saber mais sobre o armário.",
+    "text": "Digite 'examinar o armário' pra saber mais sobre o armário."
+  },
+  "Type 'help' or 'h' to open the help window. There is a list of parser shortcuts to simplify using the parser. Example: 'o d' means 'open door'.": {
+    "previous": "Digite HELP ou H para abrir a ajuda e ver os atalhos de comando. Por exemplo, O D equivale a OPEN DOOR (abrir a porta).",
+    "text": "Digite AJUDA ou H para ver os atalhos. O D equivale a abrir a porta."
+  },
+  "Type 'look Jack' to learn more about him!": {
+    "previous": "Digite 'look Jack' para saber mais sobre ele!",
+    "text": "Digite 'olhar para Jack' para saber mais sobre ele!"
+  },
+  "Type NOTEBOOK, or 'n' when you need to refer to it.": {
+    "previous": "Para consultar o caderno, digite NOTEBOOK ou N.",
+    "text": "Para consultar o caderno, digite CADERNO ou N."
+  },
+  "Use the backslash key or type 'pause' or 'p' to pause the game. The game also pauses when the parser, inventory, or menu windows are open!": {
+    "previous": "Aperte a tecla de barra invertida ou digite PAUSE ou P para pausar. O jogo também pausa enquanto a caixa de comandos, o inventário ou o menu estão abertos.",
+    "text": "Aperte a tecla de barra invertida ou digite PAUSAR ou P para pausar. O jogo também pausa enquanto a caixa de comandos, o inventário ou o menu estão abertos."
+  },
+  "When you first enter a room, it's useful to start by typing 'look'.": {
+    "previous": "Ao entrar num cômodo pela primeira vez, vale a pena começar digitando 'look'.",
+    "text": "Ao entrar num cômodo pela primeira vez, vale a pena começar digitando 'olhar'."
+  },
+  "When you type 'look' in a room, the game will describe important features.": {
+    "previous": "Quando você digita 'look' num cômodo, o jogo descreve detalhes importantes.",
+    "text": "Quando você digita 'olhar' num cômodo, o jogo descreve detalhes importantes."
+  },
+  "You can access your inventory by typing 'inv' or 'i' into the text parser.": {
+    "previous": "Pra acessar o inventário, digite 'inv' ou 'i' no campo de comandos.",
+    "text": "Para abrir o inventário, digite INVENTÁRIO ou I."
+  },
+  "You can also ask me about 'inventory'!": {
+    "previous": "Você também pode me perguntar sobre 'inventory'!",
+    "text": "Você também pode me perguntar sobre 'inventário'!"
+  },
+  "You can open the cupboard by typing 'open cupboard'.": {
+    "previous": "Dá pra abrir o armário digitando 'open cupboard'.",
+    "text": "Dá pra abrir o armário digitando 'abrir o armário'."
+  }
+}

@@ -17,3 +17,19 @@ Conserve a ordem dos marcadores de formatação, tags e quebras de linha. Preser
 Em diálogo, confira o receptor da chamada de fala, os registros de personagens e o [briefing](briefing-do-jogo.md). Quando o receptor é `player` ou `cEgo`, a edição identifica Nancy. Um módulo chamado `Kimi_mod.asc` situa a interação, porém não define o falante. Falante, interlocutor e referente são gerados separadamente e os papéis sem prova permanecem desconhecidos.
 
 [A referência do formato TRA](https://github.com/adventuregamestudio/ags/blob/v3.6.1.25/Common/game/tra_file.cpp) e [a tabela do bytecode AGS](https://github.com/adventuregamestudio/ags/blob/v3.6.1.25/Engine/script/cc_instance.cpp) esclarecem o caminho de leitura e as regras nativas.
+
+## Vocabulário de comandos em português
+
+O perfil Windows também possui um dicionário bilíngue no patch executável, mantido em
+parser-vocabulary.json. Os aliases compartilham os grupos nativos do AGS e não substituem
+os comandos ingleses. As formas acentuadas e sem acento são preservadas em Windows-1252.
+Exemplo: olhar o armário e olhar o armario. Não confunda a cobertura do TRA com a
+cobertura de todos os comandos ou caminhos de gameplay.
+
+Para manutenção, em uma cópia de teste, instale bsdiff4 1.4.4 no ambiente Python dedicado
+e execute update_parser.py informando o executável original e a cópia localizada
+correspondente ao SHA-256 atual do launcher. A ferramenta verifica ambos os hashes,
+reconstrói somente o dicionário e a tabela CLIB, preserva os outros recursos e testa
+o delta contra o original antes de atualizar os artefatos. Em seguida, execute build,
+verify-release e os testes de regressão; recompile e teste o launcher em uma nova cópia.
+Não execute a manutenção sobre a instalação original.

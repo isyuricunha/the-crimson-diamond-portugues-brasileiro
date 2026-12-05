@@ -52,7 +52,7 @@ def add_words(data, profile):
         added[word] = group
     payload = bytearray()
     for word, group in added.items():
-        entry = crypt(word.encode("ascii") + b"\0", 1)
+        entry = crypt(word.encode("cp1252") + b"\0", 1)
         payload.extend(pack("<I", len(entry)) + entry + pack("<H", group))
     result = (data[:DICTIONARY] + pack("<I", count + len(added))
               + data[DICTIONARY + 4:end] + payload + data[end:])
