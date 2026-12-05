@@ -1,14 +1,16 @@
 """Complete AGS build and lightweight verification of the publishable tree."""
 
 import json
+import re
 
-from catalog import DEPLOYMENT, SOURCE_BUILD, inventory, SOURCE
+from catalog import DEPLOYMENT, PRISTINE, SOURCE_BUILD, inventory, SOURCE
 from crimson_ags import PATCH, decode_tra, encode_tra
 import transactions as txn
 from workspace import canonical_json, fingerprint, immutable
 
 BUILD = "translation-work/build-manifest.json"
 OVERRIDES = "translation-work/tra-overrides.json"
+COVERAGE = "translation-work/release-coverage.json"
 WINDOWS_FILES = frozenset({"launcher.go", "crimson-windows.bsdiff"})
 NATIVE_FILES = frozenset({PATCH})
 WINDOWS_PACKAGE = NATIVE_FILES | WINDOWS_FILES
@@ -113,4 +115,31 @@ def verify(root, load, check_sources):
     overrides = release_inputs(root, output)
     if PATCH not in output or receipt != release_receipt(manifest, records, overrides, output):
         raise ValueError("a saída PTBR está alterada, incompleta ou desatualizada")
+    return receipt
+
+
+def coverage(keys):
+    return {"schema": 1, "source_sha256": PRISTINE,
+            "keys": sorted({txn.digest(key.encode("cp1252")) for key in keys})}
+
+
+def verify_release(root, load, check_sources):
+    receipt = verify(root, load, check_sources)
+    raw = txn.read(txn.safe_path(root, COVERAGE))
+    if raw is None:
+        raise ValueError("publicação bloqueada: inventário de cobertura ausente")
+    profile = json.loads(raw)
+    keys = profile.get("keys")
+    if (profile.get("schema") != 1 or profile.get("source_sha256") != PRISTINE
+            or not isinstance(keys, list) or not keys
+            or any(not isinstance(key, str) or not re.fullmatch(r"[0-9a-f]{64}", key) for key in keys)
+            or keys != sorted(set(keys))):
+        raise ValueError("publicação bloqueada: inventário de cobertura inválido")
+    raw_tra = txn.read(txn.managed(root, f"PTBR/{PATCH}"))
+    if txn.digest(raw_tra) != receipt["output"][PATCH]:
+        raise ValueError("publicação bloqueada: tradução mudou depois da verificação")
+    translation = decode_tra(raw_tra)
+    covered = set(coverage(translation)["keys"])
+    if missing := set(keys) - covered:
+        raise ValueError(f"publicação bloqueada: {len(missing)} chaves obrigatórias sem tradução")
     return receipt

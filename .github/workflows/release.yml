@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'PTBR/**'
+      - 'translation-work/release-coverage.json'
+      - '.github/workflows/release.yml'
   workflow_dispatch:
 
 permissions:
@@ -25,14 +27,14 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Exigir todas as chaves traduzidas
+        run: python3 -B translation-work/toolkit.py verify-release
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
         with:
           go-version: '1.27.4'
           cache: false
       - name: Testar empacotamento e publicação
         run: python3 -B -m unittest discover -s translation-work/tests -p test_release.py
-      - name: Verificar saída completa
-        run: python3 -B translation-work/toolkit.py verify-output
       - name: Empacotar e publicar
         env:
           GH_TOKEN: ${{ github.token }}

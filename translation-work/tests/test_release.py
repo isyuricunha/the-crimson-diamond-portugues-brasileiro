@@ -12,7 +12,7 @@ from zipfile import ZipFile
 
 WORK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WORK))
-from build import OVERRIDES, WINDOWS_FILES
+from build import COVERAGE, OVERRIDES, WINDOWS_FILES, coverage
 from catalog import SOURCE_BUILD
 from sources import update
 from toolkit import apply, load
@@ -127,6 +127,8 @@ class ReleaseTests(unittest.TestCase):
         build(self.root, load, source_checks)
         self.write(".gitignore", b".translation-state/\n")
         self.write("LICENSE", b"not an attachment")
+        if not (self.root / COVERAGE).exists():
+            self.write(COVERAGE, canonical_json(coverage(["Fixture"])))
         self.git("add", ".")
         self.git("commit", "-qm", "fixture output")
         self.server.head = self.git("rev-parse", "HEAD")
@@ -179,6 +181,25 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(LAUNCHER, self.server.releases[2]["body"])
             self.assertEqual(self.run_publish(second)["status"], "unchanged")
             compile_launcher.assert_called_once()
+
+    def test_untranslated_keys_block_before_github_requests(self):
+        self.commit_build(b"original")
+        self.write(COVERAGE, canonical_json(coverage(["Fixture", "Missing visible text"])))
+        self.git("add", COVERAGE)
+        self.git("commit", "-qm", "expand required text coverage")
+        self.server.head = self.git("rev-parse", "HEAD")
+        with self.assertRaisesRegex(ValueError, "1 chaves obrigatórias sem tradução"):
+            self.run_publish(self.server.head)
+        self.assertEqual(self.server.calls, [])
+
+    def test_missing_coverage_blocks_before_github_requests(self):
+        self.commit_build(b"original")
+        self.git("rm", COVERAGE)
+        self.git("commit", "-qm", "remove required text coverage")
+        self.server.head = self.git("rev-parse", "HEAD")
+        with self.assertRaisesRegex(ValueError, "inventário de cobertura ausente"):
+            self.run_publish(self.server.head)
+        self.assertEqual(self.server.calls, [])
 
     def test_resume_interrupted_draft(self):
         sha = self.commit_build(b"native v1")

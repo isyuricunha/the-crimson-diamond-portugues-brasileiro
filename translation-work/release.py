@@ -16,7 +16,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from build import ALLOWED_PACKAGES, WINDOWS_PACKAGE, verify
+from build import ALLOWED_PACKAGES, WINDOWS_PACKAGE, verify_release
 from crimson_ags import PATCH
 from toolkit import ROOT, WORK, load, source_checks
 from transactions import managed, read
@@ -228,7 +228,7 @@ def publish(root, client, commit, ref):
         raise ValueError("HEAD precisa coincidir com o SHA do disparo")
     if git(root, "status", "--porcelain", "--untracked-files=no").strip():
         raise ValueError("checkout contém alterações fora do commit")
-    receipt = verify(root, load, source_checks)
+    receipt = verify_release(root, load, source_checks)
     metadata = client.request("GET")
     if metadata["full_name"].lower() != REPO:
         raise ValueError("repositório de publicação divergente")

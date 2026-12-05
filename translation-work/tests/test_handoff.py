@@ -46,7 +46,7 @@ class HandoffTests(unittest.TestCase):
         self.assertFalse(forbidden_public_voice("Manutenção — Yuri Cunha."))
         workflow = (ROOT/".github/workflows/release.yml").read_text(encoding="utf-8")
         self.assertIn("'PTBR/**'", workflow)
-        self.assertIn("verify-output", workflow)
+        self.assertIn("verify-release", workflow)
         self.assertIn("translation-work/release.py", workflow)
         self.assertIn("contents: write", workflow)
         self.assertNotIn("toolkit.py build", workflow)

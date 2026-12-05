@@ -22,7 +22,7 @@ Com gráficos inspirados na paleta EGA e comandos digitados, a aventura de Julia
 
 ## 📦 Download
 
-Consulte as [Releases](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/releases) e baixe **Jogar-PT-BR.exe** da versão compatível, quando disponível. O pacote é gerado a partir de uma tradução validada do conteúdo coberto. A opção **Source code** é o código-fonte do projeto.
+O projeto está em fase de tradução. A publicação exige a tradução de todas as chaves do inventário. O pacote final **Jogar-PT-BR.exe** estará em Releases quando disponível. As versões 1.0.0 e 1.0.1 foram publicadas durante os testes e ainda contêm textos em inglês.
 
 ## Como instalar
 

@@ -177,8 +177,10 @@ def main(argv=None, root=ROOT):
             group.add_argument("--source-file", type=Path)
     commands.add_parser("build")
     commands.add_parser("verify-output")
-    audit = commands.add_parser("audit-display")
-    audit.add_argument("--game-root", type=Path)
+    commands.add_parser("verify-release")
+    for name in ("audit-display", "release-coverage"):
+        audit = commands.add_parser(name)
+        audit.add_argument("--game-root", type=Path)
     doctor = commands.add_parser("doctor")
     doctor.add_argument("--windows-development", action="store_true")
     diff = commands.add_parser("diff")
@@ -207,30 +209,31 @@ def main(argv=None, root=ROOT):
                 txn.refuse_pending(root)
                 report = txn.read(txn.managed(root, REPORT))
                 result = json.loads(report) if report else {"entries": [], "native": []}
-        elif args.command == "audit-display":
-            from build import verify
+        elif args.command in {"audit-display", "release-coverage"}:
+            from build import coverage, verify
             from catalog import from_installation
             from crimson_ags import PATCH, decode_tra
             from sources import installation
 
-            verify(root, load, source_checks)
-            translation = decode_tra(txn.read(txn.managed(root, f"PTBR/{PATCH}")))
             _, original = installation(args.game_root)
             records = read_json(from_installation(original, include_wrappers=True))["records"]
-            missing = {}
-            for record in records:
-                if record["EN"] not in translation:
-                    missing.setdefault(record["EN"], []).append(f"{record['asset']}#{record['key']}")
-            result = {"missing_count": len(missing), "missing": dict(sorted(missing.items()))}
+            if args.command == "release-coverage":
+                result = coverage(record["EN"] for record in records)
+            else:
+                verify(root, load, source_checks)
+                translation = decode_tra(txn.read(txn.managed(root, f"PTBR/{PATCH}")))
+                missing = {}
+                for record in records:
+                    if record["EN"] not in translation:
+                        missing.setdefault(record["EN"], []).append(f"{record['asset']}#{record['key']}")
+                result = {"missing_count": len(missing), "missing": dict(sorted(missing.items()))}
         elif args.command == "doctor":
             from doctor import doctor
             result = doctor(root, load, source_checks, args.windows_development)
-        elif args.command in {"build", "verify-output"}:
-            from build import build, verify
-            if args.command == "build":
-                result = build(root, load, source_checks)
-            else:
-                result = verify(root, load, source_checks)
+        elif args.command in {"build", "verify-output", "verify-release"}:
+            from build import build, verify, verify_release
+            action = {"build": build, "verify-output": verify, "verify-release": verify_release}
+            result = action[args.command](root, load, source_checks)
         elif args.command == "apply":
             result = apply(root, args.payload, args.replace)
         elif args.command == "gc" and args.dry_run:
