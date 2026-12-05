@@ -58,6 +58,15 @@ class NativeTests(unittest.TestCase):
         unit, = display_literals(program, include_wrappers=True)
         self.assertEqual(unit[1:5], (3573, "MyLateDisplay", "messages", line))
 
+    def test_audit_reads_local_display_calls_from_the_stack(self):
+        code = (36, 4650, 6, 3, 40, 29, 3, 6, 3, 0, 64, 3, 29, 3,
+                6, 3, 0, 23, 3, 2, 1, 8, 5)
+        program = Script(code, {9: 3, 16: 2}, [], {0: "MyLateDisplay$2"},
+                         [("GlobalScript.asc", 0)], {9: "Jack is here."})
+        self.assertEqual(list(display_literals(program, include_wrappers=True)), [])
+        unit, = display_literals(program, include_wrappers=True, include_local=True)
+        self.assertEqual(unit[1:5], (4650, "MyLateDisplay", "messages", "Jack is here."))
+
     def test_speaker_does_not_set_referent(self):
         context = dialogue_context(("import", "player"), "fixture.asc")
         self.assertEqual(context["speaker"]["gender"], "feminine")
@@ -72,6 +81,7 @@ class DiscoveryTests(unittest.TestCase):
         extra = [{"key": "three", "EN": "New"}, {"key": "four", "EN": "New"}]
         with patch("catalog.from_installation", side_effect=[
             canonical_json({"records": baseline}),
+            canonical_json({"records": [*baseline, *extra]}),
             canonical_json({"records": [*baseline, *extra]}),
         ]):
             saved = json.loads(translation_catalog(b"fixture"))

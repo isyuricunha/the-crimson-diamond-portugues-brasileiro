@@ -242,7 +242,7 @@ WRAPPED_DISPLAY_ARGUMENTS = {
 AUDITED_DISPLAY_ARGUMENTS = DISPLAY_ARGUMENTS | WRAPPED_DISPLAY_ARGUMENTS
 
 
-def display_literals(compiled, *, include_wrappers=False):
+def display_literals(compiled, *, include_wrappers=False, include_local=False):
     display = AUDITED_DISPLAY_ARGUMENTS if include_wrappers else DISPLAY_ARGUMENTS
     regs = {}
     args = []
@@ -264,6 +264,9 @@ def display_literals(compiled, *, include_wrappers=False):
             kind = compiled.fixups.get(pc + 2)
             if kind == 3:
                 regs[register] = ("string", compiled.strings[pc + 2])
+            elif kind == 2 and include_local:
+                name = compiled.exports.get(literal, "").partition("$")[0]
+                regs[register] = ("local", name)
             elif kind == 4:
                 if not 0 <= literal < len(compiled.imports):
                     raise ValueError("invalid AGS import index")
@@ -304,6 +307,17 @@ def display_literals(compiled, *, include_wrappers=False):
                 del args[-amount:]
         elif op == 36:
             line = operands[0]
+        elif op == 23 and include_local:
+            fn = regs.get(operands[0])
+            if fn and fn[0] == "local" and fn[1] in WRAPPED_DISPLAY_ARGUMENTS:
+                argument, category = WRAPPED_DISPLAY_ARGUMENTS[fn[1]]
+                value = stack[-1 - argument] if len(stack) > argument else None
+                if value and value[0] == "string" and value[1].strip():
+                    yield pc, line, fn[1], category, value[1], None
+            regs.clear()
+            args.clear()
+            stack.clear()
+            obj, argc = None, None
         elif op in {5, 23, 28, 31, 37, 38, 69}:
             regs.clear()
             args.clear()

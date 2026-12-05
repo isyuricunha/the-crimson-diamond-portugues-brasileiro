@@ -228,7 +228,7 @@ def main(argv=None, root=ROOT):
             from sources import installation
 
             _, original = installation(args.game_root)
-            records = read_json(from_installation(original, include_wrappers=True))["records"]
+            records = read_json(from_installation(original, include_wrappers=True, include_local=True))["records"]
             if args.command == "release-coverage":
                 result = coverage(record["EN"] for record in records)
             else:

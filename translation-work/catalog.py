@@ -44,7 +44,7 @@ def dialogue_context(actor, section):
             "referent": {"certainty": "unknown"}, "script": section}
 
 
-def from_installation(data, *, include_wrappers=False):
+def from_installation(data, *, include_wrappers=False, include_local=False):
     digest = sha256(data).hexdigest()
     if digest != PRISTINE:
         raise ValueError(f"executável não reconhecido ({digest}); use uma cópia original verificada da build 24742677")
@@ -81,7 +81,7 @@ def from_installation(data, *, include_wrappers=False):
                 raise ValueError(f"SCOM sem sessão única em {asset}")
             section = compiled.sections[0][0]
             ordinal = defaultdict(int)
-            visible = display_literals(compiled, include_wrappers=include_wrappers)
+            visible = display_literals(compiled, include_wrappers=include_wrappers, include_local=include_local)
             for pc, line, api, category, text, actor in visible:
                 if len(text.encode("cp1252")) > 1022:
                     raise ValueError(f"string de exibição excede limite TRA em {section}:{line}")
@@ -105,12 +105,13 @@ def from_installation(data, *, include_wrappers=False):
 def translation_catalog(data):
     """Extend the existing catalog with one editable row per newly discovered TRA key."""
     baseline = read_json(from_installation(data))
-    audited = read_json(from_installation(data, include_wrappers=True))
     known = {row["EN"] for row in baseline["records"]}
-    for row in audited["records"]:
-        if row["EN"] not in known:
-            known.add(row["EN"])
-            baseline["records"].append(row)
+    for include_local in (False, True):
+        audited = read_json(from_installation(data, include_wrappers=True, include_local=include_local))
+        for row in audited["records"]:
+            if row["EN"] not in known:
+                known.add(row["EN"])
+                baseline["records"].append(row)
     return canonical_json(baseline)
 
 

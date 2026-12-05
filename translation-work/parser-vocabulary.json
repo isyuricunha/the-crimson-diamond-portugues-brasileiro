@@ -1,0 +1,239 @@
+{
+  "synonyms": {
+    "about": [
+      "sobre",
+      "sobre a",
+      "sobre o",
+      "sobre os",
+      "sobre as",
+      "a respeito de",
+      "a respeito da",
+      "a respeito do"
+    ],
+    "an": [
+      "por favor"
+    ],
+    "cupboard": [
+      "armario"
+    ],
+    "door": [
+      "porta"
+    ],
+    "exit": [
+      "sair",
+      "saia"
+    ],
+    "fingerprint": [
+      "impressao digital",
+      "impressao"
+    ],
+    "floor": [
+      "chao"
+    ],
+    "hat": [
+      "chapeu"
+    ],
+    "help": [
+      "ajuda",
+      "ajudar"
+    ],
+    "in": [
+      "dentro",
+      "dentro de",
+      "dentro do",
+      "dentro da",
+      "dentro dos",
+      "dentro das"
+    ],
+    "inventory": [
+      "inventario"
+    ],
+    "key": [
+      "chave"
+    ],
+    "load": [
+      "carregar",
+      "carregue",
+      "carregar jogo",
+      "carregar o jogo"
+    ],
+    "look in": [
+      "olhar dentro",
+      "olhar dentro de",
+      "olhar dentro do",
+      "olhar dentro da",
+      "olhar dentro dos",
+      "olhar dentro das",
+      "olhe dentro",
+      "olhe dentro de",
+      "olhe dentro do",
+      "olhe dentro da",
+      "olhe dentro dos",
+      "olhe dentro das",
+      "observar dentro",
+      "observar dentro de",
+      "observar dentro do",
+      "observar dentro da",
+      "observar dentro dos",
+      "observar dentro das",
+      "observe dentro",
+      "observe dentro de",
+      "observe dentro do",
+      "observe dentro da",
+      "observe dentro dos",
+      "observe dentro das"
+    ],
+    "loupe": [
+      "lupa"
+    ],
+    "man": [
+      "homem",
+      "homens"
+    ],
+    "map": [
+      "mapa"
+    ],
+    "newspaper": [
+      "jornal"
+    ],
+    "notebook": [
+      "caderno"
+    ],
+    "pause": [
+      "pausar",
+      "pause",
+      "pausar jogo",
+      "pausar o jogo"
+    ],
+    "person": [
+      "pessoa",
+      "pessoas"
+    ],
+    "review": [
+      "revisar",
+      "objetivos",
+      "ver objetivos",
+      "ver os objetivos"
+    ],
+    "room": [
+      "sala"
+    ],
+    "save": [
+      "salvar",
+      "salve",
+      "salvar jogo",
+      "salvar o jogo"
+    ],
+    "talk": [
+      "bater papo",
+      "bater papo com",
+      "bater papo com o",
+      "bater papo com a"
+    ],
+    "tutorial": [
+      "tutorial"
+    ],
+    "walk": [
+      "andar",
+      "ande",
+      "caminhar"
+    ],
+    "window": [
+      "janela"
+    ],
+    "woman": [
+      "mulher",
+      "mulheres"
+    ]
+  },
+  "verbs_with_articles": {
+    "ask": [
+      "perguntar",
+      "pergunte",
+      "perguntar a",
+      "pergunte a",
+      "perguntar ao",
+      "pergunte ao"
+    ],
+    "close": [
+      "fechar",
+      "feche"
+    ],
+    "examine": [
+      "examinar",
+      "examine",
+      "inspecionar",
+      "inspecione"
+    ],
+    "give": [
+      "dar",
+      "de",
+      "entregar",
+      "entregue"
+    ],
+    "listen": [
+      "escutar",
+      "escute",
+      "ouvir",
+      "ouca"
+    ],
+    "look": [
+      "olhar",
+      "olhe",
+      "observar",
+      "observe",
+      "olhar para",
+      "olhe para"
+    ],
+    "open": [
+      "abrir",
+      "abra"
+    ],
+    "put": [
+      "colocar",
+      "coloque"
+    ],
+    "read": [
+      "ler",
+      "leia"
+    ],
+    "remove": [
+      "tirar",
+      "tire",
+      "remover",
+      "remova"
+    ],
+    "show": [
+      "mostrar",
+      "mostre"
+    ],
+    "take": [
+      "pegar",
+      "pegue",
+      "apanhar",
+      "apanhe"
+    ],
+    "talk": [
+      "falar",
+      "fale",
+      "conversar",
+      "converse",
+      "falar com",
+      "fale com",
+      "conversar com",
+      "converse com"
+    ],
+    "tell": [
+      "contar",
+      "conte",
+      "contar a",
+      "conte a",
+      "contar ao",
+      "conte ao"
+    ],
+    "use": [
+      "usar",
+      "use"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Área de localização
 
-**Projeto** The Crimson Diamond 1.10v6, build 24742677 para Windows, AGS 3.6.1.25. O catálogo inclui as chamadas de exibição e anotações reconhecidas pela auditoria. Consulte [formato e limites](docs/formato-localizacao.md).
+**Projeto** The Crimson Diamond 1.10v6, build 24742677 para Windows, AGS 3.6.1.25. O catálogo inclui chamadas de exibição e anotações externas e locais reconhecidas pela auditoria. Consulte [formato e limites](docs/formato-localizacao.md).
 
 ## Preparação e handoff
 
