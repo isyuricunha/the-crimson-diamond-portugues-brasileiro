@@ -6,7 +6,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from urllib.parse import urlsplit
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
 WORK = Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ from sources import update
 from toolkit import apply, load
 import transactions as txn
 from crimson_ags import PATCH
-from release import ASSET, Client, REPO, changes, publish
+from release import ASSET, LAUNCHER, Client, REPO, changes, publish
 from workspace import canonical_json
 
 
@@ -28,7 +29,7 @@ class GitHub:
         self.calls = []
         self.head = None
         self.fail_upload = False
-        self.members = {PATCH}
+        self.asset_name = ASSET
 
     def __call__(self, request):
         parsed = urlsplit(request.full_url)
@@ -68,14 +69,17 @@ class GitHub:
             payload = self.releases[int(parts[2])]
             if method == "POST":
                 assert parsed.netloc == "uploads.github.com"
-                assert parsed.query == "name=PTBR.zip"
+                assert parse_qs(parsed.query) == {"name": [self.asset_name]}
                 assert not payload["assets"]
                 if self.fail_upload:
                     self.fail_upload = False
                     return 503, b"{}"
-                with ZipFile(BytesIO(request.data)) as zipped:
-                    assert zipped.namelist() == sorted(self.members)
-                asset = {"name": ASSET, "state": "uploaded", "size": len(request.data),
+                if self.asset_name == LAUNCHER:
+                    assert request.data == b"MZ mock launcher"
+                else:
+                    with ZipFile(BytesIO(request.data)) as zipped:
+                        assert zipped.namelist() == [PATCH]
+                asset = {"name": self.asset_name, "state": "uploaded", "size": len(request.data),
                          "digest": "sha256:" + sha256(request.data).hexdigest()}
                 payload["assets"].append(asset)
                 return 201, canonical_json(asset)
@@ -166,12 +170,15 @@ class ReleaseTests(unittest.TestCase):
         self.write(OVERRIDES, b"{}")
         for name in WINDOWS_FILES:
             self.write(f"PTBR/{name}", b"fixture for the Windows package")
-        self.server.members.update(WINDOWS_FILES)
+        self.server.asset_name = LAUNCHER
         second = self.commit_build(b"original")
         self.assertEqual((self.root / "PTBR" / PATCH).read_bytes(), tra)
-        self.assertEqual(self.run_publish(second)["tag"], "v1.0.1")
-        self.assertIn("Jogar PT-BR.cmd", self.server.releases[2]["body"])
-        self.assertEqual(self.run_publish(second)["status"], "unchanged")
+        with patch("release.compile_launcher", return_value=b"MZ mock launcher") as compile_launcher:
+            self.assertEqual(self.run_publish(second)["tag"], "v1.0.1")
+            self.assertEqual(set(compile_launcher.call_args.args[0]), WINDOWS_FILES | {PATCH})
+            self.assertIn(LAUNCHER, self.server.releases[2]["body"])
+            self.assertEqual(self.run_publish(second)["status"], "unchanged")
+            compile_launcher.assert_called_once()
 
     def test_resume_interrupted_draft(self):
         sha = self.commit_build(b"native v1")

@@ -9,6 +9,8 @@ import re
 import subprocess
 import sys
 import time
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -23,6 +25,7 @@ from workspace import canonical_json, indexed
 REPO = "isyuricunha/the-crimson-diamond-portugues-brasileiro"
 WEB = f"https://github.com/{REPO}"
 ASSET = "PTBR.zip"
+LAUNCHER = "Jogar-PT-BR.exe"
 SEMVER = re.compile(r"v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")
 SHA = re.compile(r"[0-9a-f]{40}")
 NATIVE_RECEIPT = re.compile(r"<!-- crimson-tra-sha256: ([0-9a-f]{64}) -->")
@@ -58,7 +61,7 @@ class Client:
         headers = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {self.token}",
                    "User-Agent": "Crimson-Diamond-PTBR", "X-GitHub-Api-Version": "2022-11-28"}
         if data is not None:
-            headers["Content-Type"] = "application/zip" if upload else "application/json"
+            headers["Content-Type"] = "application/octet-stream" if upload else "application/json"
         body = data if upload or data is None else canonical_json(data)
         request = Request(f"https://{host}/repos/{REPO}{path}", body, headers, method=method)
         for attempt in range(3):
@@ -106,6 +109,22 @@ def git(root, *args):
     return result.stdout
 
 
+def compile_launcher(files):
+    env = dict(os.environ, CGO_ENABLED="0", GOOS="windows", GOARCH="amd64", GOAMD64="v1",
+               GOENV="off", GOFLAGS="", GOTOOLCHAIN="local")
+    with TemporaryDirectory(prefix="crimson-launcher-") as directory:
+        staging = Path(directory)
+        for name, content in files.items():
+            (staging / name).write_bytes(content)
+        result = subprocess.run(
+            ["go", "build", "-trimpath", "-buildvcs=false", "-ldflags", "-s -w -H=windowsgui",
+             "-o", LAUNCHER, "launcher.go"], cwd=staging, env=env, capture_output=True,
+        )
+        if result.returncode:
+            raise ValueError(f"Go recusou a build do launcher: {result.stderr.decode(errors='replace').strip()}")
+        return (staging / LAUNCHER).read_bytes()
+
+
 def package(root, receipt):
     if set(receipt["output"]) not in ALLOWED_PACKAGES:
         raise ValueError("inventário de arquivos não autorizado no ZIP")
@@ -115,6 +134,11 @@ def package(root, receipt):
         if not content or sha256(content).hexdigest() != digest:
             raise ValueError(f"arquivo mudou após a verificação: {name}")
         files[name] = content
+    if set(files) == WINDOWS_PACKAGE:
+        launcher = compile_launcher(files)
+        if not launcher.startswith(b"MZ"):
+            raise ValueError("o launcher gerado não é um executável Windows")
+        return launcher
     output = BytesIO()
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as zip_file:
         for name, content in files.items():
@@ -162,19 +186,18 @@ def notes(tag, previous_tag, changelog, version, windows_patch=False):
         "- Atualização do pacote nativo com os mesmos textos em português."
     ])
     comparison = f"\n\n[Comparar versões]({WEB}/compare/{previous_tag}...{tag})" if previous_tag else ""
+    asset = LAUNCHER if windows_patch else ASSET
     install = (
-        "Feche o jogo e extraia o ZIP em uma pasta de sua preferência. "
-        "Com Python 3.10 ou mais recente, rode "
-        '`py -3 aplicar-ptbr.py "C:\\pasta do jogo"` na pasta extraída. '
-        "Depois abra `Jogar PT-BR.cmd` na pasta do jogo."
+        f"Feche o jogo e copie `{LAUNCHER}` para a pasta do executável original. "
+        f"Abra `{LAUNCHER}`. Na primeira execução ele cria a cópia traduzida e inicia o jogo."
         if windows_patch else
         "Feche o jogo e extraia o ZIP na pasta do executável. "
         f"Deixe `{PATCH}` ao lado do jogo e selecione PTBR no configurador."
     )
     return (
         f"# The Crimson Diamond em português brasileiro · {tag}\n\n"
-        f"## 📦 Download\n\n[Baixar PTBR.zip]({WEB}/releases/download/{tag}/{ASSET}). "
-        "O arquivo instalável está em Assets. Os arquivos Source code contêm o projeto.\n\n"
+        f"## 📦 Download\n\n[Baixar {asset}]({WEB}/releases/download/{tag}/{quote(asset)}). "
+        "O download está em Assets. Os arquivos Source code contêm o projeto.\n\n"
         f"## ✨ O que mudou\n\n{summary}{comparison}\n\n"
         "## 🛠️ Como instalar ou atualizar\n\n"
         f"{install} [Guia completo]({WEB}#como-instalar).\n\n"
@@ -187,16 +210,17 @@ def notes(tag, previous_tag, changelog, version, windows_patch=False):
     )
 
 
-def confirm_asset(release, *, zipped=None):
+def confirm_asset(release, *, name=None, content=None):
     assets = release["assets"]
-    if len(assets) != 1 or assets[0]["name"] != ASSET or assets[0]["state"] != "uploaded":
+    allowed = {name} if name else {ASSET, LAUNCHER}
+    if len(assets) != 1 or assets[0]["name"] not in allowed or assets[0]["state"] != "uploaded":
         raise ValueError("release contém anexos inesperados ou incompletos")
     digest = assets[0].get("digest", "")
     if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest or ""):
         raise ValueError("GitHub não confirmou o SHA-256 do anexo")
-    if zipped is not None and (digest != "sha256:" + sha256(zipped).hexdigest()
-                               or assets[0]["size"] != len(zipped)):
-        raise ValueError("anexo existente diverge do ZIP verificado")
+    if content is not None and (digest != "sha256:" + sha256(content).hexdigest()
+                                or assets[0]["size"] != len(content)):
+        raise ValueError("anexo existente diverge do pacote verificado")
 
 
 def publish(root, client, commit, ref):
@@ -257,9 +281,12 @@ def publish(root, client, commit, ref):
     tag_sha = client.tag(tag)
     if tag_sha and tag_sha != commit:
         raise ValueError(f"tag aponta para outro commit: {tag}")
-    zipped = package(root, receipt)
+    content = package(root, receipt)
     changelog = changes(historic(root, previous_sha) if previous_sha else {}, historic(root, commit))
     windows_patch = set(receipt["output"]) == WINDOWS_PACKAGE
+    asset = LAUNCHER if windows_patch else ASSET
+    if windows_patch and previous_output.get("launcher.go") != receipt["output"]["launcher.go"]:
+        changelog.append("- Launcher único para preparar a tradução e abrir o jogo.")
     if windows_patch and previous_output.get("crimson-windows.bsdiff") != receipt["output"]["crimson-windows.bsdiff"]:
         changelog.append("- Patch Windows com menu, fontes acentuadas, tutorial e comandos em português em teste.")
     if windows_patch and previous_output and previous_output.get(PATCH) != receipt["output"][PATCH] and not changelog:
@@ -281,15 +308,15 @@ def publish(root, client, commit, ref):
     if not draft["draft"] or draft["tag_name"] != tag:
         raise ValueError("o rascunho mudou durante a publicação")
     if not draft["assets"]:
-        client.request("POST", path + "/assets?" + urlencode({"name": ASSET}), zipped, upload=True)
-    confirm_asset(client.request("GET", path), zipped=zipped)
+        client.request("POST", path + "/assets?" + urlencode({"name": asset}), content, upload=True)
+    confirm_asset(client.request("GET", path), name=asset, content=content)
     check_head()
     client.request("PATCH", path, {**payload, "draft": False})
     published = client.request("GET", path)
     if published["draft"] or published["prerelease"] or published["tag_name"] != tag or client.tag(tag) != commit:
         raise ValueError("publicação não confirmada")
-    confirm_asset(published, zipped=zipped)
-    return {"status": "published", "tag": tag, "asset": ASSET}
+    confirm_asset(published, name=asset, content=content)
+    return {"status": "published", "tag": tag, "asset": asset}
 
 
 def main():

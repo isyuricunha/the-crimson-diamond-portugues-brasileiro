@@ -9,7 +9,7 @@ from workspace import canonical_json, fingerprint, immutable
 
 BUILD = "translation-work/build-manifest.json"
 OVERRIDES = "translation-work/tra-overrides.json"
-WINDOWS_FILES = frozenset({"aplicar-ptbr.py", "crimson-windows.bsdiff"})
+WINDOWS_FILES = frozenset({"launcher.go", "crimson-windows.bsdiff"})
 NATIVE_FILES = frozenset({PATCH})
 WINDOWS_PACKAGE = NATIVE_FILES | WINDOWS_FILES
 ALLOWED_PACKAGES = (NATIVE_FILES, WINDOWS_PACKAGE)
