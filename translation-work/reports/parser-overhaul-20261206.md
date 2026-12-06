@@ -110,3 +110,12 @@ A campanha da v1.0.12 chegou aos créditos em uma rota iniciada do zero. Ela reg
 - A rota observada mostrou 18 cartões do epílogo em inglês. A auditoria de `EpiloguePortraitGUI` confirmou 140 chaves narrativas localizadas nesta família, incluindo alternativas sem prova em jogo. Uma chave de rota alternativa não foi incluída no recorte seguro. Não se afirma cobertura de todas as combinações de final.
 
 A mesma build Windows preserva os 15.604 IDs de migração e não propõe atualizações de origem. Quatro entradas existentes receberam apenas correções da coluna PT-BR; as 143 chaves suplementares usam hashes e operandos, sem introduzir novas fontes no catálogo. O inventário de release permanece idêntico, e as mesmas oito chaves mantêm a publicação bloqueada. Nenhum save foi aberto ou modificado, e o candidato não foi testado no jogo.
+
+
+## Tratamento nativo aprovado das oito mensagens pendentes
+
+A atualização do candidato posterior à matriz substitui somente oito mensagens de estado por textos neutros aprovados pelo mantenedor. O TRA permanece byte por byte igual ao candidato anterior: não traz as chaves de origem nem uma codificação dessas falas. A auditoria original conserva cada um dos oito hashes como requisito. Eles só contam como cobertos quando o delta entrega os oito literais neutros aprovados, completos e com preenchimento nulo, e não lê nenhum dos intervalos originais.
+
+Em uma cópia isolada da edição 24742677, o verificador confere a identidade do executável original, vincula cada hash a um único operando de exibição e comprova que cada troca chega ao mesmo wrapper no executável reconstruído. Comparamos também o executável resultante e os blocos do delta com o candidato anterior: fora dos oito intervalos, os bytes do executável não mudam; o delta não inclui as chaves suprimidas e não usa os intervalos correspondentes como entrada. Nenhum comando, ramo, sprite ou save foi modificado. Estes testes são de arquivo e fluxo nativo, não reteste em jogo. A versão instalada por jogadores não foi modificada.
+
+A correção de apresentação dos autosaves ainda não é segura neste motor, e uma variante do epílogo sem observação de campo ficou fora do recorte. O candidato precisa de revisão independente e reteste dos cenários publicados antes de qualquer publicação.

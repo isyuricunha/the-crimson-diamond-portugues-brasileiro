@@ -6,6 +6,7 @@ import re
 from catalog import DEPLOYMENT, PRISTINE, SOURCE_BUILD, inventory, SOURCE
 from crimson_ags import PATCH, archive, decode_tra, encode_tra, scripts
 import transactions as txn
+from native_neutral_display import PATH as NEUTRAL_DISPLAY, release_keys
 from workspace import canonical_json, fingerprint, immutable
 
 BUILD = "translation-work/build-manifest.json"
@@ -26,10 +27,12 @@ def release_inputs(root, files):
     return overrides
 
 
-def release_receipt(manifest, records, overrides, output):
+def release_receipt(manifest, records, overrides, output, neutral_display=None):
     receipt = {**expected(manifest, records), "output": output}
     if overrides is not None:
         receipt["tra_overrides_sha256"] = txn.digest(overrides)
+    if neutral_display is not None:
+        receipt["native_neutral_display_sha256"] = txn.digest(neutral_display)
     return receipt
 
 
@@ -154,7 +157,9 @@ def build(root, load, check_sources, *, pristine=None):
             raise ValueError("round-trip TRA divergiu")
         observed.update({f"PTBR/{name}": digest for name, digest in files.items()})
         observed[f"PTBR/{PATCH}"] = files.get(PATCH)
-        receipt = release_receipt(manifest, records, overrides, {**files, PATCH: txn.digest(data)})
+        neutral = txn.read(txn.managed(root, NEUTRAL_DISPLAY))
+        observed[NEUTRAL_DISPLAY] = txn.digest(neutral)
+        receipt = release_receipt(manifest, records, overrides, {**files, PATCH: txn.digest(data)}, neutral)
         txn.commit(root, {f"PTBR/{PATCH}": data, BUILD: canonical_json(receipt)}, observed=observed)
         return receipt
 
@@ -169,7 +174,8 @@ def verify(root, load, check_sources):
     receipt = json.loads(raw)
     output = output_files(root)
     overrides = release_inputs(root, output)
-    if PATCH not in output or receipt != release_receipt(manifest, records, overrides, output):
+    neutral = txn.read(txn.managed(root, NEUTRAL_DISPLAY))
+    if PATCH not in output or receipt != release_receipt(manifest, records, overrides, output, neutral):
         raise ValueError("a saída PTBR está alterada, incompleta ou desatualizada")
     return receipt
 
@@ -208,7 +214,7 @@ def release_coverage(root, visible_keys):
 
 def verify_release(root, load, check_sources):
     receipt = verify(root, load, check_sources)
-    keys = read_coverage(root)["keys"]
+    keys = set(read_coverage(root)["keys"])
     raw_tra = txn.read(txn.managed(root, f"PTBR/{PATCH}"))
     if txn.digest(raw_tra) != receipt["output"][PATCH]:
         raise ValueError("publicação bloqueada: tradução mudou depois da verificação")
@@ -218,6 +224,9 @@ def verify_release(root, load, check_sources):
         if translation.get(source) != entry["text"]:
             raise ValueError("publicação bloqueada: sobrescrita não corresponde ao TRA")
     covered = set(coverage(translation)["keys"])
-    if missing := set(keys) - covered:
+    neutral = release_keys(root, receipt, covered)
+    if neutral - keys:
+        raise ValueError("publicação bloqueada: substituição nativa fora do inventário obrigatório")
+    if missing := keys - covered - neutral:
         raise ValueError(f"publicação bloqueada: {len(missing)} chaves obrigatórias sem tradução")
     return receipt

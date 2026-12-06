@@ -45,7 +45,7 @@ class Reader:
         return size
 
 
-def archive(data):
+def archive_extents(data):
     end = len(data)
     if data.endswith(FOOTER):
         end -= len(FOOTER) + 8
@@ -75,7 +75,12 @@ def archive(data):
         if offset < last or offset + size > end:
             raise ValueError(f"invalid CLIB extent: {name}")
         last = offset + size
-    return {name: data[offset:offset + size] for name, offset, size in entries}
+    return {name: (offset, size) for name, offset, size in entries}
+
+
+def archive(data):
+    return {name: data[offset:offset + size]
+            for name, (offset, size) in archive_extents(data).items()}
 
 
 def game_header(data):

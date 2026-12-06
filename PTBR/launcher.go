@@ -22,7 +22,7 @@ const (
 	localizedName = "The Crimson Diamond - PT-BR.exe"
 	language      = "Crimson-PTBR"
 	sourceSHA     = "e94e0894272785396f11ab796d9f9f91ca504ade29f33c5bf05cae8d555356e0"
-	targetSHA     = "e3d71d4b926c8fcdf4d015a691298821ea5a50743c5445642b597955454517f5"
+	targetSHA     = "424f023f70ce5fa12bfe3619067602f8bcb2ea9a3a8473351f2255c60eb6b58e"
 	targetSize    = 164858839
 )
 

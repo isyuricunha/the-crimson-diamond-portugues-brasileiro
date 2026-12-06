@@ -233,9 +233,10 @@ def main(argv=None, root=ROOT):
                 report = txn.read(txn.managed(root, REPORT))
                 result = json.loads(report) if report else {"entries": [], "native": []}
         elif args.command in {"audit-display", "release-coverage"}:
-            from build import release_coverage, verify
+            from build import coverage, release_coverage, verify
             from catalog import PRISTINE, from_installation, missing_display
             from crimson_ags import PATCH, DisplayMode, decode_tra
+            from native_neutral_display import release_keys
             from sources import installation
 
             _, original = installation(args.game_root)
@@ -243,10 +244,19 @@ def main(argv=None, root=ROOT):
             if args.command == "release-coverage":
                 result = release_coverage(root, (record["EN"] for record in records))
             else:
-                verify(root, load, source_checks)
-                translation = decode_tra(txn.read(txn.managed(root, f"PTBR/{PATCH}")))
+                receipt = verify(root, load, source_checks)
+                raw = txn.read(txn.managed(root, f"PTBR/{PATCH}"))
+                if txn.digest(raw) != receipt["output"][PATCH]:
+                    raise ValueError("a tradução mudou após a verificação")
+                translation = decode_tra(raw)
+                neutral = release_keys(root, receipt, set(coverage(translation)["keys"]), pristine=original)
                 missing = missing_display(records, translation)
+                if neutral - missing.keys():
+                    raise ValueError("substituição nativa fora das chaves observadas")
+                missing = {key: value for key, value in missing.items() if key not in neutral}
                 result = {"source_sha256": PRISTINE, "missing_count": len(missing), "missing": missing}
+                if neutral:
+                    result["neutralized"] = sorted(neutral)
         elif args.command == "doctor":
             from doctor import doctor
             result = doctor(root, load, source_checks, args.windows_development)
