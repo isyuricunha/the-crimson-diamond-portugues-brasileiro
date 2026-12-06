@@ -1,5 +1,6 @@
 """Read-only AGS 3.6.1 CLIB/SCOM reader and deterministic TRA codec."""
 
+from enum import Enum
 from dataclasses import dataclass
 from struct import pack, unpack
 from pathlib import PurePosixPath
@@ -234,15 +235,27 @@ DISPLAY_ARGUMENTS = {
 }
 
 
-WRAPPED_DISPLAY_ARGUMENTS = {
+# This is the stable wrapper vocabulary of the accepted source catalog.
+# Audit findings are hash-anchored overrides, not new editable source rows.
+CATALOG_DISPLAY_WRAPPERS = {
     "MyLateDisplay": (0, "messages"), "AddNote": (0, "messages"),
-    # Inventory Views forwards the text argument, not the sprite number,
-    # to DisplayAtY; this wrapper supplies the forensic close-up captions.
-    "ExamineCloseup": (1, "messages"),
     **{name: (0, "dialogue") for name in
        ("NancyHmph", "NancySurprised", "NancyScared", "NancyThinkScared", "NessaEnraged")},
 }
-AUDITED_DISPLAY_ARGUMENTS = DISPLAY_ARGUMENTS | WRAPPED_DISPLAY_ARGUMENTS
+AUDIT_ONLY_DISPLAY_WRAPPERS = {
+    # The native implementations forward argument 1 to DisplayAtY.
+    # Argument 0 is a sprite, not text.
+    name: (1, "messages") for name in
+    ("ExamineCloseup", "ExamineCloseup2", "ShowInvCloseup", "ExaminePrint")
+}
+
+
+class DisplayMode(Enum):
+    DIRECT = "direct"
+    CATALOG_WRAPPERS = "catalog-wrappers"
+    CATALOG_LOCAL = "catalog-local"
+    CATALOG_CUPBOARDS = "catalog-cupboards"
+    AUDIT = "audit"
 
 # Eavesdrop_mod.asc passes these two parameters to MyLateDisplay.
 # Stack offsets 8 + 4 * argument_index in the exported implementations
@@ -255,9 +268,16 @@ CUPBOARD_DISPLAY_ARGUMENTS = {
 }
 
 
-def display_literals(compiled, *, include_wrappers=False, include_local=False,
-                     include_cupboards=False):
-    display = AUDITED_DISPLAY_ARGUMENTS if include_wrappers else DISPLAY_ARGUMENTS
+def display_literals(compiled, *, mode=DisplayMode.DIRECT):
+    if not isinstance(mode, DisplayMode):
+        raise ValueError("invalid AGS display scan mode")
+    include_wrappers = mode is not DisplayMode.DIRECT
+    include_local = mode in (DisplayMode.CATALOG_LOCAL, DisplayMode.CATALOG_CUPBOARDS, DisplayMode.AUDIT)
+    include_cupboards = mode in (DisplayMode.CATALOG_CUPBOARDS, DisplayMode.AUDIT)
+    wrappers = CATALOG_DISPLAY_WRAPPERS
+    if mode is DisplayMode.AUDIT:
+        wrappers = wrappers | AUDIT_ONLY_DISPLAY_WRAPPERS
+    display = DISPLAY_ARGUMENTS | wrappers if include_wrappers else DISPLAY_ARGUMENTS
     regs = {}
     args = []
     stack = []
@@ -329,8 +349,8 @@ def display_literals(compiled, *, include_wrappers=False, include_local=False,
             line = operands[0]
         elif op == 23 and include_local:
             fn = regs.get(operands[0])
-            if fn and fn[0] == "local" and fn[1] in WRAPPED_DISPLAY_ARGUMENTS:
-                argument, category = WRAPPED_DISPLAY_ARGUMENTS[fn[1]]
+            if fn and fn[0] == "local" and fn[1] in wrappers:
+                argument, category = wrappers[fn[1]]
                 value = stack[-1 - argument] if len(stack) > argument else None
                 if value and value[0] == "string" and value[1].strip():
                     yield pc, line, fn[1], category, value[1], None

@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from build import build, verify
 from catalog import SOURCE, SOURCE_BUILD, dialogue_context, translation_catalog
-from crimson_ags import PATCH, Script, archive, decode_tra, display_literals, encode_tra, game_header, scripts, room_blocks, room_names
+from crimson_ags import PATCH, DisplayMode, Script, archive, decode_tra, display_literals, encode_tra, game_header, scripts, room_blocks, room_names
 from native_fixture import fixture
 from sources import installation, update
 from toolkit import apply, load, source_checks
@@ -55,7 +55,7 @@ class NativeTests(unittest.TestCase):
                 39, 2, 6, 3, 0, 33, 3, 35, 2, 5)
         program = Script(code, {9: 3, 18: 4}, ["MyLateDisplay"], {}, [("room21.asc", 0)], {9: line})
         self.assertEqual(list(display_literals(program)), [])
-        unit, = display_literals(program, include_wrappers=True)
+        unit, = display_literals(program, mode=DisplayMode.CATALOG_WRAPPERS)
         self.assertEqual(unit[1:5], (3573, "MyLateDisplay", "messages", line))
 
     def test_audit_reads_local_display_calls_from_the_stack(self):
@@ -63,8 +63,8 @@ class NativeTests(unittest.TestCase):
                 6, 3, 0, 23, 3, 2, 1, 8, 5)
         program = Script(code, {9: 3, 16: 2}, [], {0: "MyLateDisplay$2"},
                          [("GlobalScript.asc", 0)], {9: "Jack is here."})
-        self.assertEqual(list(display_literals(program, include_wrappers=True)), [])
-        unit, = display_literals(program, include_wrappers=True, include_local=True)
+        self.assertEqual(list(display_literals(program, mode=DisplayMode.CATALOG_WRAPPERS)), [])
+        unit, = display_literals(program, mode=DisplayMode.CATALOG_LOCAL)
         self.assertEqual(unit[1:5], (4650, "MyLateDisplay", "messages", "Jack is here."))
 
     def test_cupboard_audit_extracts_only_the_two_display_parameters(self):
@@ -83,9 +83,8 @@ class NativeTests(unittest.TestCase):
             code.extend([33, 3, 35, count, 5])
             program = Script(tuple(code), fixups, [name], {},
                              [("room21.asc", 0)], strings)
-            self.assertEqual(list(display_literals(program, include_wrappers=True)), [])
-            visible = list(display_literals(program, include_wrappers=True,
-                                            include_cupboards=True))
+            self.assertEqual(list(display_literals(program, mode=DisplayMode.CATALOG_WRAPPERS)), [])
+            visible = list(display_literals(program, mode=DisplayMode.CATALOG_CUPBOARDS))
             self.assertEqual([row[4] for row in visible],
                              [f"argument {index}" for index in positions])
 

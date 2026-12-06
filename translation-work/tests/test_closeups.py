@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from build import override_entries
-from crimson_ags import Script, decode_tra, display_literals
+from crimson_ags import DisplayMode, Script, decode_tra, display_literals
 
 
 class CloseupTests(unittest.TestCase):
@@ -25,7 +25,7 @@ class CloseupTests(unittest.TestCase):
             {2: caption},
         )
         self.assertEqual(list(display_literals(script)), [])
-        self.assertEqual(list(display_literals(script, include_wrappers=True)),
+        self.assertEqual(list(display_literals(script, mode=DisplayMode.AUDIT)),
                          [(17, None, "ExamineCloseup", "messages", caption, None)])
 
     def test_release_keeps_key_for_critical_magnified_evidence(self):

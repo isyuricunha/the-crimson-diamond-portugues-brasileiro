@@ -19,6 +19,8 @@ BUILD = "translation-work/build-manifest.json"
 
 
 def load(root):
+    from catalog import validate_catalog_key
+
     txn.refuse_pending(root)
     manifest_bytes = txn.read(txn.managed(root, MANIFEST))
     if manifest_bytes is None:
@@ -55,6 +57,7 @@ def load(root):
             raise ValueError(f"contagem inválida em {name}")
         for record in rows:
             validate_translation(record)
+            validate_catalog_key(record["key"])
         records.extend(rows)
         batches[name] = rows
     indexed(records)
@@ -230,24 +233,20 @@ def main(argv=None, root=ROOT):
                 report = txn.read(txn.managed(root, REPORT))
                 result = json.loads(report) if report else {"entries": [], "native": []}
         elif args.command in {"audit-display", "release-coverage"}:
-            from build import coverage, verify
-            from catalog import from_installation
-            from crimson_ags import PATCH, decode_tra
+            from build import release_coverage, verify
+            from catalog import PRISTINE, from_installation, missing_display
+            from crimson_ags import PATCH, DisplayMode, decode_tra
             from sources import installation
 
             _, original = installation(args.game_root)
-            records = read_json(from_installation(original, include_wrappers=True,
-                                                  include_local=True, include_cupboards=True))["records"]
+            records = read_json(from_installation(original, mode=DisplayMode.AUDIT))["records"]
             if args.command == "release-coverage":
-                result = coverage(record["EN"] for record in records)
+                result = release_coverage(root, (record["EN"] for record in records))
             else:
                 verify(root, load, source_checks)
                 translation = decode_tra(txn.read(txn.managed(root, f"PTBR/{PATCH}")))
-                missing = {}
-                for record in records:
-                    if record["EN"] not in translation:
-                        missing.setdefault(record["EN"], []).append(f"{record['asset']}#{record['key']}")
-                result = {"missing_count": len(missing), "missing": dict(sorted(missing.items()))}
+                missing = missing_display(records, translation)
+                result = {"source_sha256": PRISTINE, "missing_count": len(missing), "missing": missing}
         elif args.command == "doctor":
             from doctor import doctor
             result = doctor(root, load, source_checks, args.windows_development)
@@ -273,7 +272,8 @@ def main(argv=None, root=ROOT):
                 else:
                     result = {"removed": txn.prune(root, False)}
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        return int(bool(result.get("rejected")))
+        return int(bool(result.get("rejected"))
+                   or (args.command == "audit-display" and result["missing_count"] > 0))
     except (OSError, ValueError, TypeError, KeyError, zlib.error) as error:
         print(f"erro: {error}", file=sys.stderr)
         return 1

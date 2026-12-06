@@ -179,18 +179,36 @@ def coverage(keys):
             "keys": sorted({txn.digest(key.encode("cp1252")) for key in keys})}
 
 
-def verify_release(root, load, check_sources):
-    receipt = verify(root, load, check_sources)
+def read_coverage(root, *, required=True):
     raw = txn.read(txn.safe_path(root, COVERAGE))
     if raw is None:
+        if not required:
+            return None
         raise ValueError("publicação bloqueada: inventário de cobertura ausente")
     profile = json.loads(raw)
+    if not isinstance(profile, dict):
+        raise ValueError("publicação bloqueada: inventário de cobertura inválido")
     keys = profile.get("keys")
     if (profile.get("schema") != 1 or profile.get("source_sha256") != PRISTINE
             or not isinstance(keys, list) or not keys
             or any(not isinstance(key, str) or not re.fullmatch(r"[0-9a-f]{64}", key) for key in keys)
             or keys != sorted(set(keys))):
         raise ValueError("publicação bloqueada: inventário de cobertura inválido")
+    return profile
+
+
+def release_coverage(root, visible_keys):
+    """Add verified display keys without dropping prior nonliteral requirements."""
+    observed = coverage(visible_keys)
+    previous = read_coverage(root, required=False)
+    if previous is not None:
+        observed["keys"] = sorted(set(observed["keys"]) | set(previous["keys"]))
+    return observed
+
+
+def verify_release(root, load, check_sources):
+    receipt = verify(root, load, check_sources)
+    keys = read_coverage(root)["keys"]
     raw_tra = txn.read(txn.managed(root, f"PTBR/{PATCH}"))
     if txn.digest(raw_tra) != receipt["output"][PATCH]:
         raise ValueError("publicação bloqueada: tradução mudou depois da verificação")

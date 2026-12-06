@@ -5,8 +5,10 @@ from hashlib import sha256
 import re
 from urllib.parse import quote
 
-from crimson_ags import (EXE, PATCH, archive, game_header, scripts, script,
-                         display_literals, gui_text, room_blocks, room_names, inventory_names)
+from crimson_ags import (
+    AUDIT_ONLY_DISPLAY_WRAPPERS, EXE, PATCH, DisplayMode, archive, display_literals,
+    game_header, gui_text, inventory_names, room_blocks, room_names, script, scripts,
+)
 from workspace import canonical_json, read_json
 
 SOURCE = "crimson-english.json"
@@ -44,8 +46,7 @@ def dialogue_context(actor, section):
             "referent": {"certainty": "unknown"}, "script": section}
 
 
-def from_installation(data, *, include_wrappers=False, include_local=False,
-                      include_cupboards=False):
+def from_installation(data, *, mode=DisplayMode.DIRECT):
     digest = sha256(data).hexdigest()
     if digest != PRISTINE:
         raise ValueError(f"executável não reconhecido ({digest}); use uma cópia original verificada da build 24742677")
@@ -82,8 +83,7 @@ def from_installation(data, *, include_wrappers=False, include_local=False,
                 raise ValueError(f"SCOM sem sessão única em {asset}")
             section = compiled.sections[0][0]
             ordinal = defaultdict(int)
-            visible = display_literals(compiled, include_wrappers=include_wrappers,
-                                       include_local=include_local, include_cupboards=include_cupboards)
+            visible = display_literals(compiled, mode=mode)
             for pc, line, api, category, text, actor in visible:
                 if len(text.encode("cp1252")) > 1022:
                     raise ValueError(f"string de exibição excede limite TRA em {section}:{line}")
@@ -105,20 +105,38 @@ def from_installation(data, *, include_wrappers=False, include_local=False,
 
 
 def translation_catalog(data):
-    """Extend the existing catalog with one editable row per newly discovered TRA key."""
+    """Reproduce the accepted catalog with its original pass order and IDs."""
     baseline = read_json(from_installation(data))
     known = {row["EN"] for row in baseline["records"]}
-    # Keep the earlier extraction passes first, so a new wrapper cannot
-    # steal the stable ID of an already accepted translation key.
-    for include_local, include_cupboards in ((False, False), (True, False), (True, True)):
-        audited = read_json(from_installation(data, include_wrappers=True,
-                                             include_local=include_local,
-                                             include_cupboards=include_cupboards))
-        for row in audited["records"]:
+    # Earlier passes own the ID for text also found by later passes.
+    for mode in (DisplayMode.CATALOG_WRAPPERS, DisplayMode.CATALOG_LOCAL,
+                 DisplayMode.CATALOG_CUPBOARDS):
+        extracted = read_json(from_installation(data, mode=mode))
+        for row in extracted["records"]:
             if row["EN"] not in known:
                 known.add(row["EN"])
                 baseline["records"].append(row)
     return canonical_json(baseline)
+
+
+def validate_catalog_key(key):
+    """Keep audit-only source strings out of the editable catalog and batches."""
+    if not isinstance(key, str) or not key:
+        raise ValueError("identidade de origem AGS inválida")
+    parts = key.rsplit(":", 2)
+    if len(parts) == 3 and parts[1] in AUDIT_ONLY_DISPLAY_WRAPPERS:
+        raise ValueError("entrada exclusiva da auditoria; use uma âncora TRA por hash")
+
+
+def missing_display(records, translated):
+    """Report source-safe evidence without printing extracted English literals."""
+    missing = defaultdict(list)
+    for row in records:
+        source = row["EN"]
+        if source not in translated:
+            digest = sha256(source.encode("cp1252")).hexdigest()
+            missing[digest].append(f"{row['asset']}#{row['key']}")
+    return dict(sorted(missing.items()))
 
 
 def inventory(source):
@@ -143,6 +161,7 @@ def inventory(source):
                 or not isinstance(row["category"], str)
                 or len(row["EN"].encode("cp1252")) > 1022):
             raise ValueError(f"registro de origem AGS inválido: {row.get('key')}")
+        validate_catalog_key(row["key"])
         identity = quote(row["asset"], safe="") + "#" + quote(row["key"], safe=":")
         records.append({**row, "id": identity, "source_file": SOURCE, "PTBR": ""})
     if not records:
