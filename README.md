@@ -8,7 +8,7 @@
 *Em Crimson, toda pista merece um segundo olhar.*
 
 **[Guia em português](https://isyuricunha.github.io/the-crimson-diamond-portugues-brasileiro/)** ·
-**[Baixar tradução](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/releases/latest)** ·
+**[Baixar tradução](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/releases)** ·
 [Como instalar](#como-instalar)
 
 [Steam](https://store.steampowered.com/app/1098770/The_Crimson_Diamond/) ·
@@ -20,13 +20,16 @@
 
 Em 1914, a notícia de um diamante leva Nancy Maple à cidade fantasma de Crimson, no norte de Ontário. Entre os hóspedes, uma conversa ouvida pela metade pode valer tanto quanto uma amostra de rocha. Você investiga digitando comandos.
 
+## 📦 Download
+
+O instalador **Jogar-PT-BR.exe**, quando disponível, fica em *Assets* na [página de versões](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/releases). Escolha a versão mais recente que inclua o arquivo.
+
 ## Como instalar
 
 Para a edição de PC no **Windows, versão 1.10v6, build 24742677**. Você precisa ter o jogo original instalado.
 
-1. Na [página da versão mais recente](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/releases/latest), baixe o arquivo **Jogar-PT-BR.exe** em *Assets*.
-2. Feche o jogo. Na Steam, use **Gerenciar → Explorar arquivos locais** para encontrar a pasta de `The Crimson Diamond - Full Game.exe`.
-3. Copie `Jogar-PT-BR.exe` para essa pasta e abra o arquivo. Ele verifica a edição, prepara a cópia localizada e inicia o jogo em PT-BR.
+1. Feche o jogo. Na Steam, use **Gerenciar → Explorar arquivos locais** para encontrar a pasta de `The Crimson Diamond - Full Game.exe`.
+2. Copie `Jogar-PT-BR.exe` para essa pasta e abra o arquivo. Ele verifica a edição, prepara a cópia localizada e inicia o jogo em PT-BR.
 
 Para atualizar a tradução, feche o jogo e substitua `Jogar-PT-BR.exe` pelo arquivo da versão nova. Para jogar no idioma original, abra o executável do jogo.
 
