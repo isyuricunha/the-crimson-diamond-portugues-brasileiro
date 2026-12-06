@@ -113,16 +113,54 @@ class Guide(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown retest entry"):
             build.add_retests(deepcopy(source), bad)
 
+    def test_public_commands_only_include_observed_working_inputs(self):
+        historic = build.read("commands")
+        build.add_retests(historic, build.read("retests-v1013"))
+        picks = build.read("player-commands")
+        public = list(build.player_commands(historic, picks))
+        self.assertEqual({row["chapter"] for row in public}, set(range(1, 8)))
+        self.assertEqual(public, build.json.loads((build.OUT/"dados"/"comandos.json").read_text()))
+        rows = {row["id"]: row for row in public}
+        self.assertEqual(rows["c6-05"]["inputs"], [{"language": "pt-BR", "text": "cavar com pazinha"}])
+        self.assertEqual(rows["c5-06"]["inputs"], [{"language": "en", "text": "examine liquid"}])
+        self.assertEqual([x["language"] for x in rows["c6-02"]["inputs"]], ["pt-BR", "en"])
+        bad = deepcopy(picks)
+        next(row for row in bad if row["id"] == "c5-07")["picks"] = [
+            {"language": "pt_br", "text": "pegar botão", "build": "v1.0.12"}]
+        with self.assertRaisesRegex(ValueError, "Unverified"):
+            list(build.player_commands(historic, bad))
+        newer = deepcopy(historic)
+        next(row for row in newer if row["id"] == "c1-01")["pt_br"].append(
+            {"text": "FALAR COM KIMI", "status": "rejected", "build": "v1.0.14"})
+        with self.assertRaisesRegex(ValueError, "rejected by newer evidence"):
+            list(build.player_commands(newer, picks))
+
     def test_chapters_and_spoilers(self):
-        c=build.read("chapters");self.assertEqual(len(c),7)
-        for chapter in c:
-            page=(build.OUT/build.chapter_path(chapter["chapter"])/"index.html").read_text()
-            self.assertNotIn("<details open",page)
-            for g in chapter["goals"]:
-                self.assertIn('class="fold">'+build.esc(g["solution"]),page)
-        home=(build.OUT/"index.html").read_text()
-        self.assertNotIn("Fake will", home)
-        self.assertIn("fontes/",home)
+        chapters = build.read("chapters")
+        self.assertEqual(len(chapters), 7)
+        for chapter in chapters:
+            doc = (build.OUT/build.chapter_path(chapter["chapter"])/"index.html").read_text()
+            self.assertNotRegex(doc, r"<details[^>]*\bopen\b")
+            for goal in chapter["goals"]:
+                self.assertIn(f'id="{goal["id"]}"', doc)
+                self.assertIn(build.esc(goal["hint"]), doc)
+                self.assertIn(build.esc(goal["next"]), doc)
+                self.assertTrue(goal["steps"])
+                for step in goal["steps"]:
+                    self.assertIn(f"<li>{build.esc(step)}</li>", doc)
+        home = (build.OUT/"index.html").read_text()
+        self.assertIn("fontes/", home)
+        for search_source in [build.OUT/"index.html", build.OUT/"comandos"/"index.html",
+                              *sorted((build.OUT/"dados").glob("*.json"))]:
+            for answer in ("testamento falso", "observar aves", "amêndoas confeitadas"):
+                self.assertNotIn(answer, search_source.read_text().casefold())
+
+    def test_public_pages_and_datasets_do_not_publish_qa(self):
+        docs = list(build.OUT.glob("**/index.html")) + list((build.OUT/"dados").glob("*.json"))
+        for path in docs:
+            text = path.read_text()
+            self.assertNotRegex(text, r"(?i)\bv1\.0\.\d+|aceito em jogo|recusado em jogo|retastes?|retestes?|candidata|testedOn|command-history")
+        self.assertEqual({p.name for p in (build.OUT/"dados").iterdir()}, {"busca.json", "comandos.json"})
 
 if __name__=="__main__":
     unittest.main()

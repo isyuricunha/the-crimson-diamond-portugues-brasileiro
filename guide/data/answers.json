@@ -1,111 +1,91 @@
 [
   {
-    "section": "Caderno de Nancy",
+    "section": "O caderno de Nancy",
     "items": [
       {
         "question": "Margot teve ajuda no caso do broche?",
-        "answer": "Sim.",
-        "english": "Yes"
+        "answer": "Sim."
       },
       {
-        "question": "Quem ajudou no caso do broche?",
-        "answer": "Jack.",
-        "english": "Jack"
+        "question": "Quem ajudou Margot com o broche?",
+        "answer": "Jack."
       },
       {
-        "question": "Quem levou as canecas de prata?",
-        "answer": "Margot. Esta pergunta depende de Nancy ter visto a cristaleira antes e depois do roubo.",
-        "english": "Margot"
+        "question": "Quem tirou as canecas de prata da cristaleira?",
+        "answer": "Margot. A pergunta aparece se você examinou a cristaleira antes e depois do roubo."
       },
       {
-        "question": "Quem ajudou a tirar as canecas?",
-        "answer": "Nathan. Pergunte a ele pelas canecas quando já souber o que sumiu.",
-        "english": "Nathan"
+        "question": "Quem ajudou com as canecas?",
+        "answer": "Nathan. Pergunte a ele pelas canecas quando já souber o que sumiu."
       },
       {
-        "question": "Qual hóspede usou uma identidade falsa?",
-        "answer": "Albert.",
-        "english": "Albert"
+        "question": "Quem usava outro nome?",
+        "answer": "Albert."
       },
       {
-        "question": "Por que Kimi foi a Crimson?",
-        "answer": "Ela queria observar aves. O mapa e o caderno de desenhos ajudam a conferir a história.",
-        "english": "Birding"
+        "question": "O que Kimi foi fazer em Crimson?",
+        "answer": "Observar aves. Confira o caderno de desenhos e o mapa dela."
       },
       {
-        "question": "Qual era a relação entre Nathan e Evan?",
-        "answer": "Eram amigos.",
-        "english": "Friends"
+        "question": "Como Nathan e Evan se conheciam?",
+        "answer": "Eram amigos."
       },
       {
         "question": "O que Nathan e Jack esconderam?",
-        "answer": "Diamantes.",
-        "english": "Diamonds"
+        "answer": "Diamantes."
       },
       {
         "question": "Onde Jack guardou as pedras?",
-        "answer": "No defumadouro.",
-        "english": "Smokehouse"
+        "answer": "No defumadouro."
       },
       {
-        "question": "Jack tinha um caso com Margot?",
-        "answer": "Não. O estojo ajuda a explicar as visitas.",
-        "english": "No"
+        "question": "Jack e Margot tinham um caso?",
+        "answer": "Não. O estojo explica as visitas."
       },
       {
         "question": "O que Nessa trouxe para ameaçar Evan?",
-        "answer": "As amêndoas confeitadas.",
-        "english": "Almonds"
+        "answer": "As amêndoas confeitadas."
       }
     ]
   },
   {
-    "section": "Depoimento a Murdoch",
+    "section": "A conversa com Murdoch",
     "items": [
       {
-        "question": "Como situar Nessa no ancoradouro?",
-        "answer": "Apresente a garrafa de servir com a digital dela.",
-        "english": "Decanter"
+        "question": "Que pista coloca Nessa no ancoradouro?",
+        "answer": "A garrafa de servir tem a digital dela."
       },
       {
-        "question": "E fora do ancoradouro?",
-        "answer": "Cabelo, pegadas e amêndoas. Informe os itens separadamente.",
-        "english": "Hair / shoeprints / almonds"
+        "question": "Que pistas colocam Nessa fora do ancoradouro?",
+        "answer": "Cabelo, pegadas e amêndoas. Apresente uma de cada vez."
       },
       {
-        "question": "O que indica que Evan foi mantido no defumadouro?",
-        "answer": "As fibras de corda no chão.",
-        "english": "Rope fibres"
+        "question": "Que pista mostra que Evan ficou no defumadouro?",
+        "answer": "As fibras de corda que estavam no chão."
       },
       {
-        "question": "Como Nancy descobriu o destino de Evan?",
-        "answer": "O desenho na parede lembra um biscoito hallongrotta.",
-        "english": "Hallongrotta symbol"
+        "question": "Como Nancy descobriu para onde Evan foi?",
+        "answer": "O desenho na parede lembra um biscoito hallongrotta."
       },
       {
-        "question": "O que sustenta o relato de intimidação de Evan?",
-        "answer": "As amêndoas.",
-        "english": "Almonds"
+        "question": "Que pista sustenta o relato de Evan sobre a ameaça?",
+        "answer": "As amêndoas."
       },
       {
-        "question": "O que liga Corvus às cenas?",
-        "answer": "O botão e as pegadas.",
-        "english": "Button / shoeprints"
+        "question": "O que liga Corvus aos lugares investigados?",
+        "answer": "O botão e as pegadas."
       },
       {
-        "question": "Qual documento sustenta a suspeita de fraude?",
-        "answer": "O testamento falso encontrado na pasta.",
-        "english": "Fake will"
+        "question": "Que documento mostra a fraude?",
+        "answer": "O testamento falso que estava na pasta."
       },
       {
-        "question": "Que outras pistas comprometem Albert?",
-        "answer": "A bagagem, os relatórios e a ponte.",
-        "english": "Luggage / reports / bridge"
+        "question": "Que pistas ajudam a explicar o que Albert fez?",
+        "answer": "A bagagem, os relatórios e a ponte."
       },
       {
-        "question": "Quais provas entregar sobre a morte de Margot?",
-        "answer": "O cabelo dela, o frasco da cachoeira, o copo de Margot e a caixa de papel pega-moscas.",
-        "english": "Hair / jar / glass / flypaper box"
+        "question": "O que apresentar sobre a morte de Margot?",
+        "answer": "O cabelo dela, o frasco da cachoeira, o copo de Margot e a caixa de papel pega-moscas."
       }
     ]
   }

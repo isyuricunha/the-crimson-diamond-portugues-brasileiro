@@ -1,0 +1,446 @@
+[
+  {
+    "id": "c1-01",
+    "action": "Falar com Kimi",
+    "scene": "No quarto que Nancy divide com ela.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "falar com Kimi"
+      }
+    ]
+  },
+  {
+    "id": "c1-02",
+    "action": "Abrir a gaveta da cristaleira",
+    "scene": "Perto da cristaleira, no quarto de Nancy.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "abrir a gaveta"
+      }
+    ]
+  },
+  {
+    "id": "c1-03",
+    "action": "Ver o que tem na gaveta",
+    "scene": "Diante da gaveta aberta.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "olhar dentro da gaveta"
+      }
+    ]
+  },
+  {
+    "id": "c1-06",
+    "action": "Rever o que falta fazer",
+    "scene": "Na hospedaria, depois de falar com Kimi.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "revisar"
+      }
+    ]
+  },
+  {
+    "id": "c1-07",
+    "action": "Abrir a porta mais próxima",
+    "scene": "Junto à porta do quarto ou do corredor.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "abrir a porta"
+      }
+    ]
+  },
+  {
+    "id": "c1-10",
+    "action": "Ouvir atrás de uma porta",
+    "scene": "Chegue perto com o copo, por exemplo à porta do lavabo.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "ouvir com copo",
+        "build": "v1.0.13"
+      }
+    ]
+  },
+  {
+    "id": "c1-12",
+    "action": "Abrir o armário da cozinha",
+    "scene": "Fique diante do armário, do lado do fogão.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "abrir armario",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c2-03",
+    "action": "Olhar o galpão de jardinagem",
+    "scene": "Na área externa, diante do galpão.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "olhar galpão de jardinagem",
+        "build": "v1.0.11"
+      }
+    ]
+  },
+  {
+    "id": "c2-04",
+    "action": "Olhar a prateleira",
+    "scene": "Dentro do galpão de jardinagem.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "olhar prateleira",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c2-07",
+    "action": "Olhar a casa de barcos",
+    "scene": "Do lado de fora.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "OLHAR GALPAO DOS BARCOS",
+        "build": "v1.0.11"
+      }
+    ]
+  },
+  {
+    "id": "c2-08",
+    "action": "Olhar a canoa",
+    "scene": "Perto da casa de barcos.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "OLHAR CANOA",
+        "build": "v1.0.11"
+      }
+    ]
+  },
+  {
+    "id": "c2-10",
+    "action": "Pegar o martelo",
+    "scene": "Quando a caixa de pesca já estiver aberta.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "pegar martelo",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c2-12",
+    "action": "Pegar o apito",
+    "scene": "Depois de examinar o tronco no ancoradouro.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "pegar apito",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c2-14",
+    "action": "Examinar o prato",
+    "scene": "Depois de pegá-lo no armário da cozinha.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "examinar prato",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c2-15",
+    "action": "Abrir a porta da cozinha",
+    "scene": "Junto à saída mais próxima de Nancy.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "abrir porta",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c2-16",
+    "action": "Abrir a porta lateral da casa de barcos",
+    "scene": "Nos degraus laterais, junto à porta.",
+    "picks": [
+      {
+        "language": "en",
+        "text": "open side door",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c2-17",
+    "action": "Abrir a caixa de pesca",
+    "scene": "Dentro da casa de barcos, perto da caixa.",
+    "picks": [
+      {
+        "language": "en",
+        "text": "open box",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c2-18",
+    "action": "Examinar o tronco",
+    "scene": "No ancoradouro, perto do tronco oco.",
+    "picks": [
+      {
+        "language": "en",
+        "text": "examine log",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c3-07",
+    "action": "Revelar a digital da cristaleira",
+    "scene": "Diante da cristaleira, com o kit montado.",
+    "picks": [
+      {
+        "language": "en",
+        "text": "dust curio",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c3-08",
+    "action": "Recolher a digital da cristaleira",
+    "scene": "Depois de revelar a marca.",
+    "picks": [
+      {
+        "language": "en",
+        "text": "lift fingerprint",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c3-09",
+    "action": "Pedir uma digital a Nessa",
+    "scene": "No quarto de Nessa, com o kit de digitais.",
+    "picks": [
+      {
+        "language": "en",
+        "text": "ask for fingerprint",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c4-06",
+    "action": "Fechar a tela de exame",
+    "scene": "Com a tela de exame aproximado aberta.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "sair",
+        "build": "v1.0.13"
+      }
+    ]
+  },
+  {
+    "id": "c4-07",
+    "action": "Subir na cocheira",
+    "scene": "Na base da escada.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "subir escada",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c4-08",
+    "action": "Voltar ao piso de baixo",
+    "scene": "Do alto da escada da cocheira.",
+    "picks": [
+      {
+        "language": "en",
+        "text": "climb down ladder",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c4-09",
+    "action": "Abrir a porta mais próxima",
+    "scene": "À entrada da cocheira ou da sala de jantar.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "abrir porta",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c5-06",
+    "action": "Examinar o líquido",
+    "scene": "Perto dos vestígios no ancoradouro.",
+    "picks": [
+      {
+        "language": "en",
+        "text": "examine liquid",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c5-07",
+    "action": "Pegar o botão",
+    "scene": "Do lado de fora do defumadouro.",
+    "picks": [
+      {
+        "language": "en",
+        "text": "take button",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c5-08",
+    "action": "Examinar a parede",
+    "scene": "Dentro do defumadouro, depois de entrar.",
+    "picks": [
+      {
+        "language": "en",
+        "text": "examine wall",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c5-09",
+    "action": "Cheirar o símbolo",
+    "scene": "Dentro do defumadouro, perto da parede.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "cheirar simbolo",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c6-02",
+    "action": "Examinar o caminho",
+    "scene": "Já dentro da galeria da mina.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "examinar caminho",
+        "build": "v1.0.12"
+      },
+      {
+        "language": "en",
+        "text": "examine path",
+        "build": "v1.0.13"
+      }
+    ]
+  },
+  {
+    "id": "c6-05",
+    "action": "Escavar a entrada da mina",
+    "scene": "Junto aos escombros, com a pazinha no inventário.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "cavar com pazinha",
+        "build": "v1.0.13"
+      }
+    ]
+  },
+  {
+    "id": "c6-06",
+    "action": "Entrar na mina",
+    "scene": "Aproxime-se da passagem depois de abrir caminho.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "entrar na mina",
+        "build": "v1.0.13"
+      }
+    ]
+  },
+  {
+    "id": "c6-07",
+    "action": "Examinar as pegadas",
+    "scene": "Nas bifurcações da galeria.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "examinar pegadas",
+        "build": "v1.0.12"
+      }
+    ]
+  },
+  {
+    "id": "c7-01",
+    "action": "Responder sim",
+    "scene": "Ao falar com o professor na sala do depoimento.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "SIM",
+        "build": "v1.0.13"
+      }
+    ]
+  },
+  {
+    "id": "c7-02",
+    "action": "Responder não",
+    "scene": "Se essa for sua resposta no questionário do quarto.",
+    "picks": [
+      {
+        "language": "en",
+        "text": "NO",
+        "build": "v1.0.13"
+      }
+    ]
+  },
+  {
+    "id": "c7-03",
+    "action": "Pular uma pergunta do caderno",
+    "scene": "Com a pergunta aberta no quarto.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "pular",
+        "build": "v1.0.13"
+      }
+    ]
+  },
+  {
+    "id": "c7-04",
+    "action": "Passar uma pergunta do depoimento",
+    "scene": "Use quando a própria pergunta oferecer a opção de passar.",
+    "picks": [
+      {
+        "language": "pt_br",
+        "text": "PASSAR",
+        "build": "v1.0.13"
+      }
+    ]
+  }
+]
