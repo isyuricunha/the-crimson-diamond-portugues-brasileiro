@@ -8,6 +8,7 @@
     "styles/verify-theme.mjs": "393766485b213553112d1a0c323b3abcc52cbd15bb09c3934c1e4db5678f5a51",
     "LICENSE.txt": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
     "NOTICE": "b6efea81bcac3fb51da5d544135f2032bc56be537e1abe03fdfbd46eff50a608",
-    "CREDITS.md": "7921aa80e42788ce96ec197b5e9aa6bac9ba38354283b77e67f0bac62655d698"
+    "CREDITS.md": "7921aa80e42788ce96ec197b5e9aa6bac9ba38354283b77e67f0bac62655d698",
+    "src/effects/starfield-depth.ts": "b1cea270eeeb0cd6fc6df08b60d49addce3f63b5b600d37a568e0d4c565820aa"
   }
 }

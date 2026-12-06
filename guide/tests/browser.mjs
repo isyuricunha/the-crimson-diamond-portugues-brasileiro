@@ -4,6 +4,7 @@ import {readFile,stat,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {chromium} from 'playwright';
+import {verifyStarfield} from './starfield.mjs';
 
 const folder=path.join(path.dirname(fileURLToPath(import.meta.url)),'..','_site');
 const prefix='/the-crimson-diamond-portugues-brasileiro/';
@@ -73,10 +74,12 @@ try{
     for(const extra of ['fontes/','evidencias/']){await route(extra);await fit();}
     await ctx.close();console.log('Chromium '+width+'px: routes, keyboard, spoilers, filters, YuTheme, reduced motion, accessibility passed');
   }
+  await verifyStarfield(browser,url,folder,shots);
   const nojs=await browser.newContext({javaScriptEnabled:false});
   const p=await nojs.newPage();await p.goto(url+'capitulo-2/');
   await p.locator('summary').first().click();assert(await p.locator('details').first().locator('.fold').isVisible());
-  await p.goto(url);assert.equal(await p.locator('.chaplist a').count(),7);await nojs.close();
+  await p.goto(url);assert.equal(await p.locator('.chaplist a').count(),7);
+  assert.equal(await p.locator('#fundo-estrelado canvas').count(),0);await nojs.close();
   assert.deepEqual(errors,[]);
 }finally{
   if(browser)await browser.close();

@@ -11,6 +11,7 @@
   "devDependencies": {
     "axe-core": "4.14.1",
     "geist": "1.9.2",
-    "playwright": "1.65.2"
+    "playwright": "1.65.2",
+    "typescript": "5.9.3"
   }
 }

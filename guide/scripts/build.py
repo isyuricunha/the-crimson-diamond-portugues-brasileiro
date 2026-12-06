@@ -6,6 +6,7 @@ import json
 import posixpath
 import re
 import shutil
+import subprocess
 import time
 from pathlib import Path
 from urllib.error import URLError
@@ -64,10 +65,25 @@ def fetch_theme():
                 raise ValueError("Unexpected upstream digest for " + name)
             cache.parent.mkdir(parents=True, exist_ok=True)
             cache.write_bytes(data)
-        shutil.copy2(cache, dest / Path(name).name)
+        target = dest / (name if name.startswith("src/") else Path(name).name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(cache, target)
     contract = json.loads((dest / "theme-contract.json").read_text())
     if contract["version"] != lock["version"] or contract["cssSha256"] != lock["files"]["styles/yutheme.css"]:
         raise ValueError("YuTheme contract differs from locked core")
+    effect = "src/effects/starfield-depth.ts"
+    # Keep the byte-identical sources beside their AGPL notices. Compile only
+    # the official, dependency-free browser entry point; do not rewrite it.
+    target = dest / "effects"
+    target.mkdir()
+    subprocess.run([
+        "node", str(ROOT / "node_modules/typescript/bin/tsc"),
+        "--strict", "--target", "esnext", "--module", "esnext",
+        "--typeRoots", str(ROOT / ".cache" / "types"),
+        "--outDir", str(target), str(dest / effect),
+    ], check=True, cwd=ROOT)
+    (target / "starfield-depth.js").rename(target / "starfield.js")
+
 
 def chapter_path(n):
     return f"capitulo-{n}/"
@@ -116,7 +132,7 @@ def cmd_card(current, cmd):
 def layout(current, title, description, main, active, extra=""):
     asset=lambda p: esc(local(current,p))
     nav="".join(link(current,p,t, ' aria-current="page"' if active==p else '') for p,t in [("/","Capítulos"),("comandos/","Comandos"),("fontes/","Fontes")])
-    return f'''<!doctype html><html lang="pt-BR" data-theme="yu-dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>{esc(title)} | Caderno de Crimson</title><meta name="description" content="{esc(description)}"><link rel="icon" type="image/svg+xml" href="{asset("assets/marca.svg")}"><link rel="stylesheet" href="{asset("yutheme/yutheme.css")}"><link rel="stylesheet" href="{asset("assets/guia.css")}"><script src="{asset("assets/guia.js")}" defer></script></head><body><a href="#conteudo" class="skip">Pular para o conteúdo</a><header class="mast"><div class="bar"><a class="brand" href="{asset("/")}"><img alt="" src="{asset("assets/marca.svg")}" width="30" height="30"> Caderno de Crimson</a><nav aria-label="Principal">{nav}</nav></div></header><main id="conteudo" tabindex="-1">{main}</main><footer class="foot"><div><b>Caderno de Crimson</b><p>Guia de fãs em português. Jogo de Julia Minamata.</p></div><div>{link(current,"fontes/","Fontes e créditos")} · <a href="{REPO}/tree/main/guide">Código do guia</a></div></footer>{extra}</body></html>'''
+    return f'''<!doctype html><html lang="pt-BR" data-theme="yu-dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>{esc(title)} | Caderno de Crimson</title><meta name="description" content="{esc(description)}"><link rel="icon" type="image/svg+xml" href="{asset("assets/marca.svg")}"><link rel="stylesheet" href="{asset("yutheme/yutheme.css")}"><link rel="stylesheet" href="{asset("assets/guia.css")}"><script src="{asset("assets/guia.js")}" defer></script><script type="module" src="{asset("assets/estrelas.js")}"></script></head><body><div class="site-starfield" id="fundo-estrelado" aria-hidden="true"></div><a href="#conteudo" class="skip">Pular para o conteúdo</a><header class="mast"><div class="bar"><a class="brand" href="{asset("/")}"><img alt="" src="{asset("assets/marca.svg")}" width="30" height="30"> Caderno de Crimson</a><nav aria-label="Principal">{nav}</nav></div></header><main id="conteudo" tabindex="-1">{main}</main><footer class="foot"><div><b>Caderno de Crimson</b><p>Guia de fãs em português. Jogo de Julia Minamata.</p></div><div>{link(current,"fontes/","Fontes e créditos")} · <a href="{REPO}/tree/main/guide">Código do guia</a></div></footer>{extra}</body></html>'''
 
 def search_box(label, placeholder, mode):
     return f'''<div class="searchbox" data-mode="{mode}" hidden><label for="busca">{esc(label)}</label><div class="searchline"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="busca" placeholder="{esc(placeholder)}" autocomplete="off"><button id="limpar" type="button" hidden>Limpar</button></div><p id="total" class="feedback" role="status"></p><ul id="achados" class="hits" hidden></ul></div>'''
@@ -163,7 +179,7 @@ def command_index(chapters,commands):
 
 def sources():
     cur="fontes/"
-    body=f'''<header class="pagehead"><div class="crumb">{link(cur,"/","Índice")} / Créditos</div><h1>Fontes e créditos</h1></header><div class="single prose"><h2>Para continuar a investigação</h2><p><a href="{HINT}">Livro de pistas de Julia Minamata</a>: pistas oficiais, mapa da hospedaria e opções de desfecho em inglês.</p><p><a href="{WALK}">The Walkthrough King</a>: roteiro independente em inglês, com conquistas e caminhos alternativos.</p><p><a href="{REPO}">Tradução brasileira da comunidade Vai Brasil</a>: instalação, compatibilidade e notas sobre o interpretador de comandos.</p><h2>Sobre esta edição</h2><p>The Crimson Diamond é um jogo de Julia Minamata. Este guia de fãs reúne texto e ilustração próprios. Não inclui o jogo nem reproduz o mapa, a arte, os diálogos ou os textos dos guias consultados.</p><p>O conteúdo original do projeto segue a <a href="{REPO}/blob/main/LICENSE">licença do repositório</a>. Os nomes e as marcas do jogo pertencem aos respectivos titulares.</p><h2>Tipografia e tema</h2><p>YuTheme de Yuri Cunha, contrato visual 2.8.1, variante Dark. <a href="{THEME}">Código-fonte</a>, {link(cur,"yutheme/LICENSE.txt","licença AGPL-3.0-only")}, {link(cur,"yutheme/NOTICE","avisos")} e {link(cur,"yutheme/CREDITS.md","créditos do tema")}. A folha de estilo é distribuída sem alterações.</p><p>Fontes <a href="https://github.com/vercel/geist-font">Geist, de Vercel</a>, distribuídas sob a {link(cur,"assets/fonts/LICENSE.txt","SIL Open Font License")}.</p></div>'''
+    body=f'''<header class="pagehead"><div class="crumb">{link(cur,"/","Índice")} / Créditos</div><h1>Fontes e créditos</h1></header><div class="single prose"><h2>Para continuar a investigação</h2><p><a href="{HINT}">Livro de pistas de Julia Minamata</a>: pistas oficiais, mapa da hospedaria e opções de desfecho em inglês.</p><p><a href="{WALK}">The Walkthrough King</a>: roteiro independente em inglês, com conquistas e caminhos alternativos.</p><p><a href="{REPO}">Tradução brasileira da comunidade Vai Brasil</a>: instalação, compatibilidade e notas sobre o interpretador de comandos.</p><h2>Sobre esta edição</h2><p>The Crimson Diamond é um jogo de Julia Minamata. Este guia de fãs reúne texto e ilustração próprios. Não inclui o jogo nem reproduz o mapa, a arte, os diálogos ou os textos dos guias consultados.</p><p>O conteúdo original do projeto segue a <a href="{REPO}/blob/main/LICENSE">licença do repositório</a>. Os nomes e as marcas do jogo pertencem aos respectivos titulares.</p><h2>Tipografia e tema</h2><p>YuTheme de Yuri Cunha, contrato visual 2.8.1, variante Dark. <a href="{THEME}">Código-fonte</a>, {link(cur,"yutheme/LICENSE.txt","licença AGPL-3.0-only")}, {link(cur,"yutheme/NOTICE","avisos")} e {link(cur,"yutheme/CREDITS.md","créditos do tema")}. A folha de estilo e o {link(cur,"yutheme/src/effects/starfield-depth.ts","código-fonte do Starfield Depth")} são do mesmo commit upstream, sem alterações. O navegador recebe o módulo compilado a partir desse código.</p><p>Fontes <a href="https://github.com/vercel/geist-font">Geist, de Vercel</a>, distribuídas sob a {link(cur,"assets/fonts/LICENSE.txt","SIL Open Font License")}.</p></div>'''
     return layout(cur,"Fontes e créditos","Referências, créditos e direitos do guia e das dependências.",body,cur)
 
 def evidence():
