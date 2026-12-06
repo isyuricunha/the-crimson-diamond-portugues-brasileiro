@@ -46,6 +46,9 @@
       "poltrona",
       "poltronas"
     ],
+    "axe": [
+      "machado"
+    ],
     "ball": [
       "bola",
       "bola branca"
@@ -71,11 +74,32 @@
       "sala de bilhar",
       "sala de jogos"
     ],
+    "birdbath": [
+      "banheira dos passaros",
+      "banheira dos pássaros",
+      "banheira para passaros",
+      "banheira para pássaros",
+      "banheira de aves",
+      "banheira de passaros",
+      "banheira de pássaros"
+    ],
+    "birdhouse": [
+      "casinha",
+      "casinha de aves",
+      "casinha de passaros",
+      "casinha de pássaros"
+    ],
     "blue": [
       "azul"
     ],
     "boat": [
       "barco"
+    ],
+    "boathouse": [
+      "galpao dos barcos",
+      "galpão dos barcos",
+      "galpao de barcos",
+      "galpão de barcos"
     ],
     "boot": [
       "bota",
@@ -114,6 +138,10 @@
       "castical",
       "castiçal",
       "casticais"
+    ],
+    "canoe": [
+      "canoa",
+      "canoas"
     ],
     "carpet": [
       "tapete",
@@ -217,6 +245,10 @@
       "cômoda",
       "comoda"
     ],
+    "drink": [
+      "beber",
+      "beba"
+    ],
     "east": [
       "leste"
     ],
@@ -302,7 +334,8 @@
     ],
     "ice pick": [
       "picador de gelo",
-      "picareta de gelo"
+      "picareta de gelo",
+      "furador de gelo"
     ],
     "icebox": [
       "geladeira",
@@ -557,6 +590,14 @@
     "screen": [
       "biombo"
     ],
+    "shed": [
+      "galpao de jardinagem",
+      "galpão de jardinagem"
+    ],
+    "shelf": [
+      "prateleira",
+      "prateleiras"
+    ],
     "shoe": [
       "sapato",
       "sapatos"
@@ -688,6 +729,10 @@
       "guarda-roupa",
       "guardarroupa",
       "guarda roupa"
+    ],
+    "water": [
+      "agua",
+      "água"
     ],
     "wax": [
       "cera",

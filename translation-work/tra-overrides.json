@@ -7,6 +7,10 @@
     "previous": "'Look man' ou 'look person' também funcionam, se você tiver dificuldade com os nomes!",
     "text": "'olhar o homem' ou 'olhar a pessoa' também funcionam, se você tiver dificuldade com os nomes!"
   },
+  "Heed warnings and stay away from dangerous bodies of water!": {
+    "previous": null,
+    "text": "Respeite os avisos e fique longe de águas perigosas!"
+  },
   "I should 'ask Jack about cupboard'!": {
     "previous": "Preciso digitar 'ask Jack about cupboard'!",
     "text": "Preciso digitar 'perguntar ao Jack sobre o armário'!"
@@ -63,9 +67,17 @@
     "previous": "Se digitar 'open door', vai abrir a porta verde, não a porta do armário!",
     "text": "Se digitar 'abrir a porta', vai abrir a porta verde, não a porta do armário!"
   },
+  "It's a simple ice pick with a wooden handle. Maybe you could use this as a substitute for a mineralogist's pick!": {
+    "previous": "É um furador de gelo simples, com cabo de madeira. Talvez possa substituir uma ponta de teste de dureza!",
+    "text": "É um picador de gelo simples, com cabo de madeira. Talvez possa substituir uma ponta de teste de dureza!"
+  },
   "Jack is a tall, lean man with a shiny bald head. He is Mr. Richards' employee, and is in charge of the cooking, cleaning, gardening, and myriad other tasks the lodge might require. He's weary, but still seems to be in decent spirits. Jack is somewhere in his forties.": {
     "previous": null,
     "text": "Jack é alto, magro e tem uma careca reluzente. Trabalha para o sr. Richards e cuida da cozinha, da limpeza, do jardim e de tudo mais que o alojamento precisar. Parece cansado, mas ainda está de bom humor. Tem uns quarenta e poucos anos."
+  },
+  "Kimi Kishiro is a petite Asian lady in her late thirties. She's ruggedly dressed in knickerbockers and sensible shoes. She seems shy and doesn't reveal much about herself. During the train ride you managed to glean that her family emigrated from Japan in the 1870s.": {
+    "previous": null,
+    "text": "Kimi Kishiro é uma mulher asiática de baixa estatura, com quase quarenta anos. Veste calças curtas e folgadas e sapatos práticos. Parece tímida e fala pouco de si. Na viagem de trem, você soube que a família dela emigrou do Japão na década de 1870."
   },
   "Look at hat": {
     "previous": null,
@@ -95,13 +107,49 @@
     "previous": "É o meu chapéu verde! Experimente 'take hat'!",
     "text": "É o meu chapéu verde! Experimente 'pegar o chapéu'!"
   },
+  "The birdhouse is mounted on a tree.": {
+    "previous": null,
+    "text": "A casinha de pássaros está presa a uma árvore."
+  },
+  "The blue water pump probably comes in handy for watering the vegetable patch and refilling the bird bath.": {
+    "previous": null,
+    "text": "A bomba d'água azul deve ser útil para regar a horta e reabastecer a banheira dos pássaros."
+  },
+  "The canoe appears to be made of animal hide. The river's current may be strong, but the canoe looks up for the task.": {
+    "previous": null,
+    "text": "A canoa parece ser feita de couro. A correnteza é forte, mas a canoa parece dar conta."
+  },
   "The cupboard is made of a lovely fine-grained wood, though it's seen better days.": {
     "previous": null,
     "text": "O armário é de uma bela madeira de veios finos, mas já viu dias melhores."
   },
+  "The garden shed is sturdily built of wooden planks.": {
+    "previous": null,
+    "text": "O galpão de jardinagem é feito de tábuas resistentes."
+  },
   "The notebook will be displayed if you type 'note', or 'n'.": {
     "previous": "Digite NOTE ou N para abrir o caderno.",
     "text": "Digite CADERNO ou N para abrir o caderno."
+  },
+  "The shelves contain all sorts of garden-related miscellany: Plant food, pesticides, herbicides, seeds, pots, a spray bottle, watering can, and a lantern. Nothing particularly useful.": {
+    "previous": null,
+    "text": "As prateleiras guardam vários artigos de jardinagem: fertilizante, pesticidas, herbicidas, sementes, vasos, um borrifador, um regador e uma lanterna. Nada muito útil."
+  },
+  "The white marble bird bath is mounted on a pedestal.": {
+    "previous": null,
+    "text": "A banheira de mármore branco para pássaros fica sobre um pedestal."
+  },
+  "The wooden bird feeder sits atop a long pole, probably to keep the squirrels out.": {
+    "previous": null,
+    "text": "O comedouro de madeira fica sobre uma haste alta, provavelmente para afastar os esquilos."
+  },
+  "There is a boathouse and a dock here. A canoe bobs up and down with the river current. Cattails line the riverbed. You can see a cliff looming to the west, forest to the north, and the bridge to the east.": {
+    "previous": null,
+    "text": "Aqui ficam o galpão dos barcos e um cais. Uma canoa balança com a correnteza, e taboas crescem à margem do rio. A oeste, ergue-se um penhasco; ao norte fica a mata, e a leste, a ponte."
+  },
+  "There's a garden shed here, as well as a well-tended vegetable patch and a water pump. Bird amenities include a bird bath, bird feeder, and a birdhouse.": {
+    "previous": "Há um galpão de jardinagem aqui, além de uma horta bem cuidada e uma bomba d'água. Para as aves, há uma banheira, um comedouro e uma casinha.",
+    "text": "Há um galpão de jardinagem aqui, além de uma horta bem cuidada e uma bomba d'água. Para as aves, há uma banheira para pássaros, um comedouro e uma casinha."
   },
   "Try 'Ask KIMI about BROCHURE' or just 'Ask about BROCHURE'.": {
     "previous": "Tente 'Ask KIMI about BROCHURE' ou só 'Ask about BROCHURE'.",
@@ -147,6 +195,14 @@
     "previous": "Aperte a tecla de barra invertida ou digite PAUSE ou P para pausar. O jogo também pausa enquanto a caixa de comandos, o inventário ou o menu estão abertos.",
     "text": "Aperte a tecla de barra invertida ou digite PAUSAR ou P para pausar. O jogo também pausa enquanto a caixa de comandos, o inventário ou o menu estão abertos."
   },
+  "Using the ice pick, you chip a bit of ice off of the ice block.": {
+    "previous": "Com o furador de gelo, você tira uma lasca do bloco.",
+    "text": "Com o picador de gelo, você tira uma lasca do bloco."
+  },
+  "Using the ice pick, you chip a bit of ice off off the ice block.": {
+    "previous": "Você usa o furador de gelo para tirar uma lasca do bloco.",
+    "text": "Você usa o picador de gelo para tirar uma lasca do bloco."
+  },
   "When you first enter a room, it's useful to start by typing 'look'.": {
     "previous": "Ao entrar num cômodo pela primeira vez, vale a pena começar digitando 'look'.",
     "text": "Ao entrar num cômodo pela primeira vez, vale a pena começar digitando 'olhar'."
@@ -166,5 +222,29 @@
   "You can open the cupboard by typing 'open cupboard'.": {
     "previous": "Dá pra abrir o armário digitando 'open cupboard'.",
     "text": "Dá pra abrir o armário digitando 'abrir o armário'."
+  },
+  "You don't see anything exceptional about the ice pick. But it would make a fine pick for your fieldwork!": {
+    "previous": "Você não vê nada de especial no furador de gelo. Mas ele daria uma boa ponta para o seu trabalho de campo!",
+    "text": "Você não vê nada de especial no picador de gelo. Mas ele daria uma boa ponta para o seu trabalho de campo!"
+  },
+  "You open the main door and go outside.": {
+    "previous": null,
+    "text": "Você abre a porta principal e sai."
+  },
+  "You weren't ready for this jetty": {
+    "previous": null,
+    "text": "Você não estava pronta para esse cais"
+  },
+  "You've already gotten the ice pick; there's no longer any need to pour water on the ice.": {
+    "previous": "Você já pegou o furador de gelo. Não precisa mais despejar água no gelo.",
+    "text": "Você já pegou o picador de gelo. Não precisa mais despejar água no gelo."
+  },
+  "You've melted the ice, and there's now a dent where the ice pick used to be.": {
+    "previous": "Você derreteu o gelo. Agora há uma cavidade onde antes estava o furador de gelo.",
+    "text": "Você derreteu o gelo. Agora há uma cavidade onde antes estava o picador de gelo."
+  },
+  "[x] ice pick": {
+    "previous": "[x] Furador de gelo",
+    "text": "[x] Picador de gelo"
   }
 }

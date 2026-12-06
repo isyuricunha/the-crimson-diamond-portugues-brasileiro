@@ -18,6 +18,22 @@ def fixture(words):
 
 
 class ParserVocabularyTests(unittest.TestCase):
+    def test_fieldwork_outdoor_nouns_match_distinct_native_groups(self):
+        from parser_vocab import aliases
+        source = Path(__file__).resolve().parents[1] / "parser-vocabulary.json"
+        import json
+        mapping = dict(aliases(json.loads(source.read_text(encoding="utf-8"))))
+        for pt, en in {
+            "canoa": "canoe", "galpão dos barcos": "boathouse",
+            "galpão de jardinagem": "shed", "machado": "axe",
+            "prateleiras": "shelf", "beber": "drink", "água": "water",
+            "banheira para pássaros": "birdbath", "casinha": "birdhouse",
+            "picador de gelo": "ice pick", "furador de gelo": "ice pick",
+        }.items():
+            self.assertEqual(mapping[pt], en)
+        self.assertNotIn("galpão", mapping)
+        self.assertNotIn("banheira", mapping)
+
     def test_accented_aliases_preserve_english_and_unaccented_commands(self):
         original = fixture([("cupboard", 10), ("hat", 11), ("look", 12)])
         profile = {"synonyms": {"cupboard": ["armario", "armário"],
