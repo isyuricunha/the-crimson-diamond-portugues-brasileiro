@@ -1,0 +1,16 @@
+{
+  "name": "crimson-field-notes",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "test": "python3 -B -m unittest discover -s tests",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "geist": "1.9.2",
+    "playwright": "1.65.2"
+  }
+}

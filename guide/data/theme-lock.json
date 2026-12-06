@@ -1,0 +1,13 @@
+{
+  "repo": "isyuricunha/yutheme",
+  "revision": "30817d72c91144554da2602d07ef55fe30b1de82",
+  "version": "2.8.1",
+  "files": {
+    "styles/yutheme.css": "f49b1c4a69e0b0a5dd2faea20869ba66422d3c6c08bee75c298d0c672e001053",
+    "styles/theme-contract.json": "899f5862629dace9f5918ba9ba5610f3fac9d5986526fc3bb07180a31ca3132a",
+    "styles/verify-theme.mjs": "393766485b213553112d1a0c323b3abcc52cbd15bb09c3934c1e4db5678f5a51",
+    "LICENSE.txt": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+    "NOTICE": "b6efea81bcac3fb51da5d544135f2032bc56be537e1abe03fdfbd46eff50a608",
+    "CREDITS.md": "7921aa80e42788ce96ec197b5e9aa6bac9ba38354283b77e67f0bac62655d698"
+  }
+}

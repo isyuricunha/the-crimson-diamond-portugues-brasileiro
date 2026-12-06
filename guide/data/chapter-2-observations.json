@@ -1,0 +1,18 @@
+{
+  "build": "v1.0.11",
+  "revision": "e220b735304a7c339f99f9fa37e641c7c90d50d5",
+  "platform": "Windows",
+  "chapter": 2,
+  "description": "Verificação em jogo das interações externas do capítulo 2. A resposta nativa pode ser uma descrição ou recusa prevista, não necessariamente a obtenção de um item.",
+  "observed": [
+    "OLHAR CASINHA",
+    "OLHAR BANHEIRA PARA PASSAROS",
+    "OLHAR GALPAO DE JARDINAGEM",
+    "olhar galpão de jardinagem",
+    "OLHAR PRATELEIRA",
+    "PEGAR MACHADO",
+    "BEBER AGUA",
+    "OLHAR GALPAO DOS BARCOS",
+    "OLHAR CANOA"
+  ]
+}

@@ -1,0 +1,945 @@
+[
+  {
+    "id": "c1-01",
+    "chapter": 1,
+    "goal": "mapa",
+    "scene": "Quarto de Nancy",
+    "objective": "Conversar com Kimi",
+    "en": {
+      "text": "talk to Kimi",
+      "status": "reference",
+      "evidence": "https://www.walkthroughking.com/text/crimsondiamond.aspx"
+    },
+    "pt_br": [
+      {
+        "text": "falar com Kimi",
+        "status": "gameplay",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md",
+        "build": "Candidata Windows documentada em 05/12/2026"
+      }
+    ]
+  },
+  {
+    "id": "c1-02",
+    "chapter": 1,
+    "goal": "mapa",
+    "scene": "Quarto de Nancy",
+    "objective": "Abrir a gaveta da cristaleira",
+    "en": {
+      "text": "open drawer",
+      "status": "gameplay",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md"
+    },
+    "pt_br": [
+      {
+        "text": "abrir a gaveta",
+        "status": "gameplay",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md",
+        "build": "Candidata Windows documentada em 05/12/2026"
+      },
+      {
+        "text": "abrir gaveta",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c1-03",
+    "chapter": 1,
+    "goal": "mapa",
+    "scene": "Quarto de Nancy",
+    "objective": "Ver o interior da gaveta",
+    "en": {
+      "text": "look in drawer",
+      "status": "reference",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md"
+    },
+    "pt_br": [
+      {
+        "text": "olhar dentro da gaveta",
+        "status": "gameplay",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md",
+        "build": "Candidata Windows documentada em 05/12/2026"
+      }
+    ]
+  },
+  {
+    "id": "c1-04",
+    "chapter": 1,
+    "goal": "mapa",
+    "scene": "Quarto de Nancy",
+    "objective": "Recolher o folheto",
+    "en": {
+      "text": "take lodge map",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "pegar mapa",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      },
+      {
+        "text": "pegar folheto",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c1-05",
+    "chapter": 1,
+    "goal": "mapa",
+    "scene": "Quarto de Nancy",
+    "objective": "Consultar o mapa",
+    "en": {
+      "text": "look at lodge map",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "olhar mapa",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c1-06",
+    "chapter": 1,
+    "goal": "hospedes",
+    "scene": "Hospedaria",
+    "objective": "Rever o objetivo atual",
+    "en": {
+      "text": "review",
+      "status": "reference",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md"
+    },
+    "pt_br": [
+      {
+        "text": "revisar",
+        "status": "gameplay",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md",
+        "build": "Candidata Windows documentada em 05/12/2026"
+      },
+      {
+        "text": "ver objetivos",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c1-07",
+    "chapter": 1,
+    "goal": "hospedes",
+    "scene": "Corredor",
+    "objective": "Abrir a porta perto de Nancy",
+    "en": {
+      "text": "open door",
+      "status": "gameplay",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md"
+    },
+    "pt_br": [
+      {
+        "text": "abrir a porta",
+        "status": "gameplay",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md",
+        "build": "Candidata Windows documentada em 05/12/2026"
+      }
+    ]
+  },
+  {
+    "id": "c1-08",
+    "chapter": 1,
+    "goal": "hospedes",
+    "scene": "Sala de estar",
+    "objective": "Perguntar sobre diamantes",
+    "en": {
+      "text": "ask about diamond",
+      "status": "reference",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md"
+    },
+    "pt_br": [
+      {
+        "text": "perguntar sobre diamante",
+        "status": "gameplay",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md",
+        "build": "Candidata Windows documentada em 05/12/2026"
+      }
+    ]
+  },
+  {
+    "id": "c1-09",
+    "chapter": 1,
+    "goal": "jantar",
+    "scene": "Cozinha",
+    "objective": "Ajudar com a louça",
+    "en": {
+      "text": "help Jack",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "ajudar Jack",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c1-10",
+    "chapter": 1,
+    "goal": "jantar",
+    "scene": "Porta do quarto de Margot",
+    "objective": "Ouvir através da porta",
+    "en": {
+      "text": "listen with glass",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "escutar com copo",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      },
+      {
+        "text": "ouvir com copo",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c1-11",
+    "chapter": 1,
+    "goal": "jantar",
+    "scene": "Escritório",
+    "objective": "Ouvir sem interromper",
+    "en": {
+      "text": "hide behind tapestry",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "esconder atrás da tapeçaria",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c2-01",
+    "chapter": 2,
+    "goal": "partida",
+    "scene": "Jardim",
+    "objective": "Examinar a casinha de aves",
+    "en": {
+      "text": "look birdhouse",
+      "status": "candidate",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+    },
+    "pt_br": [
+      {
+        "text": "OLHAR CASINHA",
+        "status": "gameplay",
+        "evidence": "evidencias/#capitulo-2",
+        "build": "v1.0.11"
+      }
+    ]
+  },
+  {
+    "id": "c2-02",
+    "chapter": 2,
+    "goal": "partida",
+    "scene": "Jardim",
+    "objective": "Examinar o bebedouro de aves",
+    "en": {
+      "text": "look birdbath",
+      "status": "candidate",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+    },
+    "pt_br": [
+      {
+        "text": "OLHAR BANHEIRA PARA PASSAROS",
+        "status": "gameplay",
+        "evidence": "evidencias/#capitulo-2",
+        "build": "v1.0.11"
+      }
+    ]
+  },
+  {
+    "id": "c2-03",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Área externa",
+    "objective": "Observar o galpão de jardinagem",
+    "en": {
+      "text": "look shed",
+      "status": "candidate",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+    },
+    "pt_br": [
+      {
+        "text": "OLHAR GALPAO DE JARDINAGEM",
+        "status": "gameplay",
+        "evidence": "evidencias/#capitulo-2",
+        "build": "v1.0.11"
+      },
+      {
+        "text": "olhar galpão de jardinagem",
+        "status": "gameplay",
+        "evidence": "evidencias/#capitulo-2",
+        "build": "v1.0.11"
+      }
+    ]
+  },
+  {
+    "id": "c2-04",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Área externa",
+    "objective": "Examinar a prateleira",
+    "en": {
+      "text": "look shelf",
+      "status": "candidate",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+    },
+    "pt_br": [
+      {
+        "text": "OLHAR PRATELEIRA",
+        "status": "gameplay",
+        "evidence": "evidencias/#capitulo-2",
+        "build": "v1.0.11"
+      }
+    ]
+  },
+  {
+    "id": "c2-05",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Área externa",
+    "objective": "Tentar pegar o machado",
+    "en": {
+      "text": "take axe",
+      "status": "candidate",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+    },
+    "pt_br": [
+      {
+        "text": "PEGAR MACHADO",
+        "status": "gameplay",
+        "evidence": "evidencias/#capitulo-2",
+        "build": "v1.0.11"
+      }
+    ]
+  },
+  {
+    "id": "c2-06",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Área externa",
+    "objective": "Interagir com a água",
+    "en": {
+      "text": "drink water",
+      "status": "candidate",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+    },
+    "pt_br": [
+      {
+        "text": "BEBER AGUA",
+        "status": "gameplay",
+        "evidence": "evidencias/#capitulo-2",
+        "build": "v1.0.11"
+      }
+    ]
+  },
+  {
+    "id": "c2-07",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Área externa",
+    "objective": "Examinar a garagem de barcos",
+    "en": {
+      "text": "look boathouse",
+      "status": "candidate",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+    },
+    "pt_br": [
+      {
+        "text": "OLHAR GALPAO DOS BARCOS",
+        "status": "gameplay",
+        "evidence": "evidencias/#capitulo-2",
+        "build": "v1.0.11"
+      }
+    ]
+  },
+  {
+    "id": "c2-08",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Área externa",
+    "objective": "Examinar a canoa",
+    "en": {
+      "text": "look canoe",
+      "status": "candidate",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+    },
+    "pt_br": [
+      {
+        "text": "OLHAR CANOA",
+        "status": "gameplay",
+        "evidence": "evidencias/#capitulo-2",
+        "build": "v1.0.11"
+      }
+    ]
+  },
+  {
+    "id": "c2-09",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Galpão de jardinagem",
+    "objective": "Recolher a pazinha",
+    "en": {
+      "text": "take trowel",
+      "status": "reference",
+      "evidence": "https://www.walkthroughking.com/text/crimsondiamond.aspx"
+    },
+    "pt_br": [
+      {
+        "text": "pegar pazinha",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      },
+      {
+        "text": "pegar pá",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c2-10",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Garagem de barcos",
+    "objective": "Pegar o martelo",
+    "en": {
+      "text": "take hammer",
+      "status": "reference",
+      "evidence": "https://www.walkthroughking.com/text/crimsondiamond.aspx"
+    },
+    "pt_br": [
+      {
+        "text": "pegar martelo",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c2-11",
+    "chapter": 2,
+    "goal": "rochas",
+    "scene": "Bloco de rocha",
+    "objective": "Perguntar a Albert pelo estojo",
+    "en": {
+      "text": "ask Albert about kit",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "perguntar a Albert sobre o kit de campo",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c2-12",
+    "chapter": 2,
+    "goal": "rochas",
+    "scene": "Ancoradouro",
+    "objective": "Obter o apito",
+    "en": {
+      "text": "take whistle",
+      "status": "reference",
+      "evidence": "https://www.walkthroughking.com/text/crimsondiamond.aspx"
+    },
+    "pt_br": [
+      {
+        "text": "pegar apito",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c2-13",
+    "chapter": 2,
+    "goal": "caldo",
+    "scene": "Cozinha",
+    "objective": "Devolver a tigela",
+    "en": {
+      "text": "give bowl to Jack",
+      "status": "reference",
+      "evidence": "https://www.walkthroughking.com/text/crimsondiamond.aspx"
+    },
+    "pt_br": [
+      {
+        "text": "dar tigela para Jack",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c3-01",
+    "chapter": 3,
+    "goal": "estojo",
+    "scene": "Quarto e lareira",
+    "objective": "Recolher a fuligem",
+    "en": {
+      "text": "take soot",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "pegar fuligem",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c3-02",
+    "chapter": 3,
+    "goal": "estojo",
+    "scene": "Quarto de Margot",
+    "objective": "Encher o pote com fuligem",
+    "en": {
+      "text": "refill tin with soot",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "encher lata com fuligem",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c3-03",
+    "chapter": 3,
+    "goal": "modelos",
+    "scene": "Quarto de Corvus",
+    "objective": "Recolher o papel descartado",
+    "en": {
+      "text": "take paper",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "pegar papel",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c3-04",
+    "chapter": 3,
+    "goal": "modelos",
+    "scene": "Sala de bilhar",
+    "objective": "Encaçapar a bola",
+    "en": {
+      "text": "hit ball into pocket",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "acertar bola na caçapa",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c3-05",
+    "chapter": 3,
+    "goal": "biscoitos",
+    "scene": "Cozinha",
+    "objective": "Pegar gelo para o chá",
+    "en": {
+      "text": "take ice",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "pegar gelo",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c3-06",
+    "chapter": 3,
+    "goal": "biscoitos",
+    "scene": "Hospedaria",
+    "objective": "Comparar o conjunto de digitais",
+    "en": {
+      "text": "compare fingerprints",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "comparar digitais",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c4-01",
+    "chapter": 4,
+    "goal": "porao",
+    "scene": "Porão de mantimentos",
+    "objective": "Examinar o roupão",
+    "en": {
+      "text": "examine robe",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "examinar roupão",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c4-02",
+    "chapter": 4,
+    "goal": "porao",
+    "scene": "Porão de mantimentos",
+    "objective": "Guardar a chave",
+    "en": {
+      "text": "take key",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "pegar chave",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c4-03",
+    "chapter": 4,
+    "goal": "encontros",
+    "scene": "Garagem de barcos",
+    "objective": "Ouvir sem interromper",
+    "en": {
+      "text": "hide in canoe",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "esconder na canoa",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c4-04",
+    "chapter": 4,
+    "goal": "frasco",
+    "scene": "Cachoeira",
+    "objective": "Examinar o frasco",
+    "en": {
+      "text": "examine jar",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "examinar frasco",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c4-05",
+    "chapter": 4,
+    "goal": "mapakimi",
+    "scene": "Defumadouro",
+    "objective": "Coletar o sal-gema",
+    "en": {
+      "text": "take salt",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "pegar sal",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c5-01",
+    "chapter": 5,
+    "goal": "pegadas",
+    "scene": "Trilha do ancoradouro",
+    "objective": "Examinar os rastros",
+    "en": {
+      "text": "examine shoeprints",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "examinar pegadas",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c5-02",
+    "chapter": 5,
+    "goal": "pegadas",
+    "scene": "Hospedaria",
+    "objective": "Consultar os tamanhos registrados",
+    "en": {
+      "text": "size check",
+      "status": "reference",
+      "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/reports/gameplay-qa-20261205.md"
+    },
+    "pt_br": [
+      {
+        "text": "ver tamanhos",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c5-03",
+    "chapter": 5,
+    "goal": "simbolo",
+    "scene": "Defumadouro",
+    "objective": "Ver o chão da construção",
+    "en": {
+      "text": "examine floor",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "examinar chão",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c5-04",
+    "chapter": 5,
+    "goal": "pasta",
+    "scene": "Quarto de Corvus",
+    "objective": "Examinar o documento",
+    "en": {
+      "text": "examine will",
+      "status": "reference",
+      "evidence": "https://www.walkthroughking.com/text/crimsondiamond.aspx"
+    },
+    "pt_br": [
+      {
+        "text": "examinar testamento",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c5-05",
+    "chapter": 5,
+    "goal": "broche",
+    "scene": "Closet de Margot",
+    "objective": "Examinar o broche encontrado",
+    "en": {
+      "text": "examine brooch",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "examinar broche",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c6-01",
+    "chapter": 6,
+    "goal": "entrada",
+    "scene": "Entrada da mina",
+    "objective": "Observar os escombros",
+    "en": {
+      "text": "examine rubble",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "examinar escombros",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c6-02",
+    "chapter": 6,
+    "goal": "tunel",
+    "scene": "Galeria da mina",
+    "objective": "Examinar o caminho",
+    "en": {
+      "text": "examine path",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "examinar caminho",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c6-03",
+    "chapter": 6,
+    "goal": "tunel",
+    "scene": "Área do britador",
+    "objective": "Recolher o cristal",
+    "en": {
+      "text": "take crystal sample",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "pegar amostra de cristal",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c6-04",
+    "chapter": 6,
+    "goal": "caverna",
+    "scene": "Caverna",
+    "objective": "Retirar as amêndoas se a pista estiver disponível",
+    "en": {
+      "text": "take almonds",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "pegar amêndoas",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c7-01",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Quarto de Nancy",
+    "objective": "Responder afirmativamente",
+    "en": {
+      "text": "yes",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "sim",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c7-02",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Estação",
+    "objective": "Responder negativamente",
+    "en": {
+      "text": "no",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "não",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      },
+      {
+        "text": "nao",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c6-05",
+    "chapter": 6,
+    "goal": "entrada",
+    "scene": "Entrada da mina",
+    "objective": "Desobstruir a passagem com a pazinha",
+    "en": {
+      "text": "dig with trowel",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "cavar com pazinha",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  }
+]

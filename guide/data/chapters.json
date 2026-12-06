@@ -1,0 +1,249 @@
+[
+  {
+    "chapter": 1,
+    "title": "Chegada à hospedaria",
+    "summary": "O mapa da casa e as conversas da primeira noite.",
+    "checkpoint": "O convite para jantar aparece depois que Nancy se apresenta a todos.",
+    "goals": [
+      {
+        "id": "mapa",
+        "title": "Cadê o mapa?",
+        "scene": "Quarto de Nancy e Kimi",
+        "hint": "Kimi sabe qual móvel merece uma olhada. A gaveta não revela o que há dentro só porque está aberta.",
+        "solution": "Converse com Kimi. Abra a gaveta da cristaleira, vasculhe o interior e pegue o folheto. Examine o mapa para localizar os dois andares. Se Nancy estiver longe, aproxime-a antes de repetir o comando. Observe também o conteúdo da cristaleira antes do capítulo 3 se quiser investigar o que desaparece.",
+        "keywords": "gaveta cristaleira folheto brochura mapa Kimi quarto"
+      },
+      {
+        "id": "hospedes",
+        "title": "Quem ainda não conheci?",
+        "scene": "Hospedaria",
+        "hint": "Se falta uma pessoa, confira os cômodos que têm uma segunda porta. O quarto de Margot não dá direto para o corredor.",
+        "solution": "Partindo do quarto de hóspedes 1, visite Margot pela porta rosa dos aposentos do dono e Albert no quarto de empregados. No térreo, procure Nessa e Corvus na sala de estar, Evan e Nathan no jardim de inverno e Jack na cozinha. Fale com cada pessoa. Depois do aviso no caderno, vá à sala de jantar.",
+        "keywords": "pessoas hóspedes personagens apresentações Albert Kimi Margot Nathan Evan Corvus Nessa Jack quartos"
+      },
+      {
+        "id": "jantar",
+        "title": "O que fazer depois do jantar?",
+        "scene": "Cozinha e andar superior",
+        "hint": "Na cozinha há trabalho para duas pessoas. Guarde um copo: uma porta fechada não precisa encerrar uma conversa.",
+        "solution": "Ajude Jack com a louça. No armário de cima, à direita do fogão, pegue um copo. Suba até a porta rosa do quarto de Margot, chegue bem perto e escute com o copo. Para ouvir uma conversa opcional no escritório, esconda-se atrás da tapeçaria logo após o jantar, antes de ajudar Jack.",
+        "keywords": "copo jantar louça porta escutar tapeçaria ouvir Jack"
+      }
+    ],
+    "originalTitle": "Introductions"
+  },
+  {
+    "chapter": 2,
+    "title": "O trabalho de campo",
+    "summary": "Ferramentas emprestadas, três amostras e uma tigela para devolver.",
+    "checkpoint": "Quando as amostras estiverem registradas, há mais uma tarefa no jantar.",
+    "goals": [
+      {
+        "id": "partida",
+        "title": "Onde Kimi está esperando?",
+        "scene": "Entrada principal",
+        "hint": "Ela espera na mesma porta por onde vocês chegaram.",
+        "solution": "Desça até a entrada da frente. Quando Nancy voltar da estação, o trabalho passa para as margens do rio. Vale guardar um save aqui para voltar às conversas da manhã.",
+        "keywords": "Kimi estação trem entrada partida"
+      },
+      {
+        "id": "ferramentas",
+        "title": "O que substitui o estojo perdido?",
+        "scene": "Cozinha, galpões e garagem de barcos",
+        "hint": "Procure uma superfície de porcelana sem esmalte. Para as outras peças, pense no jardim, no gelo e na pescaria.",
+        "solution": "Na cozinha, examine o prato do armário sobre a pia. Com a chaleira quente, solte o cabo preso no gelo da geleira e pegue-o. No galpão de jardinagem, inspecione a prateleira e pegue a pazinha, a corda e a caixa de papel pega-moscas. O martelo fica na caixa de pesca, dentro da garagem de barcos.",
+        "keywords": "machado prateleira canoa galpão barco geleira picador pazinha martelo chaleira prato"
+      },
+      {
+        "id": "rochas",
+        "title": "Onde procurar as três amostras?",
+        "scene": "Rio e afloramentos",
+        "hint": "Cada amostra tem uma origem: margem do rio, paredão perto de Kimi e bloco de rocha perto de Albert.",
+        "solution": "Cave uma margem com a pazinha. No tronco oco do ancoradouro há um apito: toque perto de Kimi e recolha uma amostra do paredão depois que ela sair. Pergunte a Albert sobre o bloco de rocha para liberar o terceiro ponto. Observe e examine cada amostra antes de esfregá-la no prato; pergunte a Albert sobre o estojo quando o caderno pedir.",
+        "keywords": "amostra geologia penhasco margem rio pedreira glacial apito pato"
+      },
+      {
+        "id": "caldo",
+        "title": "Como encerrar o dia?",
+        "scene": "Sala de jantar e quarto de Margot",
+        "hint": "Jack vai querer a tigela de volta. Sair do quarto logo após a entrega muda como Nancy pode ouvir a conversa.",
+        "solution": "Jante, leve o caldo a Margot e espere pelo fim da visita de Nessa. Escute da porta com o copo ou fique atrás do biombo. Recolha a tigela vazia e devolva-a a Jack na cozinha.",
+        "keywords": "caldo tigela Nessa Margot biombo devolver"
+      }
+    ],
+    "originalTitle": "Excursions"
+  },
+  {
+    "chapter": 3,
+    "title": "O roubo",
+    "summary": "O primeiro caso exige conhecer as digitais dos moradores.",
+    "checkpoint": "As impressões dos objetos e das pessoas são partes distintas do mesmo quebra-cabeça.",
+    "goals": [
+      {
+        "id": "estojo",
+        "title": "Como montar um kit de digitais?",
+        "scene": "Hospedaria",
+        "hint": "Fuligem revela a marca; algo pegajoso permite recolhê-la. Ainda falta um recipiente que solte pouco pó.",
+        "solution": "Examine a caixa de joias de Nessa e a cristaleira quebrada. Pegue o esparadrapo na mesa de cabeceira dos aposentos de Evan e a lata de pó na penteadeira de Margot. Recolha fuligem da lareira e encha a lata. Revele e levante as marcas na cristaleira e na caixa de joias.",
+        "keywords": "digitais esparadrapo fuligem fita lata roubo joias cristaleira"
+      },
+      {
+        "id": "modelos",
+        "title": "Quem fornece digitais sem tanta resistência?",
+        "scene": "Quartos e jardim de inverno",
+        "hint": "Uma impressão de referência pode vir tanto da pessoa quanto de algo que ela acabou de tocar.",
+        "solution": "Peça uma digital a Nathan e outra a Nessa. Use o copo do quarto para a de Margot. No quarto de hóspedes 2, procure no lixo o papel descartado por Corvus. Na sala de bilhar, encaçape a bola branca duas vezes: primeiro Evan a toca, depois Nancy tem a chance de examiná-la. Se Evan ainda estiver deitado, obtenha uma outra digital primeiro.",
+        "keywords": "impressão digital papel caneca bola bilhar Corvus Nathan Evan"
+      },
+      {
+        "id": "biscoitos",
+        "title": "Como obter as digitais que faltam?",
+        "scene": "Cozinha e quartos",
+        "hint": "Na bandeja há dois tipos de biscoito. O cru interessa pelo formato; o assado, pelo que pode acompanhar.",
+        "solution": "Para Jack, derreta cera dos castiçais na caneca azul sobre o fogão. Derrame-a na marca do polegar do biscoito cru, resfrie-o na geleira e retire o molde comendo a massa. Para Albert, leve um biscoito assado com sal; siga a cena da bebida e recolha a digital do copo. Para Kimi, use gelo no chá e examine a caneca antes de devolvê-la cheia. Compare as digitais depois de fechar o conjunto.",
+        "keywords": "biscoito cera caneca geleira chá dedos digitais Albert Jack Kimi"
+      }
+    ],
+    "originalTitle": "Investigations"
+  },
+  {
+    "chapter": 4,
+    "title": "Uma morte na hospedaria",
+    "summary": "Pistas que podem desaparecer antes da reunião.",
+    "checkpoint": "Na sequência principal, procure Jack e Nathan; depois encontre Evan antes de voltar ao jantar.",
+    "goals": [
+      {
+        "id": "porao",
+        "title": "O que fica para trás quando saio?",
+        "scene": "Porão de mantimentos",
+        "hint": "A roupa de Margot guarda uma pista diferente das marcas no corpo. Não saia contando só com o que o jogo mostra de longe.",
+        "solution": "Examine Margot de perto: pele, unhas, boca e cabelo. Observe o cheiro da boca, recolha cabelo e vasculhe o roupão para obter a pequena chave. O copo de Margot e a caixa de papel pega-moscas ajudam a sustentar a conclusão mais tarde.",
+        "keywords": "roupa chave roupão porão cabelo pele boca unhas morte"
+      },
+      {
+        "id": "encontros",
+        "title": "Como encontrar o próximo encontro?",
+        "scene": "Ponte, cocheira e ancoradouro",
+        "hint": "O lugar onde Nancy encontra Nathan pela primeira vez não é onde ele vai esperá-la de novo.",
+        "solution": "Procure Jack e Nathan junto à ponte. Na cocheira, volte a falar com Nathan; a escada permite escutar sem interromper. Evan está no ancoradouro. Depois de encontrá-lo, a reunião na sala de jantar avança a história. Deixe essa reunião para depois das buscas opcionais.",
+        "keywords": "Jack Nathan Evan ancoradouro ponte cocheira onde"
+      },
+      {
+        "id": "frasco",
+        "title": "Quais pistas valem o desvio?",
+        "scene": "Cachoeira, quarto e defumadouro",
+        "hint": "O objeto à deriva e a penteadeira trancada rendem provas diferentes. A chave veio do porão.",
+        "solution": "Na cachoeira a sudeste, use a corda do galpão para recuperar o frasco sem entrar na corrente desprotegida. Examine-o, revele a digital e compare. Quando Evan sair do quarto de Margot, destranque a penteadeira e investigue o estojo e o folheto por dentro e por fora. Pergunte a Jack sobre o estojo. Procure marcas também na alça, no frasco e na caixa metálica. Se quiser conferir quem entrou no escritório, examine a pegada e as digitais nos papéis do chão.",
+        "keywords": "frasco cachoeira penteadeira chave estojo folheto corda"
+      },
+      {
+        "id": "mapakimi",
+        "title": "O que fazer com o sal e o mapa?",
+        "scene": "Defumadouro e quarto de Nancy",
+        "hint": "Um teste depende do que a água dissolve; o outro objeto precisa da água antes que desapareça.",
+        "solution": "Recolha o sal-gema no defumadouro. Examine-o, faça o teste de traço, dissolva o sal na caneca com água e examine o resíduo. Depois da discussão de Kimi e Albert, apague o fogo na lareira do quarto, recolha o mapa de Kimi e examine-o.",
+        "keywords": "mapa Kimi sal água sal-gema lareira lareira fogo"
+      }
+    ],
+    "originalTitle": "Tensions"
+  },
+  {
+    "chapter": 5,
+    "title": "O desaparecimento",
+    "summary": "Seguir o rastro e descobrir o que aconteceu no defumadouro.",
+    "checkpoint": "Antes de procurar a cocheira, faça um save e confira o que pretende levar para a entrevista final.",
+    "goals": [
+      {
+        "id": "pegadas",
+        "title": "O que examinar no ancoradouro?",
+        "scene": "Ancoradouro e trilha",
+        "hint": "Observe o chão em mais de uma tela. Uma marca na terra só identifica alguém quando há um calçado para comparar.",
+        "solution": "Examine líquido, marcas de arrasto, pegadas, copo e garrafa de servir no ancoradouro. Nos cacos, revele as digitais e compare-as. Ao norte, siga marcas nas duas saídas e recolha o cabelo do galho. Procure o botão junto ao defumadouro. Compare com as botas na entrada de serviço, os sapatos dos quartos e os rastros da ponte e da margem.",
+        "keywords": "pegadas tamanhos sapatos botas marcas botão garrafa ancoradouro"
+      },
+      {
+        "id": "simbolo",
+        "title": "Por que Nathan não me deixa entrar?",
+        "scene": "Defumadouro",
+        "hint": "Conclua primeiro a inspeção do ancoradouro e da entrada do defumadouro. Depois volte a Nathan.",
+        "solution": "Dentro do defumadouro, examine chão, parede e mesa. Identifique o cheiro do símbolo, observe as fibras no chão e examine as amêndoas. Revele, recolha e compare a digital num fragmento. O desenho na parede passa a indicar um destino.",
+        "keywords": "símbolo chão defumadouro parede mesa amêndoas"
+      },
+      {
+        "id": "pasta",
+        "title": "Como ligar os documentos aos suspeitos?",
+        "scene": "Quarto de hóspedes 2",
+        "hint": "Escute Nessa e Corvus no closet a partir do quarto de Margot antes de mexer na pasta. Procure a chave de alguém que acabou de trocar de roupa.",
+        "solution": "Tente abrir a pasta de Corvus. Vasculhe cinco pontos do quarto, por exemplo as duas camas, o tapete, a estante e a escrivaninha, depois derrame água sobre ele quando puder se aproximar. Busque a chave na roupa trocada, abra a pasta, examine testamento e relatório. Feche a pasta, tranque-a e devolva a chave à roupa. Leve o que descobriu a Nathan no escritório.",
+        "keywords": "Corvus pasta chave documentos relatório testamento"
+      },
+      {
+        "id": "broche",
+        "title": "O que recolher antes da cocheira?",
+        "scene": "Closet e quarto de Albert",
+        "hint": "A conversa no escritório pode liberar uma nova busca. Vale conferir o que há em cima das prateleiras, não só nas gavetas.",
+        "solution": "Pergunte a Nathan pelo testamento. Vasculhe os chapéus de Margot até achar o broche, examine a pedra e procure digitais. No quarto que Albert deixou, procure pistas nas roupas, na escrivaninha e no lixo, especialmente o canhoto da passagem. Examine o baú azul da rouparia e seu cadeado. Quando terminar, vá à cocheira.",
+        "keywords": "broche chapéu roupa baú cadeado passagem Albert"
+      }
+    ],
+    "originalTitle": "Escalations"
+  },
+  {
+    "chapter": 6,
+    "title": "Na mina de granadas",
+    "summary": "O caminho na mina e a escolha de Nancy.",
+    "checkpoint": "Guarde um save fora da mina e outro antes de se aproximar das pessoas na caverna.",
+    "goals": [
+      {
+        "id": "entrada",
+        "title": "Como começar a exploração da mina?",
+        "scene": "Entrada da mina",
+        "hint": "Lembra da ferramenta com que Nancy cavou a margem do rio? Ela também serve na entrada da mina.",
+        "solution": "Use a pazinha do galpão de jardinagem para cavar os escombros. É uma rota prevista pelo jogo, inclusive se você deixou itens para trás na hospedaria. Antes de entrar, recolha e examine uma amostra dos escombros. Converse com Jack sobre o broche; dentro da mina, a lanterna dele ilumina a galeria.",
+        "keywords": "mina entrada escombros Jack lanterna"
+      },
+      {
+        "id": "tunel",
+        "title": "Como achar o caminho sem se perder?",
+        "scene": "Galerias",
+        "hint": "Quando o cenário abrir em mais de uma direção, pare e olhe para o chão antes de andar para a próxima tela.",
+        "solution": "Examine o caminho e as pegadas nas bifurcações. Na área do britador, recolha uma amostra de cristal, rocha descartada e granada triturada. Verifique as pegadas na segunda bifurcação antes de continuar para a direita.",
+        "keywords": "galeria mina caminho britador bifurcação pegadas cristal"
+      },
+      {
+        "id": "caverna",
+        "title": "O que muda o desfecho?",
+        "scene": "Caverna",
+        "hint": "Faça um save e deixe Nancy se esconder atrás do bloco de pedra antes de mexer no que está em volta.",
+        "solution": "Recolha uma pedra comum. Use-a para distrair Corvus e se Nancy já souber da alergia de Evan, retire as amêndoas da mesa. A lanterna permite intervir no confronto; a escolha de ajudar Nessa, deixá-la ir ou prendê-la muda o jornal. Se tiver o cadeado, depois do resgate você pode prender Nessa ao carrinho de mão. Antes de encerrar, examine suas amostras com a placa e o broche para completar o trabalho de campo. Se você não descobriu a alergia, tente libertar Evan diretamente.",
+        "keywords": "Nessa Evan Corvus resgate lanterna carrinho de mão finais"
+      }
+    ],
+    "originalTitle": "Confrontations"
+  },
+  {
+    "chapter": 7,
+    "title": "As conclusões de Nancy",
+    "summary": "O caderno, o depoimento e o que dizer sobre os diamantes.",
+    "checkpoint": "As respostas ficam fechadas abaixo. Abra só a pergunta que trouxe você até aqui.",
+    "goals": [
+      {
+        "id": "entrevistas",
+        "title": "Quando devo consultar o gabarito?",
+        "scene": "Quarto de Nancy e estação",
+        "hint": "Há duas etapas: Nancy tira as próprias conclusões e depois entrega evidências a Murdoch. Um nome no caderno não substitui o objeto que prova o caso.",
+        "solution": "No quarto, responda às perguntas de Nancy. Na estação, a decisão sobre os diamantes é sua; não há uma única resposta certa ao professor. Com Murdoch, apresente cada pista separadamente se o jogo pedir mais de uma. O que você examinou nos capítulos anteriores pode abrir ou fechar respostas.",
+        "keywords": "caderno depoimento perguntas respostas gabarito entrevista Murdoch professor"
+      },
+      {
+        "id": "jornais",
+        "title": "O que muda os jornais e o epílogo?",
+        "scene": "Estação e Skagway",
+        "hint": "O parecer enviado ao museu pesa tanto quanto o destino de Nessa.",
+        "solution": "Confirmar os diamantes ao professor leva a uma manchete própria. Ao negá-los, o resultado do confronto com Nessa diferencia outros jornais. Se Nancy também reuniu provas suficientes sobre a morte de Margot, pode receber uma carta e viajar a Skagway; nessa cena, procure o arbusto com a pazinha.",
+        "keywords": "jornais final epílogo Skagway pazinha arbusto"
+      }
+    ],
+    "originalTitle": "Conclusions"
+  }
+]
