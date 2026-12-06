@@ -67,3 +67,20 @@ As capturas da cristaleira e dos copos da Margot e do Albert confirmaram em ingl
 A revisão encontrou uma regressão do toolkit: incluir `ExamineCloseup` na enumeração usada pela extração mudava o catálogo canônico. Na mesma instalação Windows 24742677, a candidata propunha 155 inclusões, uma remoção e 155 pendências. Os modos de extração e migração agora conservam a ordem e o conjunto de funções da v1.0.12. A repetição de `update-sources --dry-run` verifica as mesmas 15.604 linhas inalteradas, sem pendências, alterações de origem ou lotes a gravar. Entradas de wrapper exclusivas da auditoria são recusadas antes da gravação e ao ler lotes.
 
 No modo de auditoria, `ExamineCloseup`, `ExamineCloseup2`, `ShowInvCloseup` e `ExaminePrint` são verificados pelo seu segundo argumento. O relatório inclui hash e âncoras, sem fontes em inglês. O inventário obrigatório de release incorpora todas as chaves do modo ampliado sem desobrigar as anteriores. Ainda faltam 41 chaves verificadas; por isso `audit-display` e `verify-release` bloqueiam a publicação. O catálogo completo e `verify-output` validam um candidato local, não cobertura integral do jogo nem autorização para lançar. Nenhum texto antigo, binário ou sprite foi alterado nesta correção do toolkit.
+
+## Cobertura adicional de ampliações
+
+Dos 41 retornos ainda sem português na auditoria anterior, 33 foram localizados por hash e âncora do executável original. Incluem o preparo das amostras do rio e da mina, marcas de escrita nos papéis, diferenças entre copo usado e limpo, e comparações de impressões digitais no estojo. O catálogo editável e a relação de chaves obrigatórias não mudaram. Os sprites, os ramos de estado e as chaves do parser permanecem intactos. A candidata não foi aberta em jogo.
+
+As oito âncoras abaixo continuam sem tradução. Contêm instruções ou estados que descrevem a montagem de explosivos. A tradução não substitui essas falas por texto vago nem as retira do inventário. `audit-display` e `verify-release` continuam bloqueados.
+
+| SHA-256 da chave | Âncora(s) |
+| --- | --- |
+| `05cae2d84bc37640773f32f757b53f3637046b4970929a15a18d95c8f791532e` | `room74.crm#room74.asc:904:ShowInvCloseup:1` |
+| `0f9a4012008329e469e97c43a8d5c0fbf36ffeda17f6c56a642cd6e64a0ebd73` | `game28.dta#Look_Items_mod.asc:2292:ShowInvCloseup:1` |
+| `134c2703f571dec5775535d5d96fba6a48c25164acdfe7c6622bcae6d4cb6aae` | `room74.crm#room74.asc:1013:ShowInvCloseup:1` |
+| `2008bd2d85b78ee9eceef8bfcc614d0e9b21e32b81ee7a26cce87e8daa6255ff` | `room74.crm#room74.asc:994:ShowInvCloseup:1` |
+| `8d2871811ac42fa0420c2c42dc60ac92162b1b65eadd209e9dbc0d805237995f` | `game28.dta#Look_Items_mod.asc:2297:ShowInvCloseup:1` |
+| `9d785edd936f761be3c59a4c6e695f1b275f13527e27c4574af3b1145c4a59e4` | `room74.crm#room74.asc:1078:ShowInvCloseup:1` |
+| `b0b674a4dd210d6facb93efda00eff7f7cb3d993d76e909bedd019e813a764e7` | `room74.crm#room74.asc:913:ShowInvCloseup:1` |
+| `b6cf4b97c0ece72a5a5f9f4b6c03ffd78da9a37d95fd91c3ffd38f7d78165d19` | `game28.dta#Look_Items_mod.asc:2244:ShowInvCloseup:1` |

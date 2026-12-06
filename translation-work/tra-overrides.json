@@ -303,6 +303,20 @@
     "section": "Examine_Items_mod.asc",
     "text": "Os sulcos da impressão do polegar de Jack continuam visíveis na cera quente e derretida."
   },
+  "sha256:08900c41b79e22f3be65587830894e7c56e6a4a855ad85095cb89edb1b667195": {
+    "operand": 52113,
+    "previous": null,
+    "resource": "room20.crm",
+    "section": "room20.asc",
+    "text": "A-HÁ! Ao esfregar o grafite do lápis nos papéis amassados, você revela os sulcos deixados pela escrita!"
+  },
+  "sha256:0d98462d3eb98bba6e4236a27ee73015691b4bb095d02544ee30a3e5c9bc1ff4": {
+    "operand": 34327,
+    "previous": null,
+    "resource": "room42.crm",
+    "section": "room42.asc",
+    "text": "A mesa está coberta de pedaços irregulares que são, sem dúvida, de amêndoas confeitadas."
+  },
   "sha256:0f475857dc55551346e6ff6fdf565cf93f7e7ea7fb898df0d706f2bd7a16adab": {
     "operand": 22017,
     "previous": null,
@@ -380,6 +394,13 @@
     "section": "AllPrintsGotten_mod.asc",
     "text": "Você aplica com cuidado um pouco de fita adesiva nas duas impressões digitais que revelou no broche de rubi."
   },
+  "sha256:1e4d6ed41b5ffbc1a63b8efd1309bea130ae68aea97263edec6720c6f930d2f1": {
+    "operand": 121625,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "A caneca grande tem um belo esmalte azul."
+  },
   "sha256:1febaea6154331abb56fa19eab8124a571c8e2b94c323f387eb8cba0ff19de8b": {
     "operand": 6381,
     "previous": null,
@@ -415,6 +436,20 @@
     "section": "Examine_Items_mod.asc",
     "text": "Algumas das pedras descartadas, vermelhas e incolores, têm lascas e fraturas. Outras, não."
   },
+  "sha256:27cedbfdc511d66fdde0c69b2065bc747caa6c5d85b4fad97362dc3f5dd366be": {
+    "operand": 19276,
+    "previous": null,
+    "resource": "room29.crm",
+    "section": "room29.asc",
+    "text": "Na mesa de cabeceira do Albert estão o copo e a jarra de água. Que gesto atencioso e acolhedor!"
+  },
+  "sha256:286baf2b388c184466086fee0c8564fc75b7ccad863d92d945b487f63dc2f16b": {
+    "operand": 139344,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Você retirou o vidro rolado da amostra do rio. Agora só restam alguns minerais transparentes."
+  },
   "sha256:290a14f0da3c75cde5728d48bd2f56f1ef64510edb70bab6847e3d79d06b3a24": {
     "operand": 166127,
     "previous": null,
@@ -449,6 +484,13 @@
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "Como você esperava, o sal-gema é composto de cristais que em geral têm formato cúbico, embora sejam irregulares. Vão do esbranquiçado ao incolor."
+  },
+  "sha256:2f4a711c9ac2a86cf71a693fa7c1fd2c4ddfa8515362404c5570a30441294122": {
+    "operand": 7530,
+    "previous": null,
+    "resource": "room21.crm",
+    "section": "room21.asc",
+    "text": "A frente da cristaleira está cercada de cacos de vidro pontiagudos como dentes."
   },
   "sha256:31b7c4d2980986e1f42421c30cb90512001d480bc4e0b852edd9ee62d3fb9713": {
     "operand": 3002,
@@ -499,6 +541,13 @@
     "section": "room17.asc",
     "text": "Você conseguiu uma impressão digital bem nítida da Nessa!"
   },
+  "sha256:37db2d20d68007e248f2d72ab23af55571a9a25d3fdaa925fbc4e8fa9ebde6fc": {
+    "operand": 167197,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Para sua surpresa, a caixa de papel mata-moscas está vazia!"
+  },
   "sha256:384f0789258774c2fb82eb059a03c56c2fd2f69227c452e5b045519bec6c7a95": {
     "operand": 257,
     "previous": null,
@@ -533,6 +582,13 @@
     "resource": "room10.crm",
     "section": "room10.asc",
     "text": "Depois de observar (e cheirar) o líquido derramado, você conclui que é uísque canadense."
+  },
+  "sha256:40e5b6cdf6be7c3675de39f644b712a4fc9733af1c11b2dd5deea1bc31ad081d": {
+    "operand": 19310,
+    "previous": null,
+    "resource": "room17.crm",
+    "section": "room17.asc",
+    "text": "A fechadura parece resistente."
   },
   "sha256:41cfcc7d8fbda479dbf8661d990c4eb27dc4c3a36678415bf4b1356ed277e515": {
     "operand": 5790,
@@ -639,6 +695,13 @@
     "section": "room24.asc",
     "text": "A-HÁ! Ao aplicar o pó no copo da Margot, você revela uma impressão digital!"
   },
+  "sha256:5745a31ad2cc010664a480e9b86c1912f4a6feb8998f880295ce6140f716bc98": {
+    "operand": 194563,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Depois de tantas noites em claro estudando, você não consegue ler direito o rótulo sem ajuda."
+  },
   "sha256:577c298f3666789cf758c9b572e16d5e329f82bf45d955009a59774d9b9ce1c4": {
     "operand": 21758,
     "previous": null,
@@ -702,6 +765,13 @@
     "section": "room43.asc",
     "text": "Depois de examinar com cuidado o bloco errático glacial com a lupa, você tem certeza de que é granito."
   },
+  "sha256:5ee51201deac8a8396929b0dad02d02fed88ebf9f57566db2641a81e365209f0": {
+    "operand": 18169,
+    "previous": null,
+    "resource": "room16.crm",
+    "section": "room16.asc",
+    "text": "É uma lata de espoletas usadas para detonar explosivos maiores."
+  },
   "sha256:60152c5b5ce42e6fc91586a8ae2961d76b2831e01af5ffc84712b54f9fc5472f": {
     "operand": 14012,
     "previous": null,
@@ -736,6 +806,13 @@
     "resource": "room21.crm",
     "section": "room21.asc",
     "text": "Você aplicou a fuligem com cuidado e agora vê com nitidez uma impressão digital no vidro da cristaleira."
+  },
+  "sha256:63c68c7b0ada3687f060e1176da347d8721bd90aa45ec779bdd29406d1b62629": {
+    "operand": 149017,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Você recolheu duas impressões digitais na caixa de metal. Uma parece ser da Margot e a outra, do Jack."
   },
   "sha256:63dbf10d9c6ccbe73f2425976d9bcda0673cd4bb084eb0fc62cbfb3f1f6c7bb0": {
     "operand": 143927,
@@ -772,6 +849,13 @@
     "section": "room21.asc",
     "text": "O vidro é irregular e cortante."
   },
+  "sha256:66cca9362bb281dfc00f00f30a9e3c7daa98266e7b0c059d0c8e91ffc2e12d25": {
+    "operand": 18749,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "Look_Items_mod.asc",
+    "text": "Uma das bitucas de charuto do Albert. Ele apagou o charuto dentro da gaveta da escrivaninha."
+  },
   "sha256:6a139f4a760c41c97274b2377a37c691fb3e8f1f70405f0a7e54582f44c62e20": {
     "operand": 36583,
     "previous": null,
@@ -785,6 +869,13 @@
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "O botão de metal é brilhante e parece bem novo."
+  },
+  "sha256:6b346c65645158fce65e148c44b1d531fbad0bff7e83afb1069bcd9957648ed3": {
+    "operand": 2122,
+    "previous": null,
+    "resource": "room24.crm",
+    "section": "room24.asc",
+    "text": "É o copo da Margot. Parece que foi usado há pouco."
   },
   "sha256:6b40d642675b90eacef5806a34205b0fec6d31b440d1037334a979866d26e1bf": {
     "operand": 9588,
@@ -905,6 +996,13 @@
     "section": "Examine_Items_mod.asc",
     "text": "Seu chapéu está muito bonito, considerando que é de segunda mão!"
   },
+  "sha256:7e3e198ea4a97965cc85a154dd8f8d76d77f61436b9e59ed1b6a833e51183f3c": {
+    "operand": 2149,
+    "previous": null,
+    "resource": "room24.crm",
+    "section": "room24.asc",
+    "text": "É o copo da Margot. Está brilhando de tão limpo!"
+  },
   "sha256:81eae5a46b12efe3b48372cea9e00027c32eeb536475a2a56ecdaefb5e531497": {
     "operand": 11672,
     "previous": null,
@@ -925,6 +1023,20 @@
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "Margot estava bebendo neste copo. Ainda há um pouco de água nele."
+  },
+  "sha256:85a0019ec5e72c25ac0a6a76750767e6dceef9f9a454eb94a7cd67d6143e595d": {
+    "operand": 149247,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Ao examinar melhor, você percebe que a impressão digital da capa do folheto é da Margot."
+  },
+  "sha256:8659fc2f29dd613f1dc8dacffee758a485a3cb45a1aa3788b98211aa865b1297": {
+    "operand": 7797,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "Look_Items_mod.asc",
+    "text": "A caneca tem um belo esmalte azul. Você colocou um pouco de água nela."
   },
   "sha256:8715329f4cb3a0ca7b933b1ccba391d691950ce40231b3eb674d270a5ec4f251": {
     "operand": 8023,
@@ -947,6 +1059,13 @@
     "section": "room9.asc",
     "text": "A-há! Você revelou duas impressões digitais em um dos papéis."
   },
+  "sha256:885119560cf4ada6c8f4694c9f3ce9b3af3d214af6db36a52a3d1749bfd8c2f9": {
+    "operand": 7701,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Depois de examinar melhor e comparar com as impressões digitais que recolheu, você chega a uma conclusão..."
+  },
   "sha256:8c030334abb53d48002f3e76d65792abcf140ae8f25870b68d4ae6e985e0b1aa": {
     "operand": 82875,
     "previous": null,
@@ -960,6 +1079,13 @@
     "resource": "room8.crm",
     "section": "room8.asc",
     "text": "Pela lupa, você consegue ver com clareza uma impressão digital intacta. Bingo!"
+  },
+  "sha256:8e958419c59219ffd27cf94fe82ab425707af5f3eca33fa8f50870125e15204b": {
+    "operand": 149071,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Ao examinar melhor, você percebe que uma das impressões digitais no frasco do estojo é da Margot e a outra, do Jack."
   },
   "sha256:8ede48d0e0fcb05df86fc88ebff301672f47c4cbf09f31ac6a94c1f7c4a30613": {
     "operand": 140539,
@@ -1038,6 +1164,13 @@
     "section": "Examine_Items_mod.asc",
     "text": "Agora há grandes cristais de sal grudados na geleia do biscoito."
   },
+  "sha256:9a9ad440f5da952f5ea298078180d1772893c6f52cb144a3d074a82aba6a2707": {
+    "operand": 85918,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "A-HÁ! Ao aplicar o pó nos papéis amassados, você revela os sulcos deixados pela escrita!"
+  },
   "sha256:9ab1d415fde1d93680dec2374fac4745ff071750e6e04989b34159e734c138ec": {
     "operand": 126791,
     "previous": null,
@@ -1059,6 +1192,13 @@
     "section": "Examine_Items_mod.asc",
     "text": "O detonador se desgastou com os anos ao relento. A madeira está ressecada e rachando, e os parafusos estão enferrujando."
   },
+  "sha256:9bc30d1d27288d8f1b6d5b1e4f5f5f8522ff92e8c5873cad0b46d8e6d465574c": {
+    "operand": 192042,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Você está carregando uma lata de espoletas usadas para detonar explosivos maiores."
+  },
   "sha256:9c36d2f4452d3eb0acc328ce805528c4e8b83a2a24ba99cb488d9993348a74cf": {
     "operand": 8184,
     "previous": null,
@@ -1079,6 +1219,13 @@
     "resource": "room12.crm",
     "section": "room12.asc",
     "text": "É só uma caneca branca simples com chá quente. Nada de especial."
+  },
+  "sha256:9de6f904e85205c64ff60163773a28579a1854a28e8b6590e9d5ab0b8adaab05": {
+    "operand": 16211,
+    "previous": null,
+    "resource": "room17.crm",
+    "section": "room17.asc",
+    "text": "O porta-joias está mesmo vazio! Quem será que fez isso?"
   },
   "sha256:9efead2bd1b0a57b561469588afbf6fb89c8a09f79f71a410ab40ab54f703280": {
     "operand": 115799,
@@ -1121,6 +1268,13 @@
     "resource": "room24.crm",
     "section": "room24.asc",
     "text": "O pó escorrega na superfície lisa e brilhante do copo."
+  },
+  "sha256:a40543b43f1541bdf3b590ac38d2ef730f792f439358d186dbcff265e97f2106": {
+    "operand": 168385,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Você recoloca a tampa na caixa de papel mata-moscas."
   },
   "sha256:a4d0d8507556444db16326c0e568e3f37ea4b5bc3cccf1669ea7d6aca2239117": {
     "operand": 7430,
@@ -1206,6 +1360,13 @@
     "section": "Examine_Items_mod.asc",
     "text": "De perto, você nota que o gume tem alguns pedaços arrancados! É um pouco surpreendente, mas, afinal, a região é conhecida pelas minas de granada."
   },
+  "sha256:b01037de2482121bca192b0374bc1c6e558d214a61d0c646a7aed843bcddb914": {
+    "operand": 19232,
+    "previous": null,
+    "resource": "room42.crm",
+    "section": "room42.asc",
+    "text": "Pedaços irregulares de amêndoas confeitadas estão espalhados por toda a mesa."
+  },
   "sha256:b0a2eb99128fd5762efd67ceff9d2e6cc765678bcc81c2db144da463150dbbe5": {
     "operand": 4911,
     "previous": null,
@@ -1255,6 +1416,13 @@
     "section": "room21.asc",
     "text": "Ahá! Você vê uma impressão digital no vidro!"
   },
+  "sha256:bae8275c9b91bc3a52d400f8bae26b366a86c57b1f2fd7da792390a646b5d26c": {
+    "operand": 101642,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Um cadeado bem pesado e resistente. Você conseguiu recolher dele a impressão digital do Albert."
+  },
   "sha256:bbd5ae04c55bd46dab074723935433c73191398eb8e597144c8bf089b5be4a88": {
     "operand": 12104,
     "previous": null,
@@ -1275,6 +1443,20 @@
     "resource": "room17.crm",
     "section": "room17.asc",
     "text": "Graças à fuligem, agora você consegue ver uma impressão digital no porta-joias!"
+  },
+  "sha256:c14f6e0ee37eabb2fff0e318193357a1db1fa132abd9d106b711aa915b2d6b4a": {
+    "operand": 58502,
+    "previous": null,
+    "resource": "room20.crm",
+    "section": "room20.asc",
+    "text": "Esta é a impressão digital que você recolheu da lixeira do Corvus."
+  },
+  "sha256:c384b9f6935cf225decbb2cd23c6001d1367b81805f762f7667b34508bea5a61": {
+    "operand": 106054,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Esses pedaços irregulares de amêndoas confeitadas que você encontrou no defumadouro são afiados demais."
   },
   "sha256:c4c5536ad443cbee3634fe9c1c7c1cc9182842cabb7f3083d656c511841a945b": {
     "operand": 74666,
@@ -1318,6 +1500,13 @@
     "section": "GlobalScript.asc",
     "text": "A panela parece bem velha e amassada, mas ainda está em boas condições."
   },
+  "sha256:ca3d6f7a3a3940776a8c65ce6dc87c84a636c19141fb948629780dff60460ea3": {
+    "operand": 107839,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Uma amostra de escombros que você coletou do lado de fora da mina."
+  },
   "sha256:cb290257f8457faf89ace60847ec1c5d86ab007413493064611265875a95f436": {
     "operand": 13892,
     "previous": null,
@@ -1332,6 +1521,13 @@
     "section": "room46.asc",
     "text": "Você vê nitidamente alguns fios compridos, castanhos e grisalhos, presos nos galhos."
   },
+  "sha256:cd2665dad14c00e32aadd422f2361073f3676e2b4b5bf512370ba9d7f9a76334": {
+    "operand": 149135,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Ao examinar melhor, você percebe que as duas impressões digitais na parte interna do folheto são da Margot."
+  },
   "sha256:cf609fa7bd34aa6f3613fdb0daa0b5bcd154d13c2c7c48e481efabe77b6216ab": {
     "operand": 12216,
     "previous": null,
@@ -1345,6 +1541,13 @@
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "De perto, o cabelo de Margot parece quebradiço e com pontas duplas."
+  },
+  "sha256:d28e347120bebd2e6afb7b63e98d38b730ddd63cce3c4d0cca382868196dfdf2": {
+    "operand": 139148,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Você separou a olho nu os grãos da amostra do rio e descartou parte do material. Muito bem!"
   },
   "sha256:d484ba0221ebd5b19105f48011e426cce91d753cebd647c81f59c7997d8d4c86": {
     "operand": 115167,
@@ -1374,12 +1577,26 @@
     "section": "room22.asc",
     "text": "porta do toucador"
   },
+  "sha256:db1d4d4edcf71baccb44e86181fb419c8c2e41f2fc49eaee8b4797b244f63983": {
+    "operand": 148963,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Ao examinar melhor, você percebe que uma das impressões digitais na alça é da Margot e a outra, do Jack."
+  },
   "sha256:db393c95fe700963c1318d99b3ea9ee39c3c6235598a3fe665a80f7453dab2fe": {
     "operand": 1009,
     "previous": null,
     "resource": "room72.crm",
     "section": "room72.asc",
     "text": "De perto, você percebe que a digital na capa do folheto pertence a Margot."
+  },
+  "sha256:dd0ef9eefefc97527ea95e0500e041e12d404982e7b0d3733963fd1d88c775a6": {
+    "operand": 7933,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Você examina a digital que recolheu no defumadouro e a compara com as digitais que coletou dos ocupantes da hospedaria."
   },
   "sha256:dde2370edc4ca54c5458789713397242cccc16465f69e4e7f74da567d7af08d6": {
     "operand": 19886,
@@ -1402,6 +1619,13 @@
     "section": "room29.asc",
     "text": "A-há! Há uma impressão digital marcada pela fuligem no copo do Albert."
   },
+  "sha256:dfa194734135bdb572d813218ee6ab52012c769bb8764254b6dfaca8b2e1de00": {
+    "operand": 113688,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Uma amostra de rocha que você tirou dos escombros do lado de fora da mina."
+  },
   "sha256:dfe12112215f2cd5161b4dd63eaee08d5fb0483995faffa6f97b625b0cf362a9": {
     "operand": 197437,
     "previous": null,
@@ -1422,6 +1646,13 @@
     "resource": "game28.dta",
     "section": "ExamineGlassDecanter_mod.asc",
     "text": "Depois de examinar as impressões digitais nos cacos da garrafa, você conclui..."
+  },
+  "sha256:e1cda47a5435400f871dfe34dddd5c8f1e47ddb95a3c5d42a9cc128b8e6c7da7": {
+    "operand": 101669,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "GlobalScript.asc",
+    "text": "Um cadeado bem pesado e resistente. Está aberto. Você revelou uma impressão digital!"
   },
   "sha256:e29b17d9c40036adff8e8f280bfd9e0d430534b1a5dbde21ffa1d1e041b62d5a": {
     "operand": 2678,
