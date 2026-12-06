@@ -6,7 +6,7 @@ import re
 from catalog import DEPLOYMENT, PRISTINE, SOURCE_BUILD, inventory, SOURCE
 from crimson_ags import PATCH, archive, decode_tra, encode_tra, scripts
 import transactions as txn
-from native_neutral_display import PATH as NEUTRAL_DISPLAY, release_keys
+from native_neutral_display import PATH as NEUTRAL_DISPLAY, reject_protected_tra, release_keys
 from workspace import canonical_json, fingerprint, immutable
 
 BUILD = "translation-work/build-manifest.json"
@@ -78,6 +78,8 @@ def override_entries(raw, prior=None, pristine=None):
     if not isinstance(profile, dict):
         raise ValueError("sobrescritas TRA inválidas")
     anchored = {key: value for key, value in profile.items() if key.startswith("sha256:")}
+    reject_protected_tra({key.removeprefix("sha256:") if key in anchored
+                          else txn.digest(key.encode("cp1252")) for key in profile})
     old = prior or {}
     digests = {txn.digest(source.encode("cp1252")): source for source in old} if anchored else {}
     assets = None
@@ -152,6 +154,7 @@ def build(root, load, check_sources, *, pristine=None):
                 if entries.get(source) != override["previous"]:
                     raise ValueError(f"texto de origem da sobrescrita mudou: {source!r}")
                 entries[source] = override["text"]
+        reject_protected_tra({txn.digest(source.encode("cp1252")) for source in entries})
         data = encode_tra(entries)
         if decode_tra(data) != entries:
             raise ValueError("round-trip TRA divergiu")

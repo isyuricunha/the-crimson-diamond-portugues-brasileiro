@@ -22,7 +22,7 @@ from transactions import safe_path
 from update_graphics import apply_edits, extend_patch
 
 
-def install(root, original_path, candidate_path):
+def install(root, original_path, candidate_path, *, inspect_only=False):
     raw = safe_path(root, PATH).read_bytes()
     source_size, target_size, slots = plan(raw)
     launcher = safe_path(root, "PTBR/launcher.go")
@@ -69,12 +69,18 @@ def install(root, original_path, candidate_path):
     gfx["localized_sha256"] = localized_sha
     gfx["applied_delta_sha256"] = delta_sha
     gfx_bytes = (json.dumps(gfx, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    report = {"slots": len(slots), "exe_sha256": localized_sha, "delta_sha256": delta_sha,
+              "same_size": True, "native_display_anchors": True, "source_consumed": False}
+    if inspect_only:
+        return report
+    certificate = json.loads(raw)
+    if certificate["delta_sha256"] != delta_sha or certificate["target_sha256"] != localized_sha:
+        raise ValueError("native display proof does not match the certified delta and executable")
     delta_path.write_bytes(delta)
     launcher.write_text(new_code, encoding="utf-8", newline="\n")
     graphics.write_bytes(gfx_bytes)
     candidate_path.write_bytes(localized)
-    return {"slots": len(slots), "exe_sha256": localized_sha, "delta_sha256": delta_sha,
-            "same_size": True, "native_display_anchors": True, "source_consumed": False}
+    return report
 
 
 def main():
@@ -82,11 +88,13 @@ def main():
     cli.add_argument("original", type=Path)
     cli.add_argument("candidate", type=Path)
     cli.add_argument("--root", type=Path, required=True)
+    cli.add_argument("--inspect", action="store_true", help="Prove and print hashes without writing outputs")
     args = cli.parse_args()
-    if args.candidate.resolve() == args.original.resolve():
+    if (args.candidate.resolve() == args.original.resolve()
+            or args.candidate.is_file() and args.original.is_file() and args.candidate.samefile(args.original)):
         cli.error("candidate must be an independent localized copy")
     try:
-        result = install(args.root, args.original, args.candidate)
+        result = install(args.root, args.original, args.candidate, inspect_only=args.inspect)
     except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
         # Error diagnostics may contain parsed input; do not echo them.
         cli.exit(1, f"native display update refused ({type(exc).__name__})\n")

@@ -17,6 +17,17 @@ from transactions import digest, managed, read
 
 PATH = "translation-work/native-neutral-display.json"
 DELTA = "PTBR/crimson-windows.bsdiff"
+LAUNCHER = "PTBR/launcher.go"
+PROTECTED_SOURCE_KEYS = frozenset((
+    "05cae2d84bc37640773f32f757b53f3637046b4970929a15a18d95c8f791532e",
+    "0f9a4012008329e469e97c43a8d5c0fbf36ffeda17f6c56a642cd6e64a0ebd73",
+    "134c2703f571dec5775535d5d96fba6a48c25164acdfe7c6622bcae6d4cb6aae",
+    "2008bd2d85b78ee9eceef8bfcc614d0e9b21e32b81ee7a26cce87e8daa6255ff",
+    "8d2871811ac42fa0420c2c42dc60ac92162b1b65eadd209e9dbc0d805237995f",
+    "9d785edd936f761be3c59a4c6e695f1b275f13527e27c4574af3b1145c4a59e4",
+    "b0b674a4dd210d6facb93efda00eff7f7cb3d993d76e909bedd019e813a764e7",
+    "b6cf4b97c0ece72a5a5f9f4b6c03ffd78da9a37d95fd91c3ffd38f7d78165d19",
+))
 
 
 @dataclass(frozen=True)
@@ -37,11 +48,14 @@ class Slot:
 def plan(raw):
     data = json.loads(raw)
     if (not isinstance(data, dict)
-            or set(data) != {"schema", "source_sha256", "source_size", "target_size", "slots"}
+            or set(data) != {"schema", "source_sha256", "source_size", "target_size", "slots",
+                             "delta_sha256", "target_sha256"}
+            or any(not isinstance(data[k], str) or not re.fullmatch(r"[0-9a-f]{64}", data[k])
+                   for k in ("delta_sha256", "target_sha256"))
             or type(data["schema"]) is not int or data["schema"] != 1 or data["source_sha256"] != PRISTINE
             or any(type(data[k]) is not int or not 1 <= data[k] <= 512_000_000
                    for k in ("source_size", "target_size"))
-            or not isinstance(data["slots"], dict) or not data["slots"]):
+            or not isinstance(data["slots"], dict) or data["slots"].keys() != PROTECTED_SOURCE_KEYS):
         raise ValueError("plano de substituição nativa inválido")
     slots = []
     anchors = set()
@@ -117,8 +131,15 @@ def check_binary(data, slots, coordinate, *, replaced=False):
             raise ValueError("chave de exibição não corresponde à origem verificada")
 
 
+def reject_protected_tra(tra_keys):
+    # A missing or altered plan must never re-enable the protected TRA route.
+    if PROTECTED_SOURCE_KEYS & tra_keys:
+        raise ValueError("publicação bloqueada: fonte presente no TRA")
+
+
 def release_keys(root, receipt, tra_keys, *, pristine=None):
     """Retain each required key unless its text is actually delivered by the delta."""
+    reject_protected_tra(tra_keys)
     raw = read(managed(root, PATH))
     if raw is None:
         return set()
@@ -126,11 +147,20 @@ def release_keys(root, receipt, tra_keys, *, pristine=None):
     keys = {slot.key for slot in slots}
     neutral_literals = {digest(slot.text.encode("cp1252")) for slot in slots}
     if (receipt.get("native_neutral_display_sha256") != digest(raw)
-            or (keys | neutral_literals) & tra_keys):
+            or neutral_literals & tra_keys):
         raise ValueError("publicação bloqueada: plano nativo divergente ou fonte presente no TRA")
+    certificate = json.loads(raw)
     delta = read(managed(root, DELTA))
-    if delta is None or receipt["output"].get("crimson-windows.bsdiff") != digest(delta):
+    if delta is None or digest(delta) != certificate["delta_sha256"] \
+            or receipt["output"].get("crimson-windows.bsdiff") != certificate["delta_sha256"]:
         raise ValueError("publicação bloqueada: delta de substituição nativa divergente")
+    launcher = read(managed(root, LAUNCHER))
+    if (launcher is None or receipt["output"].get("launcher.go") != digest(launcher)
+            or re.findall(rb'(?m)^\s*targetSHA\s*=\s*"([a-f0-9]{64})"\s*$', launcher)
+                != [certificate["target_sha256"].encode("ascii")]
+            or re.findall(rb"(?m)^\s*targetSize\s*=\s*([0-9]+)\s*$", launcher)
+                != [str(target_size).encode("ascii")]):
+        raise ValueError("publicação bloqueada: launcher não vinculado à substituição nativa")
     if pristine is not None:
         if len(pristine) != source_size or sha256(pristine).hexdigest() != PRISTINE:
             raise ValueError("edição original não corresponde ao plano nativo")
