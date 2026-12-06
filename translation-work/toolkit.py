@@ -175,7 +175,8 @@ def main(argv=None, root=ROOT):
             group = source.add_mutually_exclusive_group()
             group.add_argument("--source-root", type=Path)
             group.add_argument("--source-file", type=Path)
-    commands.add_parser("build")
+    package = commands.add_parser("build")
+    package.add_argument("--game-root", type=Path)
     commands.add_parser("verify-output")
     commands.add_parser("verify-release")
     graphics = commands.add_parser("pending-graphics")
@@ -253,7 +254,11 @@ def main(argv=None, root=ROOT):
         elif args.command in {"build", "verify-output", "verify-release"}:
             from build import build, verify, verify_release
             action = {"build": build, "verify-output": verify, "verify-release": verify_release}
-            result = action[args.command](root, load, source_checks)
+            if args.command == "build" and args.game_root:
+                from sources import installation
+                result = build(root, load, source_checks, pristine=installation(args.game_root)[1])
+            else:
+                result = action[args.command](root, load, source_checks)
         elif args.command == "apply":
             result = apply(root, args.payload, args.replace)
         elif args.command == "gc" and args.dry_run:

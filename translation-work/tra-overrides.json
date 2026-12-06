@@ -246,5 +246,33 @@
   "[x] ice pick": {
     "previous": "[x] Furador de gelo",
     "text": "[x] Picador de gelo"
+  },
+  "sha256:3dd59979d8a3c220b5074cbd6e8772dd90c55ec98282cd18a8251672edbff69a": {
+    "operand": 1507,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "Examine_Items_mod.asc",
+    "text": "O rótulo tem uma caveira sobre dois ossos cruzados. Com a lupa, você lê: 'PERIGO. Contém ARSÊNICO. Não ingerir'."
+  },
+  "sha256:984855b3804774a3db63171b2c808031b0786b1e805c0ffbe2f26a873fdda04f": {
+    "operand": 20299,
+    "previous": null,
+    "resource": "room3.crm",
+    "section": "room3.asc",
+    "text": "Com a lupa, você vê com clareza as iniciais 'E.R' em letras miúdas dentro das botas, acima do número '12'."
+  },
+  "sha256:a129ece6bcc87bdb6c4b61f5f5c517179beb7d747d59b7ef50c13a46401b2fbe": {
+    "operand": 23150,
+    "previous": null,
+    "resource": "room42.crm",
+    "section": "room42.asc",
+    "text": "Com a lupa, você percebe que as fibras amarelas no chão do defumadouro são de uma corda de cânhamo."
+  },
+  "sha256:e0352c16688c912a989733da803163d25bb6743d831f390008dcc18bce5a72d3": {
+    "operand": 6647,
+    "previous": null,
+    "resource": "room72.crm",
+    "section": "room72.asc",
+    "text": "Este composto contém ARSÊNICO. A administração em excesso pode causar náuseas, convulsões e morte. Não exceda a dose indicada."
   }
 }

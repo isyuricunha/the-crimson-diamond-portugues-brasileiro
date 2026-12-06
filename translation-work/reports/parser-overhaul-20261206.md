@@ -23,3 +23,9 @@ A matriz de teste distingue três resultados: os grupos ou a normalização exat
 - Arquivos de save, executáveis originais, texto bruto extraído e capturas de tela ficam fora do Git.
 
 Referências para conferir cenários: [hintbook de Julia Minamata](https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html), [guia de rotas e desfechos](https://www.walkthroughking.com/text/crimsondiamond.aspx) e [parser da versão embarcada do AGS](https://github.com/adventuregamestudio/ags/blob/v3.6.1.25/Engine/ac/parser.cpp). O inventário de testes não incorpora narrativas ou trechos do guia de terceiros.
+
+## Frases dinâmicas fora do catálogo
+
+A leitura com a lupa da caixa revelou um aviso em inglês durante o teste. O TRA inclui a narração em português, além de três chaves auditadas no motor ligadas às botas, às fibras e a um aviso de inventário. Estas três últimas não foram retestadas nas cenas. O sprite da caixa continua original.
+
+As chaves dinâmicas novas usam hash, recurso SCOM e posição do operando em `tra-overrides.json`, sem duplicar o texto inglês em arquivos-fonte. Para incluir uma dessas chaves ou regenerar do zero, execute `toolkit.py build --game-root CAMINHO` sobre a instalação original verificada. Com o TRA vigente presente, `toolkit.py build` também resolve as mesmas chaves por hash. A verificação de release exige que continuem presentes e que suas traduções batam com o perfil.

@@ -4,7 +4,7 @@ import json
 import re
 
 from catalog import DEPLOYMENT, PRISTINE, SOURCE_BUILD, inventory, SOURCE
-from crimson_ags import PATCH, decode_tra, encode_tra
+from crimson_ags import PATCH, archive, decode_tra, encode_tra, scripts
 import transactions as txn
 from workspace import canonical_json, fingerprint, immutable
 
@@ -67,7 +67,56 @@ def output_files(root):
     return result
 
 
-def build(root, load, check_sources):
+def override_entries(raw, prior=None, pristine=None):
+    """Resolve narrow runtime keys without tracking extracted source text."""
+    if raw is None:
+        return {}
+    profile = json.loads(raw)
+    if not isinstance(profile, dict):
+        raise ValueError("sobrescritas TRA inválidas")
+    anchored = {key: value for key, value in profile.items() if key.startswith("sha256:")}
+    old = prior or {}
+    digests = {txn.digest(source.encode("cp1252")): source for source in old} if anchored else {}
+    assets = None
+    if pristine is not None and anchored:
+        if txn.digest(pristine) != PRISTINE:
+            raise ValueError("executável original não corresponde à build das chaves de execução")
+        assets = archive(pristine)
+    output = {}
+    for key, override in profile.items():
+        source = key
+        if key in anchored:
+            digest = key.removeprefix("sha256:")
+            if (not re.fullmatch(r"[0-9a-f]{64}", digest) or
+                    set(override) != {"previous", "text", "resource", "section", "operand"} or
+                    override["previous"] is not None or
+                    any(not isinstance(override[field], str) for field in ("resource", "section", "text")) or
+                    not override["text"] or
+                    not re.fullmatch(r"game28[.]dta|room[0-9]+[.]crm", override["resource"]) or
+                    not re.fullmatch(r"[A-Za-z0-9_]+[.]asc", override["section"]) or
+                    type(override["operand"]) is not int or override["operand"] < 0):
+                raise ValueError(f"âncora de execução inválida: {key}")
+            source = digests.get(digest)
+            if assets is not None:
+                blob = assets.get(override["resource"], b"")
+                matches = [
+                    unit.strings[override["operand"]]
+                    for unit in scripts(blob)
+                    if override["section"] in {name for name, _ in unit.sections} and
+                    override["operand"] in unit.strings
+                ]
+                if len(matches) != 1:
+                    raise ValueError(f"âncora de execução não encontrada: {key}")
+                source = matches[0]
+            if source is None or txn.digest(source.encode("cp1252")) != digest:
+                raise ValueError(f"chave de execução {key} ausente; use build --game-root")
+        if source in output:
+            raise ValueError("sobrescrita duplicada para uma chave TRA")
+        output[source] = override
+    return output
+
+
+def build(root, load, check_sources, *, pristine=None):
     with txn.lock(root):
         txn.finish_completed(root)
         manifest, records, _, observed = load(root)
@@ -89,7 +138,9 @@ def build(root, load, check_sources):
         overrides = release_inputs(root, files)
         observed[OVERRIDES] = txn.digest(overrides)
         if overrides is not None:
-            for source, override in json.loads(overrides).items():
+            previous_tra = txn.read(txn.managed(root, f"PTBR/{PATCH}"))
+            prior_keys = decode_tra(previous_tra) if previous_tra else None
+            for source, override in override_entries(overrides, prior_keys, pristine).items():
                 if entries.get(source) != override["previous"]:
                     raise ValueError(f"texto de origem da sobrescrita mudou: {source!r}")
                 entries[source] = override["text"]
@@ -139,6 +190,10 @@ def verify_release(root, load, check_sources):
     if txn.digest(raw_tra) != receipt["output"][PATCH]:
         raise ValueError("publicação bloqueada: tradução mudou depois da verificação")
     translation = decode_tra(raw_tra)
+    overrides = txn.read(txn.managed(root, OVERRIDES))
+    for source, entry in override_entries(overrides, translation).items():
+        if translation.get(source) != entry["text"]:
+            raise ValueError("publicação bloqueada: sobrescrita não corresponde ao TRA")
     covered = set(coverage(translation)["keys"])
     if missing := set(keys) - covered:
         raise ValueError(f"publicação bloqueada: {len(missing)} chaves obrigatórias sem tradução")
