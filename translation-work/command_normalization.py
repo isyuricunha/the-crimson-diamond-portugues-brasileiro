@@ -123,6 +123,13 @@ def command_rules():
     for verb in ("examinar", "examine"):
         for noun in ("tronco", "o tronco", "tronco podre", "o tronco podre"):
             rules[f"{verb} {noun}"] = (45, "examine log")
+    # The named and unnamed English requests share Nessa's native branch.
+    # Do not make "pedir" a global synonym for ASK or change other speakers.
+    for connector in ("a", "à", "para"):
+        for verb in ("pedir", "peça", "peca"):
+            rules[f"{verb} digital {connector} nessa"] = (17, "ask Nessa for fingerprint")
+        for noun in ("a digital", "impressão digital", "impressao digital"):
+            rules[f"pedir {noun} {connector} nessa"] = (17, "ask Nessa for fingerprint")
     return rules
 
 

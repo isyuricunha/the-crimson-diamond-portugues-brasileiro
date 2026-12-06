@@ -50,7 +50,12 @@ class CommandNormalizationTests(unittest.TestCase):
         self.assertEqual(rules["abrir porta lateral"], (49, "open side door"))
         self.assertEqual(rules["abrir caixa"], (49, "open tacklebox"))
         self.assertEqual(rules["examinar tronco"], (45, "examine log"))
-        for bare in ("caixa", "tronco", "lateral", "open box", "examine log", "open side door"):
+        self.assertEqual(rules["pedir digital a nessa"], (17, "ask Nessa for fingerprint"))
+        self.assertEqual(rules["pedir impressão digital à nessa"], (17, "ask Nessa for fingerprint"))
+        self.assertEqual(rules["pedir impressao digital para nessa"], (17, "ask Nessa for fingerprint"))
+        for bare in ("caixa", "tronco", "lateral", "open box", "examine log", "open side door",
+                     "pedir", "pedir digital", "pedir digital a margot", "ask for fingerprint",
+                     "ask nessa for fingerprint"):
             self.assertNotIn(bare, rules)
 
     def test_recover_old_and_new_rules_for_binary_maintenance(self):
@@ -171,7 +176,9 @@ class CommandNormalizationTests(unittest.TestCase):
                          "perguntar sobre abrir porta oeste","ir para o quarto","perguntar sobre diamante",
                          "não","no","copo da Margot","testamento falso","palavra desconhecida",
                          "OPEN SIDE DOOR", "open box", "open icebox", "open box of flypaper",
-                         "EXAMINE LOG", "abrir caixa agora", "abrir a caixa de pesca"):
+                         "EXAMINE LOG", "abrir caixa agora", "abrir a caixa de pesca",
+                         "ask for fingerprint", "ask Nessa for fingerprint", "pedir digital a Albert",
+                         "perguntar sobre digitais", "pedir ajuda", "pedir digital a nessa agora"):
             self.assertEqual(run(original),original)
 
 
