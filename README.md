@@ -7,34 +7,67 @@
 
 *Em Crimson, toda pista merece um segundo olhar.*
 
+**[Guia em português](https://isyuricunha.github.io/the-crimson-diamond-portugues-brasileiro/)** ·
+**[Baixar tradução](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/releases/latest)** ·
+[Como instalar](#como-instalar)
+
 [Steam](https://store.steampowered.com/app/1098770/The_Crimson_Diamond/) ·
-[Downloads PT-BR](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/releases) ·
+[Histórico de versões](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/releases) ·
 [Vai Brasil no Discord](https://discord.gg/uFEwSMwUYb) ·
 [Portal de Traduções](https://traducao.yuricunha.com/)
 
 </div>
 
-## 🔎 Um mistério no norte de Ontário
-
-1914. Uma notícia sobre um diamante leva Nancy Maple, uma jovem mineralogista, à cidade fantasma de Crimson. No Crimson Lodge, uma conversa ouvida pela metade pode valer tanto quanto uma amostra de rocha. Observe os arredores, confronte versões e tome nota do que cada pessoa conta.
-
-Com gráficos inspirados na paleta EGA e comandos digitados, a aventura de Julia Minamata recompensa a curiosidade. O projeto cobre diálogos, mensagens, itens, nomes de objetos e rótulos de interface carregados pelo sistema de tradução do jogo. O launcher para Windows inclui fontes acentuadas, rótulos gráficos do menu e do tutorial e comandos experimentais em português, como `olhar` e `olhar Jack`. Os equivalentes em inglês continuam disponíveis. A tradução está em revisão. Algumas caixas, diálogos e anotações ainda aparecem em inglês.
-
-## 📦 Download
-
-O projeto está em fase de tradução. A publicação exige a tradução de todas as chaves do inventário. O pacote final **Jogar-PT-BR.exe** estará em Releases quando disponível. As versões 1.0.0 e 1.0.1 foram publicadas durante os testes e ainda contêm textos em inglês.
+Em 1914, a notícia de um diamante leva Nancy Maple à cidade fantasma de Crimson, no norte de Ontário. Entre os hóspedes, uma conversa ouvida pela metade pode valer tanto quanto uma amostra de rocha. Você investiga digitando comandos.
 
 ## Como instalar
 
-1. Feche o jogo. No Steam, use **Gerenciar → Explorar arquivos locais** para encontrar a pasta de `The Crimson Diamond - Full Game.exe`.
-2. Copie `Jogar-PT-BR.exe` para essa pasta e abra o launcher. Ele verifica a versão, prepara a cópia localizada e inicia o jogo em PT-BR.
-3. Continue usando `Jogar-PT-BR.exe` para jogar em português. Para atualizar, feche o jogo e substitua esse launcher pelo da versão nova. Para jogar com o idioma padrão, abra o executável original.
+Para a edição de PC no **Windows, versão 1.10v6, build 24742677**. Você precisa ter o jogo original instalado.
 
-## Compatibilidade e ajuda
+1. Na [página da versão mais recente](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/releases/latest), baixe o arquivo **Jogar-PT-BR.exe** em *Assets*.
+2. Feche o jogo. Na Steam, use **Gerenciar → Explorar arquivos locais** para encontrar a pasta de `The Crimson Diamond - Full Game.exe`.
+3. Copie `Jogar-PT-BR.exe` para essa pasta e abra o arquivo. Ele verifica a edição, prepara a cópia localizada e inicia o jogo em PT-BR.
 
-O pacote é preparado para **Windows, versão 1.10v6, build 24742677**. Em caso de texto cortado ou incorreto, envie a versão do jogo, a tela ou cena e, se possível, uma captura.
+Para atualizar a tradução, feche o jogo e substitua `Jogar-PT-BR.exe` pelo arquivo da versão nova. Para jogar no idioma original, abra o executável do jogo.
 
-Use as [Issues](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/issues) ou a comunidade [Vai Brasil no Discord](https://discord.gg/uFEwSMwUYb). O [Portal de Traduções](https://traducao.yuricunha.com/) reúne outros projetos. Se quiser apoiar voluntariamente, a chave Pix é `pix@yuricunha.com`.
+## Quando um comando não funcionar
+
+No [Caderno de Crimson](https://isyuricunha.github.io/the-crimson-diamond-portugues-brasileiro/), procure pelo capítulo, pelo objeto ou pelo [comando](https://isyuricunha.github.io/the-crimson-diamond-portugues-brasileiro/comandos/). Abra primeiro a pista. A solução e as respostas do final ficam fechadas até você abrir.
+
+Algumas descrições ainda aparecem em inglês. O jogo aceita comandos em português, mas nem toda frase ou grafia é reconhecida. Na campanha que chegou aos créditos com a v1.0.12, as formas em inglês permitiram avançar quando certas frases em português falharam. O guia separa o que foi aceito e o que falhou naquela versão e cena.
+
+## Capturas em português
+
+Caderno, diálogo e exploração em uma partida na v1.0.12. Clique em uma imagem para abrir a captura inteira. Sem spoilers do final.
+
+<table>
+  <tr>
+    <td width="50%">
+      <a href="docs/screenshots/crimson-ptbr/caderno.png"><img src="docs/screenshots/crimson-ptbr/caderno.png" width="400" alt="Caderno aberto com a lista de hóspedes e a confirmação de que Nancy falou com Kimi"></a><br>
+      <strong>Caderno:</strong> os objetivos da chegada à hospedaria.
+    </td>
+    <td width="50%">
+      <a href="docs/screenshots/crimson-ptbr/conversa-na-hospedaria.png"><img src="docs/screenshots/crimson-ptbr/conversa-na-hospedaria.png" width="400" alt="Nancy conversa com os hóspedes na sala de estar; o balão de fala está em português"></a><br>
+      <strong>Diálogo:</strong> Nancy conta por que está em Crimson.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="docs/screenshots/crimson-ptbr/copo-na-cozinha.png"><img src="docs/screenshots/crimson-ptbr/copo-na-cozinha.png" width="400" alt="Cozinha da hospedaria com uma mensagem em português que confirma a coleta de um copo"></a><br>
+      <strong>Cozinha:</strong> o jogo confirma que Nancy pegou um copo no armário.
+    </td>
+    <td width="50%">
+      <a href="docs/screenshots/crimson-ptbr/amostra-glacial.png"><img src="docs/screenshots/crimson-ptbr/amostra-glacial.png" width="400" alt="Nancy ao lado de uma rocha no bosque, com a confirmação em português de que recolheu uma lasca"></a><br>
+      <strong>Trabalho de campo:</strong> a coleta de uma amostra de rocha.
+    </td>
+  </tr>
+</table>
+
+## Encontrou um problema?
+
+Abra uma [issue](https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/issues) ou poste no [Discord do Vai Brasil](https://discord.gg/uFEwSMwUYb). Inclua a versão do jogo e do patch, o capítulo ou a tela, o comando exato (com acentos, se você usou) e o que apareceu. Uma captura ajuda quando o texto fica cortado.
+
+O [Portal de Traduções](https://traducao.yuricunha.com/) reúne outros projetos. Se quiser apoiar voluntariamente, a chave Pix é `pix@yuricunha.com`.
 
 ## 📜 Licença e créditos
 
