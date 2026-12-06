@@ -1,5 +1,11 @@
 'use strict';
 (() => {
+  function openEvidence() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('details.evidence-case')) target.open = true;
+  }
+  openEvidence();
+  window.addEventListener('hashchange', openEvidence);
   const box = document.querySelector('.searchbox');
   if (!box) return;
   const input = box.querySelector('input'), clear = box.querySelector('#limpar');

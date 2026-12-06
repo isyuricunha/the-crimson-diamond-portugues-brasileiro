@@ -195,8 +195,8 @@
     "id": "c1-10",
     "chapter": 1,
     "goal": "jantar",
-    "scene": "Porta do quarto de Margot",
-    "objective": "Ouvir através da porta",
+    "scene": "Portas da hospedaria",
+    "objective": "Ouvir junto à porta com o copo",
     "en": {
       "text": "listen with glass",
       "status": "reference",
@@ -204,12 +204,14 @@
     },
     "pt_br": [
       {
-        "text": "escutar com copo",
-        "status": "candidate",
-        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+        "text": "ouvir com copo",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c1-10",
+        "build": "v1.0.12",
+        "result": "Distinguiu as portas e abriu a escuta; parte do nome da porta apareceu em inglês."
       },
       {
-        "text": "ouvir com copo",
+        "text": "escutar com copo",
         "status": "candidate",
         "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
       }
@@ -231,6 +233,27 @@
         "text": "esconder atrás da tapeçaria",
         "status": "candidate",
         "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c1-12",
+    "chapter": 1,
+    "goal": "jantar",
+    "scene": "Cozinha",
+    "objective": "Abrir o armário do copo",
+    "en": {
+      "text": "open cupboard",
+      "status": "candidate",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "abrir armario",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c1-12",
+        "build": "v1.0.12",
+        "result": "Abriu o armário. O nome do móvel apareceu em inglês na confirmação."
       }
     ]
   },
@@ -304,14 +327,21 @@
     "id": "c2-04",
     "chapter": 2,
     "goal": "ferramentas",
-    "scene": "Área externa",
-    "objective": "Examinar a prateleira",
+    "scene": "Galpão de jardinagem",
+    "objective": "Olhar a prateleira da pazinha",
     "en": {
       "text": "look shelf",
       "status": "candidate",
       "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
     },
     "pt_br": [
+      {
+        "text": "olhar prateleira",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c2-04",
+        "build": "v1.0.12",
+        "result": "Abriu a descrição da prateleira; a pista da pazinha estava em inglês."
+      },
       {
         "text": "OLHAR PRATELEIRA",
         "status": "gameplay",
@@ -428,8 +458,8 @@
     "id": "c2-10",
     "chapter": 2,
     "goal": "ferramentas",
-    "scene": "Garagem de barcos",
-    "objective": "Pegar o martelo",
+    "scene": "Casa de barcos",
+    "objective": "Pegar o martelo da caixa de pesca",
     "en": {
       "text": "take hammer",
       "status": "reference",
@@ -438,8 +468,10 @@
     "pt_br": [
       {
         "text": "pegar martelo",
-        "status": "candidate",
-        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c2-10",
+        "build": "v1.0.12",
+        "result": "Recolheu o martelo depois que a caixa foi aberta."
       }
     ]
   },
@@ -467,7 +499,7 @@
     "chapter": 2,
     "goal": "rochas",
     "scene": "Ancoradouro",
-    "objective": "Obter o apito",
+    "objective": "Pegar o apito depois de encontrá-lo",
     "en": {
       "text": "take whistle",
       "status": "reference",
@@ -476,8 +508,10 @@
     "pt_br": [
       {
         "text": "pegar apito",
-        "status": "candidate",
-        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c2-12",
+        "build": "v1.0.12",
+        "result": "Recolheu o apito do tronco."
       }
     ]
   },
@@ -497,6 +531,117 @@
         "text": "dar tigela para Jack",
         "status": "candidate",
         "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c2-14",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Cozinha, junto ao armário",
+    "objective": "Examinar o prato",
+    "en": {
+      "text": "examine plate",
+      "status": "candidate",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "examinar prato",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c2-14",
+        "build": "v1.0.12",
+        "result": "Abriu a descrição ilustrada do prato, ainda em inglês."
+      }
+    ]
+  },
+  {
+    "id": "c2-15",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Saída da cozinha",
+    "objective": "Abrir a porta próxima",
+    "en": {
+      "text": "open door",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "abrir porta",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c2-15",
+        "build": "v1.0.12",
+        "result": "Abriu a porta da cozinha; a confirmação apareceu em inglês."
+      }
+    ]
+  },
+  {
+    "id": "c2-16",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Degraus laterais da casa de barcos",
+    "objective": "Abrir a porta lateral",
+    "en": {
+      "text": "open side door",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c2-16",
+      "build": "v1.0.12",
+      "result": "Abriu a mesma porta lateral."
+    },
+    "pt_br": [
+      {
+        "text": "abrir porta lateral",
+        "status": "rejected",
+        "evidence": "evidencias/#v1012-c2-16",
+        "build": "v1.0.12",
+        "result": "O jogo não reconheceu “lateral” nessa frase."
+      }
+    ]
+  },
+  {
+    "id": "c2-17",
+    "chapter": 2,
+    "goal": "ferramentas",
+    "scene": "Interior da casa de barcos",
+    "objective": "Abrir a caixa de pesca",
+    "en": {
+      "text": "open box",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c2-17",
+      "build": "v1.0.12",
+      "result": "Abriu a caixa de pesca."
+    },
+    "pt_br": [
+      {
+        "text": "abrir caixa",
+        "status": "rejected",
+        "evidence": "evidencias/#v1012-c2-17",
+        "build": "v1.0.12",
+        "result": "O jogo não reconheceu “caixa” nessa frase."
+      }
+    ]
+  },
+  {
+    "id": "c2-18",
+    "chapter": 2,
+    "goal": "rochas",
+    "scene": "Ancoradouro, perto do tronco",
+    "objective": "Encontrar o apito no tronco",
+    "en": {
+      "text": "examine log",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c2-18",
+      "build": "v1.0.12",
+      "result": "Revelou o apito no tronco."
+    },
+    "pt_br": [
+      {
+        "text": "examinar tronco",
+        "status": "rejected",
+        "evidence": "evidencias/#v1012-c2-18",
+        "build": "v1.0.12",
+        "result": "O jogo não reconheceu “tronco” nessa frase."
       }
     ]
   },
@@ -615,6 +760,71 @@
     ]
   },
   {
+    "id": "c3-07",
+    "chapter": 3,
+    "goal": "estojo",
+    "scene": "Cristaleira, com o kit de digitais",
+    "objective": "Revelar a marca com fuligem",
+    "en": {
+      "text": "dust curio",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c3-07",
+      "build": "v1.0.12",
+      "result": "Revelou a digital da cristaleira; a descrição da ação apareceu em inglês."
+    },
+    "pt_br": [
+      {
+        "text": "revelar digital da cristaleira",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/967ac4e1bb379ec5e1b24445ca4a0a311aaeac8a/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c3-08",
+    "chapter": 3,
+    "goal": "estojo",
+    "scene": "Cristaleira, após revelar a marca",
+    "objective": "Recolher a digital revelada",
+    "en": {
+      "text": "lift fingerprint",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c3-08",
+      "build": "v1.0.12",
+      "result": "Recolheu a digital; a descrição da fita ficou em inglês."
+    },
+    "pt_br": [
+      {
+        "text": "recolher digital",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/967ac4e1bb379ec5e1b24445ca4a0a311aaeac8a/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c3-09",
+    "chapter": 3,
+    "goal": "modelos",
+    "scene": "Quarto de Nessa, com o kit",
+    "objective": "Pedir a digital de Nessa",
+    "en": {
+      "text": "ask for fingerprint",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c3-09",
+      "build": "v1.0.12",
+      "result": "Iniciou o pedido; a fala de Nancy apareceu em português."
+    },
+    "pt_br": [
+      {
+        "text": "pedir digital a nessa",
+        "status": "rejected",
+        "evidence": "evidencias/#v1012-c3-09",
+        "build": "v1.0.12",
+        "result": "O jogo não reconheceu “pedir” nessa frase."
+      }
+    ]
+  },
+  {
     "id": "c4-01",
     "chapter": 4,
     "goal": "porao",
@@ -710,6 +920,94 @@
     ]
   },
   {
+    "id": "c4-06",
+    "chapter": 4,
+    "goal": "porao",
+    "scene": "Porão de mantimentos, exame aproximado",
+    "objective": "Fechar a tela de exame",
+    "en": {
+      "text": "EXIT",
+      "status": "reference",
+      "evidence": "evidencias/#v1012-c4-06",
+      "build": "v1.0.12",
+      "result": "Apareceu na ajuda do exame; não foi comparado nessa cena."
+    },
+    "pt_br": [
+      {
+        "text": "sair",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c4-06",
+        "build": "v1.0.12",
+        "result": "Fechou o exame; a ajuda mostrava a forma inglesa."
+      }
+    ]
+  },
+  {
+    "id": "c4-07",
+    "chapter": 4,
+    "goal": "encontros",
+    "scene": "Cocheira, junto à escada",
+    "objective": "Subir para a plataforma",
+    "en": {
+      "text": "climb ladder",
+      "status": "candidate",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "subir escada",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c4-07",
+        "build": "v1.0.12",
+        "result": "Nancy subiu para a plataforma."
+      }
+    ]
+  },
+  {
+    "id": "c4-08",
+    "chapter": 4,
+    "goal": "encontros",
+    "scene": "Cocheira, na plataforma",
+    "objective": "Voltar ao piso inferior",
+    "en": {
+      "text": "climb down ladder",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c4-08",
+      "build": "v1.0.12",
+      "result": "Nancy desceu e voltou ao piso inferior."
+    },
+    "pt_br": [
+      {
+        "text": "descer escada",
+        "status": "rejected",
+        "evidence": "evidencias/#v1012-c4-08",
+        "build": "v1.0.12",
+        "result": "O jogo não reconheceu o verbo dessa frase."
+      }
+    ]
+  },
+  {
+    "id": "c4-09",
+    "chapter": 4,
+    "goal": "encontros",
+    "scene": "Entrada da cocheira e da sala de jantar",
+    "objective": "Abrir a porta próxima",
+    "en": {
+      "text": "open door",
+      "status": "candidate",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "abrir porta",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c4-09",
+        "build": "v1.0.12",
+        "result": "As portas abriram, com confirmação em inglês."
+      }
+    ]
+  },
+  {
     "id": "c5-01",
     "chapter": 5,
     "goal": "pegadas",
@@ -742,8 +1040,10 @@
     "pt_br": [
       {
         "text": "ver tamanhos",
-        "status": "candidate",
-        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+        "status": "structural",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/967ac4e1bb379ec5e1b24445ca4a0a311aaeac8a/translation-work/parser-vocabulary.json",
+        "build": "v1.0.12",
+        "result": "A forma consta da normalização na revisão publicada. Não foi executada no capítulo 5 desta sessão."
       }
     ]
   },
@@ -805,6 +1105,127 @@
     ]
   },
   {
+    "id": "c5-06",
+    "chapter": 5,
+    "goal": "pegadas",
+    "scene": "Ancoradouro",
+    "objective": "Examinar o líquido",
+    "en": {
+      "text": "examine liquid",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c5-06",
+      "build": "v1.0.12",
+      "result": "Mostrou a pista em português."
+    },
+    "pt_br": [
+      {
+        "text": "examinar liquido",
+        "status": "rejected",
+        "evidence": "evidencias/#v1012-c5-06",
+        "build": "v1.0.12",
+        "result": "A frase sem acento foi recusada; a acentuada não foi comparada."
+      },
+      {
+        "text": "examinar líquido",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/967ac4e1bb379ec5e1b24445ca4a0a311aaeac8a/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c5-07",
+    "chapter": 5,
+    "goal": "pegadas",
+    "scene": "Junto ao defumadouro",
+    "objective": "Recolher o botão de metal",
+    "en": {
+      "text": "take button",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c5-07",
+      "build": "v1.0.12",
+      "result": "Recolheu o botão no mesmo local."
+    },
+    "pt_br": [
+      {
+        "text": "pegar botao",
+        "status": "rejected",
+        "evidence": "evidencias/#v1012-c5-07",
+        "build": "v1.0.12",
+        "result": "A frase sem acento foi recusada; a acentuada não foi comparada."
+      },
+      {
+        "text": "pegar botão",
+        "status": "candidate",
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/967ac4e1bb379ec5e1b24445ca4a0a311aaeac8a/translation-work/parser-vocabulary.json"
+      }
+    ]
+  },
+  {
+    "id": "c5-08",
+    "chapter": 5,
+    "goal": "simbolo",
+    "scene": "Dentro do defumadouro",
+    "objective": "Examinar a parede",
+    "en": {
+      "text": "examine wall",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c5-08",
+      "build": "v1.0.12",
+      "result": "Abriu a pista da parede; o painel ilustrado apareceu em inglês."
+    },
+    "pt_br": [
+      {
+        "text": "examinar parede",
+        "status": "rejected",
+        "evidence": "evidencias/#v1012-c5-08",
+        "build": "v1.0.12",
+        "result": "O jogo não reconheceu “parede” nessa frase."
+      }
+    ]
+  },
+  {
+    "id": "c5-09",
+    "chapter": 5,
+    "goal": "simbolo",
+    "scene": "Dentro do defumadouro",
+    "objective": "Investigar o símbolo pelo cheiro",
+    "en": {
+      "text": "smell symbol",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "cheirar simbolo",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c5-09",
+        "build": "v1.0.12",
+        "result": "Avançou a investigação do símbolo."
+      }
+    ]
+  },
+  {
+    "id": "c5-10",
+    "chapter": 5,
+    "goal": "broche",
+    "scene": "Portas da hospedaria",
+    "objective": "Ouvir junto à porta com o copo",
+    "en": {
+      "text": "listen with glass",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "ouvir com copo",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c5-10",
+        "build": "v1.0.12",
+        "result": "Abriu a escuta; parte da resposta mostrava o nome da porta em inglês."
+      }
+    ]
+  },
+  {
     "id": "c6-01",
     "chapter": 6,
     "goal": "entrada",
@@ -837,8 +1258,10 @@
     "pt_br": [
       {
         "text": "examinar caminho",
-        "status": "candidate",
-        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c6-02",
+        "build": "v1.0.12",
+        "result": "Exibiu uma pista em português na galeria."
       }
     ]
   },
@@ -881,21 +1304,92 @@
     ]
   },
   {
-    "id": "c7-01",
-    "chapter": 7,
-    "goal": "entrevistas",
-    "scene": "Quarto de Nancy",
-    "objective": "Responder afirmativamente",
+    "id": "c6-05",
+    "chapter": 6,
+    "goal": "entrada",
+    "scene": "Entrada bloqueada, com a pazinha",
+    "objective": "Escavar o caminho",
     "en": {
-      "text": "yes",
-      "status": "reference",
+      "text": "dig with trowel",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c6-05",
+      "build": "v1.0.12",
+      "result": "Nancy e Jack escavaram a entrada."
+    },
+    "pt_br": [
+      {
+        "text": "cavar com pazinha",
+        "status": "rejected",
+        "evidence": "evidencias/#v1012-c6-05",
+        "build": "v1.0.12",
+        "result": "A frase foi recusada na palavra “com”."
+      }
+    ]
+  },
+  {
+    "id": "c6-06",
+    "chapter": 6,
+    "goal": "entrada",
+    "scene": "Entrada já escavada",
+    "objective": "Entrar na mina",
+    "en": {
+      "text": "enter mine",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c6-06",
+      "build": "v1.0.12",
+      "result": "Jack respondeu e Nancy entrou na mina."
+    },
+    "pt_br": [
+      {
+        "text": "entrar na mina",
+        "status": "rejected",
+        "evidence": "evidencias/#v1012-c6-06",
+        "build": "v1.0.12",
+        "result": "A frase foi recusada na palavra “mina”."
+      }
+    ]
+  },
+  {
+    "id": "c6-07",
+    "chapter": 6,
+    "goal": "tunel",
+    "scene": "Galeria da mina",
+    "objective": "Examinar as pegadas",
+    "en": {
+      "text": "examine shoeprints",
+      "status": "candidate",
       "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
     },
     "pt_br": [
       {
+        "text": "examinar pegadas",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c6-07",
+        "build": "v1.0.12",
+        "result": "Exibiu pistas em português para continuar pela mina."
+      }
+    ]
+  },
+  {
+    "id": "c7-01",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Trem, caixa de diálogo das reflexões",
+    "objective": "Responder afirmativamente",
+    "en": {
+      "text": "yes",
+      "status": "reference",
+      "evidence": "evidencias/#v1012-c7-01",
+      "build": "v1.0.12",
+      "result": "Estava na ajuda do jogo; não foi o controle usado aqui."
+    },
+    "pt_br": [
+      {
         "text": "sim",
-        "status": "candidate",
-        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-01",
+        "build": "v1.0.12",
+        "result": "A resposta foi aceita no trem; o rodapé só mostrava YES e NO."
       }
     ]
   },
@@ -903,12 +1397,14 @@
     "id": "c7-02",
     "chapter": 7,
     "goal": "entrevistas",
-    "scene": "Estação",
-    "objective": "Responder negativamente",
+    "scene": "Questionário no quarto",
+    "objective": "Responder negativamente no questionário",
     "en": {
-      "text": "no",
-      "status": "reference",
-      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+      "text": "NO",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c7-02",
+      "build": "v1.0.12",
+      "result": "Foi interpretado como resposta em duas perguntas do questionário, com retornos diferentes conforme a pergunta."
     },
     "pt_br": [
       {
@@ -924,21 +1420,278 @@
     ]
   },
   {
-    "id": "c6-05",
-    "chapter": 6,
-    "goal": "entrada",
-    "scene": "Entrada da mina",
-    "objective": "Desobstruir a passagem com a pazinha",
+    "id": "c7-03",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Última pergunta exibida no questionário",
+    "objective": "Pular a pergunta",
     "en": {
-      "text": "dig with trowel",
+      "text": "skip",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c7-03",
+      "build": "v1.0.12",
+      "result": "Pulou a última pergunta do questionário exibida na sessão."
+    },
+    "pt_br": [
+      {
+        "text": "pular",
+        "status": "rejected",
+        "evidence": "evidencias/#v1012-c7-03",
+        "build": "v1.0.12",
+        "result": "Foi tratado como resposta inválida."
+      }
+    ]
+  },
+  {
+    "id": "c7-04",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Entrevista com Murdoch",
+    "objective": "Dispensar provas adicionais",
+    "en": {
+      "text": "NO",
+      "status": "gameplay",
+      "evidence": "evidencias/#v1012-c7-04",
+      "build": "v1.0.12",
+      "result": "Avançou à pergunta seguinte."
+    },
+    "pt_br": [],
+    "en_alternates": [
+      {
+        "text": "PASS",
+        "status": "reference",
+        "evidence": "evidencias/#v1012-c7-04",
+        "build": "v1.0.12",
+        "result": "Aparece na ajuda da entrevista; não foi testado nessa comparação."
+      }
+    ]
+  },
+  {
+    "id": "c7-05",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Questionário no quarto",
+    "objective": "Responder a um tópico do caderno",
+    "en": {
+      "text": "birding",
       "status": "reference",
       "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
     },
     "pt_br": [
       {
-        "text": "cavar com pazinha",
+        "text": "observar aves",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-05",
+        "build": "v1.0.12",
+        "result": "Foi aceita como resposta sobre a intenção de Kimi."
+      }
+    ]
+  },
+  {
+    "id": "c7-06",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Questionário no quarto",
+    "objective": "Responder sobre uma relação entre hóspedes",
+    "en": {
+      "text": "friends",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "amigos",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-06",
+        "build": "v1.0.12",
+        "result": "Foi aceita como resposta nessa pergunta do caderno."
+      }
+    ]
+  },
+  {
+    "id": "c7-07",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Questionário no quarto",
+    "objective": "Responder sobre o que foi escondido",
+    "en": {
+      "text": "diamonds",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "diamantes",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-07",
+        "build": "v1.0.12",
+        "result": "Foi aceita como resposta nessa pergunta do caderno."
+      }
+    ]
+  },
+  {
+    "id": "c7-08",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Questionário no quarto",
+    "objective": "Responder sobre um lugar",
+    "en": {
+      "text": "smokehouse",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "defumadouro",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-08",
+        "build": "v1.0.12",
+        "result": "Foi aceita como resposta nessa pergunta do caderno."
+      }
+    ]
+  },
+  {
+    "id": "c7-09",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Entrevista com Murdoch",
+    "objective": "Apresentar uma impressão",
+    "en": null,
+    "pt_br": [
+      {
+        "text": "digitais",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-09",
+        "build": "v1.0.12",
+        "result": "Foi aceito como resposta nessa entrevista."
+      }
+    ]
+  },
+  {
+    "id": "c7-10",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Entrevista com Murdoch",
+    "objective": "Apresentar um vestígio",
+    "en": {
+      "text": "hair",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "cabelo",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-10",
+        "build": "v1.0.12",
+        "result": "Foi aceito como resposta nessa entrevista."
+      }
+    ]
+  },
+  {
+    "id": "c7-11",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Entrevista com Murdoch",
+    "objective": "Apresentar marcas no chão",
+    "en": {
+      "text": "shoeprints",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "pegadas",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-11",
+        "build": "v1.0.12",
+        "result": "Foi aceito como resposta nessa entrevista."
+      }
+    ]
+  },
+  {
+    "id": "c7-12",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Entrevista com Murdoch",
+    "objective": "Apresentar vestígios do chão",
+    "en": {
+      "text": "rope fibres",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "fibras",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-12",
+        "build": "v1.0.12",
+        "result": "Foi aceito como resposta nessa entrevista."
+      }
+    ]
+  },
+  {
+    "id": "c7-13",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Entrevista com Murdoch",
+    "objective": "Responder sobre um desenho",
+    "en": {
+      "text": "hallongrotta symbol",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "simbolo",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-13",
+        "build": "v1.0.12",
+        "result": "Foi aceito como resposta nessa entrevista."
+      }
+    ]
+  },
+  {
+    "id": "c7-14",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Entrevista com Murdoch",
+    "objective": "Mencionar a peça de metal",
+    "en": {
+      "text": "button",
+      "status": "reference",
+      "evidence": "https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html"
+    },
+    "pt_br": [
+      {
+        "text": "botao",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-14",
+        "build": "v1.0.12",
+        "result": "Foi aceito aqui, apesar de “pegar botao” ter falhado na coleta do capítulo 5."
+      }
+    ]
+  },
+  {
+    "id": "c7-15",
+    "chapter": 7,
+    "goal": "entrevistas",
+    "scene": "Sala do depoimento, pergunta sobre novas provas de Corvus",
+    "objective": "Dispensar novas provas sobre Corvus",
+    "en": null,
+    "pt_br": [
+      {
+        "text": "não",
+        "status": "gameplay",
+        "evidence": "evidencias/#v1012-c7-15",
+        "build": "v1.0.12",
+        "result": "Não mostrou novas provas sobre Corvus e avançou para a próxima pergunta."
+      },
+      {
+        "text": "nao",
         "status": "candidate",
-        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/e220b735304a7c339f99f9fa37e641c7c90d50d5/translation-work/parser-vocabulary.json"
+        "evidence": "https://github.com/isyuricunha/the-crimson-diamond-portugues-brasileiro/blob/967ac4e1bb379ec5e1b24445ca4a0a311aaeac8a/translation-work/parser-vocabulary.json",
+        "result": "A forma sem acento não foi digitada nessa pergunta."
       }
     ]
   }

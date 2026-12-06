@@ -60,8 +60,18 @@ try{
       await theme('.goal details','.crumb a','color');await fit();
     }
     if(shots&&width===390)await page.screenshot({path:path.join(shots,'leitura-390.png'),fullPage:false});
-    assert.equal(await page.locator('#respostas details').count(),20);
-    await page.getByText('Qual documento sustenta a suspeita de fraude?').click();
+    await page.getByRole('link',{name:'Perguntas finais',exact:true}).click();
+    assert.equal(new URL(page.url()).hash,'#respostas');
+    const spoiler=page.locator('#respostas details.gabarito');
+    const item=page.getByText('Qual documento sustenta a suspeita de fraude?');
+    assert.equal(await spoiler.locator('details').count(),20);
+    assert(!await item.isVisible(), 'Question text must stay hidden until opt-in');
+    const prompt=spoiler.locator(':scope > summary');
+    await prompt.focus();
+    await page.keyboard.press('Tab');
+    assert(!await page.locator('#respostas .fold :focus').count(), 'Hidden question must not receive focus');
+    await prompt.focus();await page.keyboard.press('Enter');
+    await item.click();
     assert(await page.getByText('O testamento falso encontrado na pasta.').isVisible());
     await a11y();
     await route('comandos/');await theme('.searchline','.crumb a','color');
@@ -71,6 +81,24 @@ try{
     await page.getByRole('searchbox').fill('zzzzsemresultado');assert(await page.getByText('Nenhum comando.',{exact:false}).isVisible());
     await page.keyboard.press('Escape');assert.equal(await page.getByRole('searchbox').inputValue(),'');assert.equal(await page.locator('details[open]').count(),0);
     await page.locator('summary').first().click();await a11y();await fit();
+    await page.getByRole('searchbox').fill('cavar com pazinha');
+    const mine=page.locator('#c6-05');
+    assert(await mine.locator('.state-rejected').isVisible());
+    assert(await mine.getByText('dig with trowel',{exact:true}).isVisible());
+    assert(await mine.locator('.state-gameplay').isVisible());
+    await a11y();await fit();
+    if(shots&&(width===1280||width===390))await mine.screenshot({path:path.join(shots,'comando-mina-'+width+'.png')});
+    await mine.getByRole('link',{name:'Fonte de dig with trowel'}).click();
+    assert.equal(new URL(page.url()).hash,'#v1012-c6-05');
+    assert(await page.locator('#v1012-c6-05 .fold').isVisible());await a11y();await fit();
+    await route('comandos/');
+    await page.getByRole('searchbox').fill('pular');
+    assert(await page.locator('#c7-03 .state-rejected').isVisible());
+    assert(await page.locator('#c7-03 code[lang=en]',{hasText:'skip'}).isVisible());
+    await page.getByRole('searchbox').fill('dispensar provas');
+    const interview=page.locator('#c7-04');
+    assert(await interview.locator('.state-gameplay').isVisible());
+    assert(await interview.locator('.state-reference').isVisible());
     for(const extra of ['fontes/','evidencias/']){await route(extra);await fit();}
     await ctx.close();console.log('Chromium '+width+'px: routes, keyboard, spoilers, filters, YuTheme, reduced motion, accessibility passed');
   }
@@ -78,6 +106,13 @@ try{
   const nojs=await browser.newContext({javaScriptEnabled:false});
   const p=await nojs.newPage();await p.goto(url+'capitulo-2/');
   await p.locator('summary').first().click();assert(await p.locator('details').first().locator('.fold').isVisible());
+  await p.goto(url+'capitulo-7/#respostas');
+  const spoiler=p.locator('#respostas details.gabarito');
+  const question=p.getByText('Qual documento sustenta a suspeita de fraude?');
+  assert(!await question.isVisible(), 'Direct link must not reveal spoilers without JS');
+  await spoiler.locator(':scope > summary').click();
+  await question.click();
+  assert(await p.getByText('O testamento falso encontrado na pasta.').isVisible());
   await p.goto(url);assert.equal(await p.locator('.chaplist a').count(),7);
   assert.equal(await p.locator('#fundo-estrelado canvas').count(),0);await nojs.close();
   assert.deepEqual(errors,[]);

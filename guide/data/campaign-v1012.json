@@ -1,0 +1,594 @@
+{
+  "release": "v1.0.12",
+  "revision": "967ac4e1bb379ec5e1b24445ca4a0a311aaeac8a",
+  "gameBuild": 24742677,
+  "platform": "Windows",
+  "date": "2026-12-06",
+  "coverage": [
+    "A chegada, as tarefas na cozinha, os aposentos e a escuta levaram ao capítulo 2.",
+    "A campanha reuniu as três amostras e passou pelo galpão, pela casa de barcos e pelo ancoradouro.",
+    "A campanha comparou as digitais de objetos e de hóspedes e concluiu a investigação do roubo.",
+    "O percurso passou pelo porão, pela cocheira, pelas áreas externas e pela reunião na sala de jantar.",
+    "A investigação passou pelo ancoradouro, pelo defumadouro e pela hospedaria; Nancy apresentou sua teoria a Nathan e Jack.",
+    "A entrada foi escavada com a pazinha. Nancy seguiu as pegadas, chegou à caverna, foi descoberta e resgatada. Outras saídas dessa cena não foram jogadas.",
+    "A campanha passou pelo caderno, pelas reflexões no trem, pela entrevista, pelo museu e pelo epílogo até os créditos. Ainda havia cartões em inglês."
+  ],
+  "entries": [
+    {
+      "id": "c1-10",
+      "chapter": 1,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "ouvir com copo",
+          "status": "gameplay",
+          "result": "Distinguiu as portas e abriu a escuta; parte do nome da porta apareceu em inglês."
+        }
+      ]
+    },
+    {
+      "id": "c1-12",
+      "chapter": 1,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "abrir armario",
+          "status": "gameplay",
+          "result": "Abriu o armário. O nome do móvel apareceu em inglês na confirmação."
+        }
+      ]
+    },
+    {
+      "id": "c2-04",
+      "chapter": 2,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "olhar prateleira",
+          "status": "gameplay",
+          "result": "Abriu a descrição da prateleira; a pista da pazinha estava em inglês."
+        }
+      ]
+    },
+    {
+      "id": "c2-10",
+      "chapter": 2,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "pegar martelo",
+          "status": "gameplay",
+          "result": "Recolheu o martelo depois que a caixa foi aberta."
+        }
+      ]
+    },
+    {
+      "id": "c2-12",
+      "chapter": 2,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "pegar apito",
+          "status": "gameplay",
+          "result": "Recolheu o apito do tronco."
+        }
+      ]
+    },
+    {
+      "id": "c2-14",
+      "chapter": 2,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "examinar prato",
+          "status": "gameplay",
+          "result": "Abriu a descrição ilustrada do prato, ainda em inglês."
+        }
+      ]
+    },
+    {
+      "id": "c2-15",
+      "chapter": 2,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "abrir porta",
+          "status": "gameplay",
+          "result": "Abriu a porta da cozinha; a confirmação apareceu em inglês."
+        }
+      ]
+    },
+    {
+      "id": "c2-16",
+      "chapter": 2,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "abrir porta lateral",
+          "status": "rejected",
+          "result": "O jogo não reconheceu “lateral” nessa frase."
+        },
+        {
+          "language": "en",
+          "text": "open side door",
+          "status": "gameplay",
+          "result": "Abriu a mesma porta lateral."
+        }
+      ]
+    },
+    {
+      "id": "c2-17",
+      "chapter": 2,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "abrir caixa",
+          "status": "rejected",
+          "result": "O jogo não reconheceu “caixa” nessa frase."
+        },
+        {
+          "language": "en",
+          "text": "open box",
+          "status": "gameplay",
+          "result": "Abriu a caixa de pesca."
+        }
+      ]
+    },
+    {
+      "id": "c2-18",
+      "chapter": 2,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "examinar tronco",
+          "status": "rejected",
+          "result": "O jogo não reconheceu “tronco” nessa frase."
+        },
+        {
+          "language": "en",
+          "text": "examine log",
+          "status": "gameplay",
+          "result": "Revelou o apito no tronco."
+        }
+      ]
+    },
+    {
+      "id": "c3-07",
+      "chapter": 3,
+      "observations": [
+        {
+          "language": "en",
+          "text": "dust curio",
+          "status": "gameplay",
+          "result": "Revelou a digital da cristaleira; a descrição da ação apareceu em inglês."
+        }
+      ]
+    },
+    {
+      "id": "c3-08",
+      "chapter": 3,
+      "observations": [
+        {
+          "language": "en",
+          "text": "lift fingerprint",
+          "status": "gameplay",
+          "result": "Recolheu a digital; a descrição da fita ficou em inglês."
+        }
+      ]
+    },
+    {
+      "id": "c3-09",
+      "chapter": 3,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "pedir digital a nessa",
+          "status": "rejected",
+          "result": "O jogo não reconheceu “pedir” nessa frase."
+        },
+        {
+          "language": "en",
+          "text": "ask for fingerprint",
+          "status": "gameplay",
+          "result": "Iniciou o pedido; a fala de Nancy apareceu em português."
+        }
+      ]
+    },
+    {
+      "id": "c4-06",
+      "chapter": 4,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "sair",
+          "status": "gameplay",
+          "result": "Fechou o exame; a ajuda mostrava a forma inglesa."
+        },
+        {
+          "language": "en",
+          "text": "EXIT",
+          "status": "reference",
+          "result": "Apareceu na ajuda do exame; não foi comparado nessa cena."
+        }
+      ]
+    },
+    {
+      "id": "c4-07",
+      "chapter": 4,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "subir escada",
+          "status": "gameplay",
+          "result": "Nancy subiu para a plataforma."
+        }
+      ]
+    },
+    {
+      "id": "c4-08",
+      "chapter": 4,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "descer escada",
+          "status": "rejected",
+          "result": "O jogo não reconheceu o verbo dessa frase."
+        },
+        {
+          "language": "en",
+          "text": "climb down ladder",
+          "status": "gameplay",
+          "result": "Nancy desceu e voltou ao piso inferior."
+        }
+      ]
+    },
+    {
+      "id": "c4-09",
+      "chapter": 4,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "abrir porta",
+          "status": "gameplay",
+          "result": "As portas abriram, com confirmação em inglês."
+        }
+      ]
+    },
+    {
+      "id": "c5-06",
+      "chapter": 5,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "examinar liquido",
+          "status": "rejected",
+          "result": "A frase sem acento foi recusada; a acentuada não foi comparada."
+        },
+        {
+          "language": "en",
+          "text": "examine liquid",
+          "status": "gameplay",
+          "result": "Mostrou a pista em português."
+        }
+      ]
+    },
+    {
+      "id": "c5-07",
+      "chapter": 5,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "pegar botao",
+          "status": "rejected",
+          "result": "A frase sem acento foi recusada; a acentuada não foi comparada."
+        },
+        {
+          "language": "en",
+          "text": "take button",
+          "status": "gameplay",
+          "result": "Recolheu o botão no mesmo local."
+        }
+      ]
+    },
+    {
+      "id": "c5-08",
+      "chapter": 5,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "examinar parede",
+          "status": "rejected",
+          "result": "O jogo não reconheceu “parede” nessa frase."
+        },
+        {
+          "language": "en",
+          "text": "examine wall",
+          "status": "gameplay",
+          "result": "Abriu a pista da parede; o painel ilustrado apareceu em inglês."
+        }
+      ]
+    },
+    {
+      "id": "c5-09",
+      "chapter": 5,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "cheirar simbolo",
+          "status": "gameplay",
+          "result": "Avançou a investigação do símbolo."
+        }
+      ]
+    },
+    {
+      "id": "c5-10",
+      "chapter": 5,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "ouvir com copo",
+          "status": "gameplay",
+          "result": "Abriu a escuta; parte da resposta mostrava o nome da porta em inglês."
+        }
+      ]
+    },
+    {
+      "id": "c6-05",
+      "chapter": 6,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "cavar com pazinha",
+          "status": "rejected",
+          "result": "A frase foi recusada na palavra “com”."
+        },
+        {
+          "language": "en",
+          "text": "dig with trowel",
+          "status": "gameplay",
+          "result": "Nancy e Jack escavaram a entrada."
+        }
+      ]
+    },
+    {
+      "id": "c6-06",
+      "chapter": 6,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "entrar na mina",
+          "status": "rejected",
+          "result": "A frase foi recusada na palavra “mina”."
+        },
+        {
+          "language": "en",
+          "text": "enter mine",
+          "status": "gameplay",
+          "result": "Jack respondeu e Nancy entrou na mina."
+        }
+      ]
+    },
+    {
+      "id": "c6-02",
+      "chapter": 6,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "examinar caminho",
+          "status": "gameplay",
+          "result": "Exibiu uma pista em português na galeria."
+        }
+      ]
+    },
+    {
+      "id": "c6-07",
+      "chapter": 6,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "examinar pegadas",
+          "status": "gameplay",
+          "result": "Exibiu pistas em português para continuar pela mina."
+        }
+      ]
+    },
+    {
+      "id": "c7-01",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "sim",
+          "status": "gameplay",
+          "result": "A resposta foi aceita no trem; o rodapé só mostrava YES e NO."
+        },
+        {
+          "language": "en",
+          "text": "yes",
+          "status": "reference",
+          "result": "Estava na ajuda do jogo; não foi o controle usado aqui."
+        }
+      ]
+    },
+    {
+      "id": "c7-02",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "en",
+          "text": "NO",
+          "status": "gameplay",
+          "result": "Foi interpretado como resposta em duas perguntas do questionário, com retornos diferentes conforme a pergunta."
+        }
+      ]
+    },
+    {
+      "id": "c7-03",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "pular",
+          "status": "rejected",
+          "result": "Foi tratado como resposta inválida."
+        },
+        {
+          "language": "en",
+          "text": "skip",
+          "status": "gameplay",
+          "result": "Pulou a última pergunta do questionário exibida na sessão."
+        }
+      ]
+    },
+    {
+      "id": "c7-04",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "en",
+          "text": "NO",
+          "status": "gameplay",
+          "result": "Avançou à pergunta seguinte."
+        },
+        {
+          "language": "en",
+          "text": "PASS",
+          "status": "reference",
+          "result": "Aparece na ajuda da entrevista; não foi testado nessa comparação."
+        }
+      ]
+    },
+    {
+      "id": "c7-05",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "observar aves",
+          "status": "gameplay",
+          "result": "Foi aceita como resposta sobre a intenção de Kimi."
+        }
+      ]
+    },
+    {
+      "id": "c7-06",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "amigos",
+          "status": "gameplay",
+          "result": "Foi aceita como resposta nessa pergunta do caderno."
+        }
+      ]
+    },
+    {
+      "id": "c7-07",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "diamantes",
+          "status": "gameplay",
+          "result": "Foi aceita como resposta nessa pergunta do caderno."
+        }
+      ]
+    },
+    {
+      "id": "c7-08",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "defumadouro",
+          "status": "gameplay",
+          "result": "Foi aceita como resposta nessa pergunta do caderno."
+        }
+      ]
+    },
+    {
+      "id": "c7-09",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "digitais",
+          "status": "gameplay",
+          "result": "Foi aceito como resposta nessa entrevista."
+        }
+      ]
+    },
+    {
+      "id": "c7-10",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "cabelo",
+          "status": "gameplay",
+          "result": "Foi aceito como resposta nessa entrevista."
+        }
+      ]
+    },
+    {
+      "id": "c7-11",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "pegadas",
+          "status": "gameplay",
+          "result": "Foi aceito como resposta nessa entrevista."
+        }
+      ]
+    },
+    {
+      "id": "c7-12",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "fibras",
+          "status": "gameplay",
+          "result": "Foi aceito como resposta nessa entrevista."
+        }
+      ]
+    },
+    {
+      "id": "c7-13",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "simbolo",
+          "status": "gameplay",
+          "result": "Foi aceito como resposta nessa entrevista."
+        }
+      ]
+    },
+    {
+      "id": "c7-14",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "botao",
+          "status": "gameplay",
+          "result": "Foi aceito aqui, apesar de “pegar botao” ter falhado na coleta do capítulo 5."
+        }
+      ]
+    },
+    {
+      "id": "c7-15",
+      "chapter": 7,
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "não",
+          "status": "gameplay",
+          "result": "Não mostrou novas provas sobre Corvus e avançou para a próxima pergunta."
+        }
+      ]
+    }
+  ]
+}

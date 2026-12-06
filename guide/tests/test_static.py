@@ -53,6 +53,42 @@ class Guide(unittest.TestCase):
         broken=deepcopy(cmd);broken[0]["pt_br"][0].pop("build")
         with self.assertRaisesRegex(ValueError,"missing build"):
             build.check(c,broken,a)
+    def test_campaign_outcomes_are_not_interchangeable(self):
+        chapters, commands, answers = map(build.read, ["chapters", "commands", "answers"])
+        commands_by_id = {cmd["id"]: cmd for cmd in commands}
+        expected = [
+            ("c2-16", "en", "open side door", "gameplay"),
+            ("c5-07", "pt_br", "pegar botao", "rejected"),
+            ("c5-07", "pt_br", "pegar botão", "candidate"),
+            ("c5-02", "pt_br", "ver tamanhos", "structural"),
+            ("c6-05", "pt_br", "cavar com pazinha", "rejected"),
+            ("c6-05", "en", "dig with trowel", "gameplay"),
+            ("c6-06", "pt_br", "entrar na mina", "rejected"),
+            ("c6-06", "en", "enter mine", "gameplay"),
+            ("c6-07", "pt_br", "examinar pegadas", "gameplay"),
+            ("c7-01", "pt_br", "sim", "gameplay"),
+            ("c7-02", "en", "NO", "gameplay"),
+            ("c7-03", "pt_br", "pular", "rejected"),
+            ("c7-03", "en", "skip", "gameplay"),
+            ("c7-04", "en", "NO", "gameplay"),
+            ("c7-04", "en", "PASS", "reference"),
+            ("c7-14", "pt_br", "botao", "gameplay"),
+            ("c7-15", "pt_br", "não", "gameplay"),
+            ("c7-15", "pt_br", "nao", "candidate"),
+        ]
+        for cmd_id, language, text, status in expected:
+            with self.subTest(cmd=cmd_id, text=text):
+                variants = build.command_variants(commands_by_id[cmd_id])
+                self.assertIn((language, text, status), [(lang, v["text"], v["status"]) for lang, v in variants])
+        bad = deepcopy(commands)
+        changed = next(cmd for cmd in bad if cmd["id"] == "c6-05")["pt_br"][0]
+        changed["status"] = "gameplay"
+        with self.assertRaisesRegex(ValueError, "campaign ledger"):
+            build.check(chapters, bad, answers)
+        changed["evidence"] = "evidencias/#v1012-c7-02"
+        with self.assertRaisesRegex(ValueError, "evidence anchor"):
+            build.check(chapters, bad, answers)
+
     def test_chapters_and_spoilers(self):
         c=build.read("chapters");self.assertEqual(len(c),7)
         for chapter in c:

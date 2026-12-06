@@ -88,6 +88,20 @@ def fetch_theme():
 def chapter_path(n):
     return f"capitulo-{n}/"
 
+STATES = {
+    "gameplay": "Aceito em jogo",
+    "rejected": "Recusado em jogo",
+    "candidate": "Não testado nesta cena",
+    "reference": "Na referência",
+    "structural": "No código, sem teste na cena",
+}
+
+
+def command_variants(cmd):
+    english = ([cmd["en"]] if cmd["en"] is not None else []) + cmd.get("en_alternates", [])
+    return [("pt_br", variant) for variant in cmd["pt_br"]] + [("en", variant) for variant in english]
+
+
 def check(chapters, commands, answers):
     if [c["chapter"] for c in chapters] != list(range(1, 8)):
         raise ValueError("Expected seven ordered chapters")
@@ -95,20 +109,43 @@ def check(chapters, commands, answers):
     if len(goals) != sum(len(c["goals"]) for c in chapters):
         raise ValueError("Duplicate objective")
     ids = set()
+    campaign = read("campaign-v1012")
+    campaign_build = campaign["release"]
+    if len(campaign["coverage"]) != 7 or campaign_build != "v1.0.12":
+        raise ValueError("Invalid campaign coverage")
+    expected = {}
+    for entry in campaign["entries"]:
+        for v in entry["observations"]:
+            key = (entry["id"], entry["chapter"], v["language"], v["text"])
+            if key in expected or v["status"] not in {"gameplay", "rejected", "reference"} or not v["result"].strip():
+                raise ValueError("Invalid or duplicate campaign observation")
+            expected[key] = (v["status"], v["result"])
+    actual = {}
     for cmd in commands:
         if not re.fullmatch(r"c\d+-\d+", cmd["id"]) or cmd["id"] in ids:
             raise ValueError("Invalid or duplicate command id")
         ids.add(cmd["id"])
-        if (cmd["chapter"], cmd["goal"]) not in goals or not cmd["pt_br"]:
+        variants = command_variants(cmd)
+        if (cmd["chapter"], cmd["goal"]) not in goals or not variants:
             raise ValueError("Orphan command or missing variant")
-        for language, variants in [("en", [cmd["en"]]), ("pt_br", cmd["pt_br"])]:
-            for v in variants:
-                if not v["text"].strip() or v["status"] not in {"gameplay","reference","candidate"} or not v.get("evidence"):
-                    raise ValueError("Missing command text/status/evidence")
-                if v["status"] == "gameplay" and language == "pt_br" and not v.get("build"):
-                    raise ValueError("Verified Portuguese command missing build")
-                if not (v["evidence"].startswith("https://") or v["evidence"].startswith("evidencias/#")):
-                    raise ValueError("Unexpected evidence scheme")
+        seen = set()
+        for language, v in variants:
+            key = (cmd["id"], cmd["chapter"], language, v["text"])
+            if key in seen or not v["text"].strip() or v["status"] not in STATES or not v.get("evidence"):
+                raise ValueError("Missing or duplicate command text/status/evidence")
+            seen.add(key)
+            if v["status"] == "gameplay" and language == "pt_br" and not v.get("build"):
+                raise ValueError("Verified Portuguese command missing build")
+            if not v["evidence"].startswith(("https://", "evidencias/#")):
+                raise ValueError("Unexpected evidence scheme")
+            if v.get("build") == campaign_build and v["status"] in {"gameplay", "rejected", "reference"}:
+                if v["evidence"] != f'evidencias/#v1012-{cmd["id"]}':
+                    raise ValueError("Incorrect campaign evidence anchor")
+                actual[key] = (v["status"], v.get("result"))
+            elif v["status"] == "rejected" or v["evidence"].startswith("evidencias/#v1012-"):
+                raise ValueError("Campaign outcome missing its observed build")
+    if actual != expected:
+        raise ValueError("Published v1.0.12 outcomes differ from the campaign ledger")
     documented = set(read("chapter-2-observations")["observed"])
     release_cases = {v["text"] for cmd in commands for v in cmd["pt_br"] if v.get("build")=="v1.0.11" and v["status"]=="gameplay" and cmd["chapter"]==2}
     if documented != release_cases:
@@ -116,18 +153,28 @@ def check(chapters, commands, answers):
     if [len(g["items"]) for g in answers] != [11,9]:
         raise ValueError("Incomplete ending index")
 
+
 def badge(v):
-    names = {"gameplay":"Testado em jogo", "candidate":"Não testado nesta cena", "reference":"Na referência"}
-    return f'<span class="state state-{esc(v["status"])}">{names[v["status"]]}</span>'
+    status = v["status"]
+    return f'<span class="state state-{esc(status)}">{STATES[status]}</span>'
+
+
+def lang_info(language):
+    return ("EN", "en") if language == "en" else ("PT", "pt-BR")
+
 
 def cmd_card(current, cmd):
-    def row(v, lang):
+    def row(v, language):
+        label, lang = lang_info(language)
         evidence = v["evidence"]
-        target = evidence if evidence.startswith("https://") else local(current,evidence)
-        return (f'<div class="variant"><span class="lang">{lang}</span> <code lang="{"en" if lang=="EN" else "pt-BR"}">{esc(v["text"])}</code>'
-                f' {badge(v)} <a class="proof" href="{esc(target)}">Fonte<span class="sr"> de {esc(v["text"])}</span></a></div>')
+        target = evidence if evidence.startswith("https://") else local(current, evidence)
+        build = f' <span class="version">{esc(v["build"])}</span>' if v.get("build") else ""
+        result = f'<p class="result">{esc(v["result"])}</p>' if v.get("result") else ""
+        return (f'<div class="variant"><span class="lang">{label}</span> <code lang="{lang}">{esc(v["text"])}</code>'
+                f' {badge(v)}{build} <a class="proof" href="{esc(target)}">Fonte<span class="sr"> de {esc(v["text"])}</span></a>{result}</div>')
+    variants = "".join(row(v, language) for language, v in command_variants(cmd))
     return (f'<article class="command" id="{esc(cmd["id"])}"><h3>{esc(cmd["objective"])}</h3>'
-            + "".join(row(v,"PT") for v in cmd["pt_br"]) + row(cmd["en"],"EN") + "</article>")
+            f'<p class="command-scene">{esc(cmd["scene"])}</p>{variants}</article>')
 
 def layout(current, title, description, main, active, extra=""):
     asset=lambda p: esc(local(current,p))
@@ -151,15 +198,15 @@ def chapter_page(c, chapters, commands, answers):
     sections=[]
     for idx,g in enumerate(c["goals"],1):
         subset=[cmd for cmd in commands if cmd["chapter"]==n and cmd["goal"]==g["id"]]
-        commandhtml=('<details><summary>Ver comandos em PT e EN</summary><div class="fold"><p class="fine">Se a forma em português falhar nessa cena, tente a inglesa ao lado. Confira a fonte de cada variante.</p>'+''.join(cmd_card(cur,cmd) for cmd in subset)+'</div></details>' if subset else '')
+        commandhtml=('<details><summary>Ver comandos em PT e EN</summary><div class="fold"><p class="fine">Use a forma marcada como aceita para a sua versão. Um comando em inglês pode funcionar mesmo quando a forma em português é recusada.</p>'+''.join(cmd_card(cur,cmd) for cmd in subset)+'</div></details>' if subset else '')
         sections.append(f'<section id="{g["id"]}" class="goal"><p class="place">{esc(g["scene"])}</p><h2>{esc(g["title"])}</h2><details><summary>Uma pista</summary><p class="fold">{esc(g["hint"])}</p></details><details><summary>Mostrar a solução</summary><p class="fold">{esc(g["solution"])}</p></details>{commandhtml}</section>')
     if n==7:
-        response='<section id="respostas" class="goal"><h2>Perguntas finais</h2><p>As palavras inglesas são referências para a resposta. Algumas perguntas só aparecem se Nancy tiver encontrado as pistas.</p>'
+        response='<section id="respostas" class="goal"><h2>Perguntas finais</h2><details class="gabarito"><summary>Mostrar perguntas finais (contém spoilers)</summary><div class="fold"><p>O gabarito indica a resposta esperada. Para saber quais formas foram digitadas no jogo, veja os comandos acima. Algumas perguntas só aparecem se Nancy tiver encontrado as pistas.</p>'
         for group in answers:
             response+=f'<h3>{esc(group["section"])}</h3>'
             for q in group["items"]:
                 response+=f'<details><summary>{esc(q["question"])}</summary><div class="fold"><p>{esc(q["answer"])}</p><p class="fine">Em inglês: <span lang="en">{esc(q["english"])}</span>.</p></div></details>'
-        sections.append(response+'</section>')
+        sections.append(response+'</div></details></section>')
     nav='<nav class="stepnav" aria-label="Outros capítulos">'+(link(cur,chapter_path(n-1),f'Capítulo anterior: {chapters[n-2]["title"]}') if n>1 else link(cur,"/","Voltar ao índice"))+(link(cur,chapter_path(n+1),f'Próximo: {chapters[n]["title"]}') if n<7 else link(cur,"/","Voltar ao índice"))+'</nav>'
     body=top+'<div class="reader">'+toc+'<div class="pages">'+''.join(sections)+f'<p class="closing">{esc(c["checkpoint"])}</p>'+nav+'</div></div>'
     return layout(cur,c["title"],c["summary"],body,"")
@@ -167,7 +214,7 @@ def chapter_page(c, chapters, commands, answers):
 def command_index(chapters,commands):
     cur="comandos/"
     body=f'<header class="pagehead"><div class="crumb">{link(cur,"/","Índice")} / Consulta</div><h1>Comandos</h1><p class="lead">Procure o verbo ou o objeto, em português ou em inglês. A lista pode revelar partes dos enigmas.</p></header><div class="single">'+search_box("Filtrar comandos","Ex.: abrir gaveta ou open drawer","commands")
-    body+='<p class="fine"><b>Testado em jogo:</b> a entrada exata foi observada no contexto indicado. <b>Na referência:</b> uso descrito pela fonte. <b>Não testado nesta cena:</b> sugestão, sem confirmação de que a frase inteira funcione.</p>'
+    body+='<p class="fine">Cada comando mostra a cena e, quando testado, a versão. <b>Aceito em jogo</b> e <b>Recusado em jogo</b> valem só para a forma exibida. Uma frase reconhecida pode receber uma recusa prevista pela história. <b>No código</b> indica uma regra que ainda não foi testada nessa cena. Entradas da referência ou marcadas como não testadas não são confirmações.</p>'
     body+='<h2 class="sr">Consultar por capítulo</h2>'
     for c in chapters:
         body+=f'<details class="cmd-group"><summary>Capítulo {c["chapter"]}: {esc(c["title"])}</summary><div class="fold">'
@@ -182,13 +229,30 @@ def sources():
     body=f'''<header class="pagehead"><div class="crumb">{link(cur,"/","Índice")} / Créditos</div><h1>Fontes e créditos</h1></header><div class="single prose"><h2>Para continuar a investigação</h2><p><a href="{HINT}">Livro de pistas de Julia Minamata</a>: pistas oficiais, mapa da hospedaria e opções de desfecho em inglês.</p><p><a href="{WALK}">The Walkthrough King</a>: roteiro independente em inglês, com conquistas e caminhos alternativos.</p><p><a href="{REPO}">Tradução brasileira da comunidade Vai Brasil</a>: instalação, compatibilidade e notas sobre o interpretador de comandos.</p><h2>Sobre esta edição</h2><p>The Crimson Diamond é um jogo de Julia Minamata. Este guia de fãs reúne texto e ilustração próprios. Não inclui o jogo nem reproduz o mapa, a arte, os diálogos ou os textos dos guias consultados.</p><p>O conteúdo original do projeto segue a <a href="{REPO}/blob/main/LICENSE">licença do repositório</a>. Os nomes e as marcas do jogo pertencem aos respectivos titulares.</p><h2>Tipografia e tema</h2><p>YuTheme de Yuri Cunha, contrato visual 2.8.1, variante Dark. <a href="{THEME}">Código-fonte</a>, {link(cur,"yutheme/LICENSE.txt","licença AGPL-3.0-only")}, {link(cur,"yutheme/NOTICE","avisos")} e {link(cur,"yutheme/CREDITS.md","créditos do tema")}. A folha de estilo e o {link(cur,"yutheme/src/effects/starfield-depth.ts","código-fonte do Starfield Depth")} são do mesmo commit upstream, sem alterações. O navegador recebe o módulo compilado a partir desse código.</p><p>Fontes <a href="https://github.com/vercel/geist-font">Geist, de Vercel</a>, distribuídas sob a {link(cur,"assets/fonts/LICENSE.txt","SIL Open Font License")}.</p></div>'''
     return layout(cur,"Fontes e créditos","Referências, créditos e direitos do guia e das dependências.",body,cur)
 
-def evidence():
-    cur="evidencias/"
-    observed=read("chapter-2-observations")["observed"]
-    if not observed: raise ValueError("Missing v1.0.11 evidence")
-    listing="".join(f"<li><code>{esc(t)}</code></li>" for t in observed)
-    body=f'''<header class="pagehead"><div class="crumb">{link(cur,"comandos/","Comandos")} / Verificação</div><h1>O que foi testado</h1></header><div class="single prose"><h2>Capítulo 1</h2><p>O <a href="{QA}">relatório de jogo no Windows</a> identifica a cena, as entradas e as revisões testadas. Um comando que abriu a gaveta do quarto pode não funcionar em outro móvel.</p><h2 id="capitulo-2">Capítulo 2, versão 1.0.11</h2><p>Na exploração das áreas externas da edição brasileira para Windows, estas entradas receberam resposta em jogo:</p><ul>{listing}</ul><p>O teste confirma que o jogo respondeu a essas formas, não que toda tentativa acrescente um objeto ao inventário. Acentos, artigos e outras ordens das palavras são casos separados. As traduções de descrições da canoa e do galpão também foram observadas.</p><h2>Outros capítulos</h2><p>O livro de pistas documenta as soluções do jogo original. O vocabulário da tradução pode reconhecer palavras sem aceitar a frase na ordem escolhida. Por isso os comandos ainda sem verificação naquela cena continuam como sugestões.</p></div>'''
-    return layout(cur,"Evidências dos comandos","Cenas, versões e limites dos testes da tradução.",body,"")
+def evidence(commands):
+    cur = "evidencias/"
+    observed = read("chapter-2-observations")["observed"]
+    if not observed:
+        raise ValueError("Missing v1.0.11 evidence")
+    listing = "".join(f"<li><code>{esc(t)}</code></li>" for t in observed)
+    campaign = read("campaign-v1012")
+    version = campaign["release"]
+    by_id = {cmd["id"]: cmd for cmd in commands}
+    sections = []
+    for chapter, coverage in enumerate(campaign["coverage"], 1):
+        cards = []
+        for entry in campaign["entries"]:
+            if entry["chapter"] != chapter:
+                continue
+            cmd = by_id[entry["id"]]
+            variants = "".join(
+                f'<li><code lang="{lang_info(v["language"])[1]}">{esc(v["text"])}</code> {badge(v)}: {esc(v["result"])}</li>'
+                for v in entry["observations"]
+            )
+            cards.append(f'<details class="evidence-case" id="v1012-{esc(cmd["id"])}"><summary>{esc(cmd["objective"])}</summary><div class="fold"><p>{esc(cmd["scene"])}</p><ul>{variants}</ul></div></details>')
+        sections.append(f'<section><h3>Capítulo {chapter}</h3><p>{esc(coverage)}</p>{"".join(cards)}</section>')
+    body = f'''<header class="pagehead"><div class="crumb">{link(cur,"comandos/","Comandos")} / Verificação</div><h1>O que foi testado</h1></header><div class="single prose"><h2 id="campanha">Campanha da {esc(version)}</h2><p>Do Novo Jogo aos créditos, em uma campanha no Windows com a <a href="{REPO}/releases/tag/{esc(version)}">tradução {esc(version)}</a> e a edição de PC build {esc(campaign["gameBuild"])}. A rodada cobriu os sete capítulos por uma rota. Não testa todos os finais, todas as respostas nem todas as grafias.</p><p>O jogo aceitou alternativas em inglês onde certas frases em português falharam. Uma recusa vale para a forma da entrada naquela cena. Acentos e sinônimos que não foram testados ficam sem confirmação.</p>{"".join(sections)}<h2>Testes anteriores</h2><p>O <a href="{QA}">relatório do Capítulo 1</a> identifica a cena, as entradas e as revisões jogadas. Um comando que abriu a gaveta do quarto pode não funcionar em outro móvel.</p><h3 id="capitulo-2">Capítulo 2, versão 1.0.11</h3><p>Nas áreas externas, estas entradas receberam uma resposta em jogo:</p><ul>{listing}</ul><p>Uma resposta pode confirmar uma ação, dar uma descrição ou explicar por que o item não pode ser pego.</p></div>'''
+    return layout(cur, "Evidências dos comandos", "Cenas, versões e resultados dos testes de jogo.", body, "")
 
 def build():
     chapters,commands,answers=read("chapters"),read("commands"),read("answers")
@@ -203,7 +267,7 @@ def build():
     fonts=ROOT/"node_modules"/"geist"; dest=OUT/"assets"/"fonts";dest.mkdir(exist_ok=True)
     for src,name in [("dist/fonts/geist-sans/Geist-Variable.woff2","geist.woff2"),("dist/fonts/geist-serif/GeistSerif-Regular.woff2","serif.woff2"),("LICENSE.txt","LICENSE.txt")]:
         shutil.copy2(fonts/src,dest/name)
-    routes={"/":home(chapters),"comandos/":command_index(chapters,commands),"fontes/":sources(),"evidencias/":evidence(), **{chapter_path(c["chapter"]):chapter_page(c,chapters,commands,answers) for c in chapters}}
+    routes={"/":home(chapters),"comandos/":command_index(chapters,commands),"fontes/":sources(),"evidencias/":evidence(commands), **{chapter_path(c["chapter"]):chapter_page(c,chapters,commands,answers) for c in chapters}}
     for route,document in routes.items():
         write(OUT/route.strip("/")/"index.html",document)
     index=[dict(title=g["title"],scene=g["scene"],keywords=g["keywords"],chapter=c["chapter"],path=f'{chapter_path(c["chapter"])}#{g["id"]}') for c in chapters for g in c["goals"]]

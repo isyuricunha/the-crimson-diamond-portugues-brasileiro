@@ -26,7 +26,7 @@
         "title": "O que fazer depois do jantar?",
         "scene": "Cozinha e andar superior",
         "hint": "Na cozinha há trabalho para duas pessoas. Guarde um copo: uma porta fechada não precisa encerrar uma conversa.",
-        "solution": "Ajude Jack com a louça. No armário de cima, à direita do fogão, pegue um copo. Suba até a porta rosa do quarto de Margot, chegue bem perto e escute com o copo. Para ouvir uma conversa opcional no escritório, esconda-se atrás da tapeçaria logo após o jantar, antes de ajudar Jack.",
+        "solution": "Ajude Jack com a louça. No armário de cima, à direita do fogão, pegue um copo. Suba até a porta rosa do quarto de Margot, chegue bem perto e escute com o copo. Para ouvir uma conversa opcional no escritório, esconda-se atrás da tapeçaria logo após o jantar, antes de ajudar Jack. Na v1.0.12, “ouvir com copo” funciona perto da porta mesmo quando o nome dela aparece em inglês.",
         "keywords": "copo jantar louça porta escutar tapeçaria ouvir Jack"
       }
     ],
@@ -51,7 +51,7 @@
         "title": "O que substitui o estojo perdido?",
         "scene": "Cozinha, galpões e garagem de barcos",
         "hint": "Procure uma superfície de porcelana sem esmalte. Para as outras peças, pense no jardim, no gelo e na pescaria.",
-        "solution": "Na cozinha, examine o prato do armário sobre a pia. Com a chaleira quente, solte o cabo preso no gelo da geleira e pegue-o. No galpão de jardinagem, inspecione a prateleira e pegue a pazinha, a corda e a caixa de papel pega-moscas. O martelo fica na caixa de pesca, dentro da garagem de barcos.",
+        "solution": "Na cozinha, examine o prato do armário sobre a pia. Com a chaleira quente, solte o cabo preso no gelo da geleira e pegue-o. No galpão de jardinagem, inspecione a prateleira e pegue a pazinha, a corda e a caixa de papel pega-moscas. O martelo fica na caixa de pesca, dentro da garagem de barcos. Na v1.0.12, use “open side door” nos degraus laterais da casa de barcos e “open box” diante da caixa. “Pegar martelo” funciona depois que ela estiver aberta. A descrição da prateleira pode estar em inglês.",
         "keywords": "machado prateleira canoa galpão barco geleira picador pazinha martelo chaleira prato"
       },
       {
@@ -59,7 +59,7 @@
         "title": "Onde procurar as três amostras?",
         "scene": "Rio e afloramentos",
         "hint": "Cada amostra tem uma origem: margem do rio, paredão perto de Kimi e bloco de rocha perto de Albert.",
-        "solution": "Cave uma margem com a pazinha. No tronco oco do ancoradouro há um apito: toque perto de Kimi e recolha uma amostra do paredão depois que ela sair. Pergunte a Albert sobre o bloco de rocha para liberar o terceiro ponto. Observe e examine cada amostra antes de esfregá-la no prato; pergunte a Albert sobre o estojo quando o caderno pedir.",
+        "solution": "Cave uma margem com a pazinha. No tronco oco do ancoradouro há um apito: toque perto de Kimi e recolha uma amostra do paredão depois que ela sair. Pergunte a Albert sobre o bloco de rocha para liberar o terceiro ponto. Observe e examine cada amostra antes de esfregá-la no prato; pergunte a Albert sobre o estojo quando o caderno pedir. Se “examinar tronco” falhar no ancoradouro, digite “examine log” e depois “pegar apito”.",
         "keywords": "amostra geologia penhasco margem rio pedreira glacial apito pato"
       },
       {
@@ -84,7 +84,7 @@
         "title": "Como montar um kit de digitais?",
         "scene": "Hospedaria",
         "hint": "Fuligem revela a marca; algo pegajoso permite recolhê-la. Ainda falta um recipiente que solte pouco pó.",
-        "solution": "Examine a caixa de joias de Nessa e a cristaleira quebrada. Pegue o esparadrapo na mesa de cabeceira dos aposentos de Evan e a lata de pó na penteadeira de Margot. Recolha fuligem da lareira e encha a lata. Revele e levante as marcas na cristaleira e na caixa de joias.",
+        "solution": "Examine a caixa de joias de Nessa e a cristaleira quebrada. Pegue o esparadrapo na mesa de cabeceira dos aposentos de Evan e a lata de pó na penteadeira de Margot. Recolha fuligem da lareira e encha a lata. Revele e levante as marcas na cristaleira e na caixa de joias. Na cristaleira, a sequência testada foi “dust curio” e “lift fingerprint”. As mensagens dessas ações aparecem em inglês.",
         "keywords": "digitais esparadrapo fuligem fita lata roubo joias cristaleira"
       },
       {
@@ -92,7 +92,7 @@
         "title": "Quem fornece digitais sem tanta resistência?",
         "scene": "Quartos e jardim de inverno",
         "hint": "Uma impressão de referência pode vir tanto da pessoa quanto de algo que ela acabou de tocar.",
-        "solution": "Peça uma digital a Nathan e outra a Nessa. Use o copo do quarto para a de Margot. No quarto de hóspedes 2, procure no lixo o papel descartado por Corvus. Na sala de bilhar, encaçape a bola branca duas vezes: primeiro Evan a toca, depois Nancy tem a chance de examiná-la. Se Evan ainda estiver deitado, obtenha uma outra digital primeiro.",
+        "solution": "Peça uma digital a Nathan e outra a Nessa. Use o copo do quarto para a de Margot. No quarto de hóspedes 2, procure no lixo o papel descartado por Corvus. Na sala de bilhar, encaçape a bola branca duas vezes: primeiro Evan a toca, depois Nancy tem a chance de examiná-la. Se Evan ainda estiver deitado, obtenha uma outra digital primeiro. Perto de Nessa, use “ask for fingerprint” se “pedir digital a nessa” falhar. A fala de Nancy ao fazer o pedido aparece em português.",
         "keywords": "impressão digital papel caneca bola bilhar Corvus Nathan Evan"
       },
       {
@@ -117,7 +117,7 @@
         "title": "O que fica para trás quando saio?",
         "scene": "Porão de mantimentos",
         "hint": "A roupa de Margot guarda uma pista diferente das marcas no corpo. Não saia contando só com o que o jogo mostra de longe.",
-        "solution": "Examine Margot de perto: pele, unhas, boca e cabelo. Observe o cheiro da boca, recolha cabelo e vasculhe o roupão para obter a pequena chave. O copo de Margot e a caixa de papel pega-moscas ajudam a sustentar a conclusão mais tarde.",
+        "solution": "Examine Margot de perto: pele, unhas, boca e cabelo. Observe o cheiro da boca, recolha cabelo e vasculhe o roupão para obter a pequena chave. O copo de Margot e a caixa de papel pega-moscas ajudam a sustentar a conclusão mais tarde. Digite “sair” para fechar o exame, mesmo se a ajuda mostrar “EXIT”.",
         "keywords": "roupa chave roupão porão cabelo pele boca unhas morte"
       },
       {
@@ -125,7 +125,7 @@
         "title": "Como encontrar o próximo encontro?",
         "scene": "Ponte, cocheira e ancoradouro",
         "hint": "O lugar onde Nancy encontra Nathan pela primeira vez não é onde ele vai esperá-la de novo.",
-        "solution": "Procure Jack e Nathan junto à ponte. Na cocheira, volte a falar com Nathan; a escada permite escutar sem interromper. Evan está no ancoradouro. Depois de encontrá-lo, a reunião na sala de jantar avança a história. Deixe essa reunião para depois das buscas opcionais.",
+        "solution": "Procure Jack e Nathan junto à ponte. Na cocheira, volte a falar com Nathan; a escada permite escutar sem interromper. Evan está no ancoradouro. Depois de encontrá-lo, a reunião na sala de jantar avança a história. Deixe essa reunião para depois das buscas opcionais. Para voltar da plataforma ao piso da cocheira na v1.0.12, digite “climb down ladder”.",
         "keywords": "Jack Nathan Evan ancoradouro ponte cocheira onde"
       },
       {
@@ -158,7 +158,7 @@
         "title": "O que examinar no ancoradouro?",
         "scene": "Ancoradouro e trilha",
         "hint": "Observe o chão em mais de uma tela. Uma marca na terra só identifica alguém quando há um calçado para comparar.",
-        "solution": "Examine líquido, marcas de arrasto, pegadas, copo e garrafa de servir no ancoradouro. Nos cacos, revele as digitais e compare-as. Ao norte, siga marcas nas duas saídas e recolha o cabelo do galho. Procure o botão junto ao defumadouro. Compare com as botas na entrada de serviço, os sapatos dos quartos e os rastros da ponte e da margem.",
+        "solution": "Examine líquido, marcas de arrasto, pegadas, copo e garrafa de servir no ancoradouro. Nos cacos, revele as digitais e compare-as. Ao norte, siga marcas nas duas saídas e recolha o cabelo do galho. Procure o botão junto ao defumadouro. Compare com as botas na entrada de serviço, os sapatos dos quartos e os rastros da ponte e da margem. Nesta versão, “examine liquid” e “take button” passaram nos testes em que as formas em português sem acento falharam. Termine de comparar os tamanhos com os calçados da hospedaria. Na campanha testada, a última medição foi a dos sapatos de Corvus. Com o aviso de avanço, volte ao defumadouro.",
         "keywords": "pegadas tamanhos sapatos botas marcas botão garrafa ancoradouro"
       },
       {
@@ -166,7 +166,7 @@
         "title": "Por que Nathan não me deixa entrar?",
         "scene": "Defumadouro",
         "hint": "Conclua primeiro a inspeção do ancoradouro e da entrada do defumadouro. Depois volte a Nathan.",
-        "solution": "Dentro do defumadouro, examine chão, parede e mesa. Identifique o cheiro do símbolo, observe as fibras no chão e examine as amêndoas. Revele, recolha e compare a digital num fragmento. O desenho na parede passa a indicar um destino.",
+        "solution": "Quando a entrada liberar após a comparação dos calçados, examine chão, parede e mesa. Identifique o cheiro do símbolo, observe as fibras no chão e examine as amêndoas. Revele, recolha e compare a digital num fragmento. O desenho na parede passa a indicar um destino. “Examine wall” abre a pista e “cheirar simbolo” funciona na cena. Não confunda o idioma da pista com o do comando aceito. Só depois de investigar o interior, volte ao escritório para falar com Nathan.",
         "keywords": "símbolo chão defumadouro parede mesa amêndoas"
       },
       {
@@ -199,7 +199,7 @@
         "title": "Como começar a exploração da mina?",
         "scene": "Entrada da mina",
         "hint": "Lembra da ferramenta com que Nancy cavou a margem do rio? Ela também serve na entrada da mina.",
-        "solution": "Use a pazinha do galpão de jardinagem para cavar os escombros. É uma rota prevista pelo jogo, inclusive se você deixou itens para trás na hospedaria. Antes de entrar, recolha e examine uma amostra dos escombros. Converse com Jack sobre o broche; dentro da mina, a lanterna dele ilumina a galeria.",
+        "solution": "Com a pazinha no inventário, digite “dig with trowel” junto aos escombros. Depois de abrir a passagem, digite “enter mine” na entrada. Os dois comandos funcionaram na v1.0.12; “cavar com pazinha” e “entrar na mina” foram recusados. Se quiser, recolha uma amostra dos escombros e converse com Jack sobre o broche antes de entrar.",
         "keywords": "mina entrada escombros Jack lanterna"
       },
       {
@@ -207,7 +207,7 @@
         "title": "Como achar o caminho sem se perder?",
         "scene": "Galerias",
         "hint": "Quando o cenário abrir em mais de uma direção, pare e olhe para o chão antes de andar para a próxima tela.",
-        "solution": "Examine o caminho e as pegadas nas bifurcações. Na área do britador, recolha uma amostra de cristal, rocha descartada e granada triturada. Verifique as pegadas na segunda bifurcação antes de continuar para a direita.",
+        "solution": "Examine o caminho e as pegadas nas bifurcações. Na área do britador, recolha uma amostra de cristal, rocha descartada e granada triturada. Verifique as pegadas na segunda bifurcação antes de continuar para a direita. Na campanha testada, “examinar caminho” e “examinar pegadas” funcionaram em português.",
         "keywords": "galeria mina caminho britador bifurcação pegadas cristal"
       },
       {
@@ -225,14 +225,14 @@
     "chapter": 7,
     "title": "As conclusões de Nancy",
     "summary": "O caderno, o depoimento e o que dizer sobre os diamantes.",
-    "checkpoint": "As respostas ficam fechadas abaixo. Abra só a pergunta que trouxe você até aqui.",
+    "checkpoint": "As respostas ficam fechadas abaixo. A campanha de teste chegou aos créditos por uma rota; não passou por todos os finais.",
     "goals": [
       {
         "id": "entrevistas",
         "title": "Quando devo consultar o gabarito?",
-        "scene": "Quarto de Nancy e estação",
+        "scene": "Quarto de Nancy, trem e sala do depoimento",
         "hint": "Há duas etapas: Nancy tira as próprias conclusões e depois entrega evidências a Murdoch. Um nome no caderno não substitui o objeto que prova o caso.",
-        "solution": "No quarto, responda às perguntas de Nancy. Na estação, a decisão sobre os diamantes é sua; não há uma única resposta certa ao professor. Com Murdoch, apresente cada pista separadamente se o jogo pedir mais de uma. O que você examinou nos capítulos anteriores pode abrir ou fechar respostas.",
+        "solution": "No quarto, responda às perguntas de Nancy. Depois da chegada, durante o depoimento, o professor pergunta pelos diamantes. A resposta muda o desfecho; não há uma única escolha certa. Na sala do depoimento, apresente cada pista separadamente se o jogo pedir mais de uma. O que você examinou nos capítulos anteriores pode abrir ou fechar respostas. Na v1.0.12, “NO” foi reconhecido no questionário e também avançou a entrevista quando não havia mais provas a apresentar. Na sala, “não” também serviu para dispensar mais provas sobre Corvus. Na última pergunta exibida no questionário, “skip” pulou a pergunta e “pular” foi rejeitado. No trem, “sim” funcionou mesmo com a ajuda em inglês.",
         "keywords": "caderno depoimento perguntas respostas gabarito entrevista Murdoch professor"
       },
       {

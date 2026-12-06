@@ -24,9 +24,10 @@ Todos os links internos são relativos. Os testes servem o site em um subdiretó
 
 - `data/chapters.json`: objetivos ordenados por capítulo, cena, pista, solução e palavras de busca. Evite expor a resposta no título.
 - `data/answers.json`: 11 tópicos do caderno de Nancy e 9 da entrevista com Murdoch. As escolhas finais do professor e os epílogos são descritos à parte.
-- `data/commands.json`: identificador estável, `chapter`, `goal`, `scene`, `objective`, forma em inglês (`en`) e variantes em português (`pt_br`). Cada entrada tem `text`, `status` e `evidence`. As formas PT-BR testadas também trazem `build`. Não renumere IDs já publicados.
-- `gameplay` significa que a entrada exata foi observada em jogo naquele contexto e naquela build. `reference` indica uso na referência citada; `candidate`, uma sugestão sem teste da frase na cena. Registre controles em inglês separadamente.
+- `data/commands.json`: identificador estável, `chapter`, `goal`, `scene`, `objective`, forma em inglês (`en`, nula quando não documentada), alternativas em inglês (`en_alternates`, opcional) e variantes em português (`pt_br`). Cada entrada tem `text`, `status` e `evidence`. As observações da v1.0.12 também trazem `build` e `result`. Não renumere IDs já publicados.
+- `gameplay` significa que o jogo aceitou a entrada exata naquela cena e build. `rejected` registra uma recusa da forma digitada, não de todos os sinônimos. `structural` significa que a regra existe no código, mas a frase não foi testada naquela cena. `reference` indica uso descrito pela fonte ou texto de ajuda; `candidate`, uma sugestão ainda sem teste naquela cena. Registre controles em inglês separadamente.
 - `data/chapter-2-observations.json`: registro das entradas confirmadas na versão 1.0.11. Alterar o estado de um comando sozinho não cria evidência. Outras builds devem ter registro próprio e teste que confronte o registro com as etiquetas públicas.
+- `data/campaign-v1012.json`: registro público e sanitizado da campanha que chegou aos créditos na v1.0.12, separado por capítulo e por entrada exata. O build cruza as etiquetas do índice com o registro para evitar que uma sugestão, uma frase recusada ou um texto de ajuda apareçam como comandos aceitos. A sessão cobriu uma rota, sem testar todos os finais.
 - A busca do índice usa apenas títulos, cenas e palavras-chave. As respostas do capítulo final não entram nos resultados. O índice de comandos tem a própria busca e avisa sobre spoilers.
 - A saída inclui a mesma matriz em `dados/comandos.json` para consulta e integração.
 
