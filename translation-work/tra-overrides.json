@@ -366,6 +366,20 @@
     "section": "FirstLookPortrait_mod.asc",
     "text": "Nathan Cardinal tinha um acordo verbal com Evan sobre o destino da hospedaria. Infelizmente, Evan morreu antes que pudesse pôr o acordo no papel. As acusações contra Nessa eram tão graves, entre elas o assassinato de Evan, que seu rosto apareceu em cartazes de PROCURA-SE por todo o Canadá."
   },
+  "sha256:0b9888d26d337f5700abe12b7c34e064fedda767ce5d91e2a10f11c2ffeb3077": {
+    "operand": 10001,
+    "previous": null,
+    "resource": "room5.crm",
+    "section": "room5.asc",
+    "text": "porta do escritório"
+  },
+  "sha256:0bbb8e669ccaa3528db9ac424d1120e069b11ea6ee1e193d5076967c15dfd6df": {
+    "operand": 5021,
+    "previous": null,
+    "resource": "room19.crm",
+    "section": "room19.asc",
+    "text": "porta do quarto que você divide com a Kimi"
+  },
   "sha256:0be160650b9abb7548df38aa878eafda26a688606c088421b1d5d60567011999": {
     "operand": 7259,
     "previous": null,
@@ -702,6 +716,13 @@
     "section": "Examine_Items_mod.asc",
     "text": "No chamador de patos, está gravado: 'F.A. ALLEN MONMOUTH, ILL.'"
   },
+  "sha256:3632bbe2676ecd72a8813e2b270b2641f30c847d93b1444787c0deb37133f9aa": {
+    "operand": 8357,
+    "previous": null,
+    "resource": "room34.crm",
+    "section": "room34.asc",
+    "text": "porta do armário"
+  },
   "sha256:364b9600bb82df4ee6f6555139c8869aa781437595e3ecacca3769ae61ed7202": {
     "operand": 772,
     "previous": null,
@@ -757,6 +778,13 @@
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "À primeira vista, os papéis parecem em branco, mas, ao examinar de perto, você percebe marcas rasas no papel."
+  },
+  "sha256:3bc24ae336cee0d4077aa93c026ef7e17dfa7d15918549bce61db114096e242c": {
+    "operand": 6653,
+    "previous": null,
+    "resource": "room36.crm",
+    "section": "room36.asc",
+    "text": "porta do banheiro"
   },
   "sha256:3c7b3fc918cea23e9688f27406c543d9298cd39ab62c2a8d3becae5ee125df6c": {
     "operand": 3731,
@@ -827,6 +855,13 @@
     "resource": "room45.crm",
     "section": "room45.asc",
     "text": "Você acha que vê uma marca oleosa do lado de fora do copo de uísque tombado."
+  },
+  "sha256:45e2861729e9b2c54eaa31eb46c7c82840c6e962c466d090b6e3f382d68cd665": {
+    "operand": 5550,
+    "previous": null,
+    "resource": "room37.crm",
+    "section": "room37.asc",
+    "text": "porta do quarto da Nessa"
   },
   "sha256:462f21726bd820479530333342a264cd1ecd89430c55bcc026f896d5feb3f0ea": {
     "operand": 3433,
@@ -975,6 +1010,13 @@
     "section": "Examine_Items_mod.asc",
     "text": "O brasão na anilha da ponta do charuto indica que ele foi feito na Bélgica."
   },
+  "sha256:53002f98f4dfc24ac4188cd1411b30736311e42ea273536b608370d51b7880da": {
+    "operand": 5679,
+    "previous": null,
+    "resource": "room34.crm",
+    "section": "room34.asc",
+    "text": "porta do bar"
+  },
   "sha256:532e2a9beb344fb97b89b3bac710486c99bb9c42370642a02bce894f456b469e": {
     "operand": 8999,
     "previous": null,
@@ -1003,6 +1045,13 @@
     "section": "room17.asc",
     "text": "Você aplicou a fuligem com cuidado e agora vê com nitidez uma impressão digital no porta-joias."
   },
+  "sha256:57d18795966ca15afe089017e25c7f6a7d8f133ad7a64b1d45325d52ff866ac3": {
+    "operand": 16437,
+    "previous": null,
+    "resource": "room51.crm",
+    "section": "room51.asc",
+    "text": "porta lateral"
+  },
   "sha256:584f35a69535f2ed067bab82147457d7f834e8c8a82d830ed3e7d852c59006b1": {
     "operand": 10566,
     "previous": null,
@@ -1023,6 +1072,13 @@
     "resource": "room20.crm",
     "section": "room20.asc",
     "text": "Você espreita o interior dos sapatos, brilhantes e bem cuidados. Com a lupa, consegue ler a numeração, embora esteja um pouco apagada."
+  },
+  "sha256:59815da52232313b37defb5710fc10babd1c488a0230e76bcf30e522a442253f": {
+    "operand": 7214,
+    "previous": null,
+    "resource": "room1.crm",
+    "section": "room1.asc",
+    "text": "porta do vestíbulo"
   },
   "sha256:5a6ea225667f23c4ca5ba6103155d1e5f7a9a6bbd510cd289deb198b61604c82": {
     "operand": 83978,
@@ -1058,6 +1114,13 @@
     "resource": "room8.crm",
     "section": "room8.asc",
     "text": "O pó escorrega na superfície lisa e brilhante da bola branca."
+  },
+  "sha256:5e7ed34357ea324b60612ed94595140f7928ae5a1f3c5116cc236faaebaef44c": {
+    "operand": 6979,
+    "previous": null,
+    "resource": "room36.crm",
+    "section": "room36.asc",
+    "text": "porta da sacada"
   },
   "sha256:5ea4ee532b4efda75495b651e2ba3daca69e155ec2030fd8550cb12ba5b3a3a5": {
     "operand": 3284,
@@ -1234,6 +1297,13 @@
     "section": "FirstLookPortrait_mod.asc",
     "text": "Nessa Crabbe foi condenada pela tentativa de assassinato de Evan, por sequestro e por tentativa de fraude. Passou alguns anos na recém-construída ala noroeste da Penitenciária de Kingston."
   },
+  "sha256:6d994d8dadd4b8dfaaee11a18ef9cfb891c4cdc27627fe038af384351607082e": {
+    "operand": 2056,
+    "previous": null,
+    "resource": "room38.crm",
+    "section": "room38.asc",
+    "text": "porta do quarto do Jack e do Corvus"
+  },
   "sha256:6de95411ce6bc71d55d12b10a900b9a08ac29e858c364519323d7f812cef80ab": {
     "operand": 165685,
     "previous": null,
@@ -1359,6 +1429,13 @@
     "resource": "game28.dta",
     "section": "FirstLookPortrait_mod.asc",
     "text": "Nessa Crabbe conseguiu escapar das autoridades por algum tempo. Mas as provas que você reuniu contra ela no caso de Margot, somadas às acusações de sequestro e tentativa de fraude, fizeram dela a fugitiva mais procurada do Canadá. Cartazes de PROCURA-SE circularam pelo país inteiro."
+  },
+  "sha256:74e0cd0660ec07e666fbfc830d693b85f02edd896670f064843c22016a924baa": {
+    "operand": 6816,
+    "previous": null,
+    "resource": "room36.crm",
+    "section": "room36.asc",
+    "text": "porta do quarto vago"
   },
   "sha256:768d1762073dd13e0b96ae2780309a868fe36f51e05ee88e48607fa011eb3dec": {
     "operand": 18270,
@@ -1500,6 +1577,13 @@
     "section": "FirstLookPortrait_mod.asc",
     "text": "Nunca mais viram Albert Respa em solo canadense. Mais tarde, porém, soube-se que um homem muito parecido com ele havia assumido o comando da Abteilung IIIb, uma divisão do Exército Imperial Alemão."
   },
+  "sha256:8516248ff4acfbc4307df4a02fba7cfb25ee7c1b2e795e69d99c6d28f667fbd4": {
+    "operand": 15853,
+    "previous": null,
+    "resource": "room49.crm",
+    "section": "room49.asc",
+    "text": "porta do galpão dos barcos"
+  },
   "sha256:858ea3e135269ecb53069643d952d9946cb394acfb91a9f7715dd79527d8d948": {
     "operand": 3363,
     "previous": null,
@@ -1576,6 +1660,13 @@
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "Depois de examinar melhor e comparar com as impressões digitais que recolheu, você chega a uma conclusão..."
+  },
+  "sha256:8879fa42af7c3dc6d86bb44b1db75088ceb4d6a4d864a6b86ca0a279c1d5ea3a": {
+    "operand": 1780,
+    "previous": null,
+    "resource": "room33.crm",
+    "section": "room33.asc",
+    "text": "porta do lavabo"
   },
   "sha256:889a7c8d49663bfc1e8fbc029c613470d0730ed516f19800b6d15626fe40a2ac": {
     "operand": 4371,
@@ -1836,6 +1927,13 @@
     "section": "room46.asc",
     "text": "Examinando de perto as marcas na trilha ao sul, você conclui que alguém foi arrastado do ancoradouro para cá."
   },
+  "sha256:a0a1a54359928560ca5cf7d976417271f6107f7d7fe9e5fae7d7800ebfd8205d": {
+    "operand": 6264,
+    "previous": null,
+    "resource": "room1.crm",
+    "section": "room1.asc",
+    "text": "porta da sala de estar"
+  },
   "sha256:a11ca65701c5cdc768818611ec45ce87779b5218bb8cf423d3955bc1e4e07961": {
     "operand": 7093,
     "previous": null,
@@ -2039,6 +2137,13 @@
     "section": "room45.asc",
     "text": "Você aplicou a fuligem com cuidado e revelou uma impressão digital no copo."
   },
+  "sha256:b509e56dc03d66e47c5a45a8233581eea4e76e614e7b6018b493ac82f60bf5c5": {
+    "operand": 16918,
+    "previous": null,
+    "resource": "room51.crm",
+    "section": "room51.asc",
+    "text": "porta dupla"
+  },
   "sha256:b5489b6661aab93eda3f408dbca5a90b81a7f32133962a32279e40dc6aaeff08": {
     "operand": 628,
     "previous": null,
@@ -2186,6 +2291,13 @@
     "section": "room20.asc",
     "text": "Esta é a impressão digital que você recolheu da lixeira do Corvus."
   },
+  "sha256:c3164b8dd7e0b5fd1536b7b82a905eb37a076d1a679b8b6e4ed97b6dd8491e81": {
+    "operand": 1720,
+    "previous": null,
+    "resource": "room13.crm",
+    "section": "room13.asc",
+    "text": "porta do armário do andar de cima"
+  },
   "sha256:c384b9f6935cf225decbb2cd23c6001d1367b81805f762f7667b34508bea5a61": {
     "operand": 106054,
     "previous": null,
@@ -2206,6 +2318,13 @@
     "resource": "room17.crm",
     "section": "room17.asc",
     "text": "A-há! A fuligem revela uma impressão digital na lateral do porta-joias!"
+  },
+  "sha256:c584c84880b534a5088bde1c96da4dfa7fce117a34f1a33ec6cc6785036a80ce": {
+    "operand": 11986,
+    "previous": null,
+    "resource": "room5.crm",
+    "section": "room5.asc",
+    "text": "porta da cozinha"
   },
   "sha256:c5c729b4e46bfe25519f6b4f2d199e6f2ad7c81103003a5118a4d35a4956705e": {
     "operand": 123076,
@@ -2682,6 +2801,13 @@
     "resource": "game28.dta",
     "section": "FirstLookPortrait_mod.asc",
     "text": "Corvus Shaw foi condenado por cumplicidade no sequestro de Evan, além de falsificação e tentativa de fraude. Perdeu o direito de advogar e cumpriu cinco anos numa prisão de segurança média."
+  },
+  "sha256:ece7bf18503fc6f8de12efc3044e7aa707dc32ab0e08f91f68249f99c8bfb7c1": {
+    "operand": 4645,
+    "previous": null,
+    "resource": "room19.crm",
+    "section": "room19.asc",
+    "text": "porta do quarto principal"
   },
   "sha256:f0bb0357bbea7070a44a9c791d6b89ad20c06b9b4d07e4decf0677e645f0a7d2": {
     "operand": 8583,

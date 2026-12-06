@@ -33,3 +33,5 @@ Evidência reunida em 6 de dezembro de 2026. As capturas são da campanha de pon
 | S4 | Oito âncoras de exibição | Permanecem obrigatórias; a última candidata entrega apenas os textos de estado neutros aprovados, cada um em seu slot nativo. | Hashes, nova auditoria com stock e prova do delta sem leitura dos intervalos originais. Verificação estrutural neste registro. |
 
 Os créditos foram alcançados em uma rota da v1.0.12. `7/24` nas reflexões é pontuação, não cobertura linguística.
+
+**Reteste posterior de #04.** No corredor, o candidato anterior ainda mostrava em inglês o nome do lavabo ao usar o copo (`qa04-porta-hall.png`). A chamada do jogo já encaminhava o nome para a tradução, mas a chave da sala 33 faltava. O novo patch adiciona o lavabo e 17 rótulos irmãos; a [fixture de argumentos de exibição](../tests/test_chapter1_display.py) confirma os 21 nomes em 53 chamadas originais dos dois ramos do copo. A correção não altera o executável de jogo. O reteste em jogo desses novos rótulos é independente desta verificação estrutural.
