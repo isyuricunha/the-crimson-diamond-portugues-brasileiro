@@ -26,7 +26,7 @@
         "title": "O que fazer depois do jantar?",
         "scene": "Cozinha e andar superior",
         "hint": "Na cozinha há trabalho para duas pessoas. Guarde um copo: uma porta fechada não precisa encerrar uma conversa.",
-        "solution": "Ajude Jack com a louça. No armário de cima, à direita do fogão, pegue um copo. Suba até a porta rosa do quarto de Margot, chegue bem perto e escute com o copo. Para ouvir uma conversa opcional no escritório, esconda-se atrás da tapeçaria logo após o jantar, antes de ajudar Jack. Na v1.0.12, “ouvir com copo” funciona perto da porta mesmo quando o nome dela aparece em inglês.",
+        "solution": "Ajude Jack com a louça. No armário de cima, à direita do fogão, pegue um copo. Suba até a porta rosa do quarto de Margot, chegue bem perto e escute com o copo. Para ouvir uma conversa opcional no escritório, esconda-se atrás da tapeçaria logo após o jantar, antes de ajudar Jack. Na v1.0.12, “ouvir com copo” funciona perto da porta mesmo quando o nome dela aparece em inglês. No reteste da v1.0.13, a resposta de “ouvir com copo” junto ao lavabo saiu toda em português.",
         "keywords": "copo jantar louça porta escutar tapeçaria ouvir Jack"
       }
     ],
@@ -117,7 +117,7 @@
         "title": "O que fica para trás quando saio?",
         "scene": "Porão de mantimentos",
         "hint": "A roupa de Margot guarda uma pista diferente das marcas no corpo. Não saia contando só com o que o jogo mostra de longe.",
-        "solution": "Examine Margot de perto: pele, unhas, boca e cabelo. Observe o cheiro da boca, recolha cabelo e vasculhe o roupão para obter a pequena chave. O copo de Margot e a caixa de papel pega-moscas ajudam a sustentar a conclusão mais tarde. Digite “sair” para fechar o exame, mesmo se a ajuda mostrar “EXIT”.",
+        "solution": "Examine Margot de perto: pele, unhas, boca e cabelo. Observe o cheiro da boca, recolha cabelo e vasculhe o roupão para obter a pequena chave. O copo de Margot e a caixa de papel pega-moscas ajudam a sustentar a conclusão mais tarde. Digite “sair” para fechar o exame. A ajuda da v1.0.13 já mostra esse comando em português.",
         "keywords": "roupa chave roupão porão cabelo pele boca unhas morte"
       },
       {
@@ -158,7 +158,7 @@
         "title": "O que examinar no ancoradouro?",
         "scene": "Ancoradouro e trilha",
         "hint": "Observe o chão em mais de uma tela. Uma marca na terra só identifica alguém quando há um calçado para comparar.",
-        "solution": "Examine líquido, marcas de arrasto, pegadas, copo e garrafa de servir no ancoradouro. Nos cacos, revele as digitais e compare-as. Ao norte, siga marcas nas duas saídas e recolha o cabelo do galho. Procure o botão junto ao defumadouro. Compare com as botas na entrada de serviço, os sapatos dos quartos e os rastros da ponte e da margem. Nesta versão, “examine liquid” e “take button” passaram nos testes em que as formas em português sem acento falharam. Termine de comparar os tamanhos com os calçados da hospedaria. Na campanha testada, a última medição foi a dos sapatos de Corvus. Com o aviso de avanço, volte ao defumadouro.",
+        "solution": "Examine líquido, marcas de arrasto, pegadas, copo e garrafa de servir no ancoradouro. Nos cacos, revele as digitais e compare-as. Ao norte, siga marcas nas duas saídas e recolha o cabelo do galho. Procure o botão junto ao defumadouro. Compare com as botas na entrada de serviço, os sapatos dos quartos e os rastros da ponte e da margem. Na campanha da v1.0.12, “examine liquid” e “take button” passaram nos testes em que as formas em português sem acento falharam. Termine de comparar os tamanhos com os calçados da hospedaria. Na campanha testada, a última medição foi a dos sapatos de Corvus. Com o aviso de avanço, volte ao defumadouro.",
         "keywords": "pegadas tamanhos sapatos botas marcas botão garrafa ancoradouro"
       },
       {
@@ -199,7 +199,7 @@
         "title": "Como começar a exploração da mina?",
         "scene": "Entrada da mina",
         "hint": "Lembra da ferramenta com que Nancy cavou a margem do rio? Ela também serve na entrada da mina.",
-        "solution": "Com a pazinha no inventário, digite “dig with trowel” junto aos escombros. Depois de abrir a passagem, digite “enter mine” na entrada. Os dois comandos funcionaram na v1.0.12; “cavar com pazinha” e “entrar na mina” foram recusados. Se quiser, recolha uma amostra dos escombros e converse com Jack sobre o broche antes de entrar.",
+        "solution": "Com a pazinha no inventário, digite “cavar com pazinha” junto aos escombros e depois “entrar na mina” na passagem aberta. As duas formas funcionaram no reteste da v1.0.13. Na v1.0.12, use “dig with trowel” e “enter mine”. Se quiser, recolha uma amostra dos escombros e converse com Jack antes de entrar.",
         "keywords": "mina entrada escombros Jack lanterna"
       },
       {
@@ -207,7 +207,7 @@
         "title": "Como achar o caminho sem se perder?",
         "scene": "Galerias",
         "hint": "Quando o cenário abrir em mais de uma direção, pare e olhe para o chão antes de andar para a próxima tela.",
-        "solution": "Examine o caminho e as pegadas nas bifurcações. Na área do britador, recolha uma amostra de cristal, rocha descartada e granada triturada. Verifique as pegadas na segunda bifurcação antes de continuar para a direita. Na campanha testada, “examinar caminho” e “examinar pegadas” funcionaram em português.",
+        "solution": "Examine o caminho e as pegadas nas bifurcações. Na área do britador, recolha uma amostra de cristal, rocha descartada e granada triturada. Verifique as pegadas na segunda bifurcação antes de continuar para a direita. Na campanha testada, “examinar caminho” e “examinar pegadas” funcionaram em português. Já dentro da galeria, “examine path” foi reconhecido em inglês no reteste da v1.0.13.",
         "keywords": "galeria mina caminho britador bifurcação pegadas cristal"
       },
       {
@@ -225,14 +225,14 @@
     "chapter": 7,
     "title": "As conclusões de Nancy",
     "summary": "O caderno, o depoimento e o que dizer sobre os diamantes.",
-    "checkpoint": "As respostas ficam fechadas abaixo. A campanha de teste chegou aos créditos por uma rota; não passou por todos os finais.",
+    "checkpoint": "As perguntas ficam fechadas abaixo. A campanha da v1.0.12 chegou aos créditos por uma rota; o reteste da v1.0.13 conferiu cenas específicas, sem repetir todos os capítulos.",
     "goals": [
       {
         "id": "entrevistas",
         "title": "Quando devo consultar o gabarito?",
         "scene": "Quarto de Nancy, trem e sala do depoimento",
         "hint": "Há duas etapas: Nancy tira as próprias conclusões e depois entrega evidências a Murdoch. Um nome no caderno não substitui o objeto que prova o caso.",
-        "solution": "No quarto, responda às perguntas de Nancy. Depois da chegada, durante o depoimento, o professor pergunta pelos diamantes. A resposta muda o desfecho; não há uma única escolha certa. Na sala do depoimento, apresente cada pista separadamente se o jogo pedir mais de uma. O que você examinou nos capítulos anteriores pode abrir ou fechar respostas. Na v1.0.12, “NO” foi reconhecido no questionário e também avançou a entrevista quando não havia mais provas a apresentar. Na sala, “não” também serviu para dispensar mais provas sobre Corvus. Na última pergunta exibida no questionário, “skip” pulou a pergunta e “pular” foi rejeitado. No trem, “sim” funcionou mesmo com a ajuda em inglês.",
+        "solution": "No quarto, responda às perguntas de Nancy. Depois da chegada, durante o depoimento, o professor pergunta pelos diamantes. A resposta muda o desfecho; não há uma única escolha certa. Na sala do depoimento, apresente cada pista separadamente se o jogo pedir mais de uma. O que você examinou nos capítulos anteriores pode abrir ou fechar respostas. Na v1.0.13, o questionário mostra a ajuda em português e aceita “pular”. “NO” continuou funcionando como resposta negativa nas perguntas testadas do questionário e da entrevista. “SIM” foi aceito na pergunta do professor; use “PASSAR” no depoimento quando a orientação oferecer essa opção. Na v1.0.12, “skip” foi aceito na última pergunta do questionário e “sim” foi aceito na caixa de diálogo do trem.",
         "keywords": "caderno depoimento perguntas respostas gabarito entrevista Murdoch professor"
       },
       {

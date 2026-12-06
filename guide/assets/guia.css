@@ -40,3 +40,4 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-fam
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}
 @media print{.site-starfield,.mast,.foot,.searchbox,.stepnav,.action,.contents{display:none}.reader,.cover,.index{display:block}.vista{max-width:280px}body{color:#111;background:#fff}.goal{break-inside:avoid}}
 .command-scene,.result,.version{color:var(--text-secondary);font-size:.8rem}.command-scene{margin:-.22rem 0 .45rem}.result{margin:.12rem 0 .44rem;line-height:1.48}.version{margin-left:.3rem}.state-rejected{color:var(--accent-red)}.prose section>h3{margin:1.35rem 0 .4rem}.prose section>details{margin:.36rem 0;scroll-margin:1.5rem}
+.command-history{margin:.5rem 0 0}.command-history summary{font-size:.83rem;min-height:40px}.command-history .fold{padding:.3rem .9rem .65rem}.command>.variant+.variant{margin-top:.5rem}

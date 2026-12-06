@@ -11,10 +11,26 @@
   const input = box.querySelector('input'), clear = box.querySelector('#limpar');
   const live = box.querySelector('#total'), hits = box.querySelector('#achados');
   const groups = [...document.querySelectorAll('.cmd-group')];
-  const before = new Map();
+  const before = new Map(), openedForSearch = new Set();
   let index = null, error = false, generation = 0, pending;
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
   const fits = (value, terms) => terms.every(w => norm(value).includes(w));
+  function revealHistoricalMatch(history, needed) {
+    if (!history) return;
+    if (needed && !history.open) {
+      openedForSearch.add(history);
+      history.open = true;
+    } else if (!needed && openedForSearch.delete(history)) {
+      history.open = false;
+    }
+  }
+  // A native summary click also covers keyboard activation. Once someone
+  // chooses a disclosure state, clearing the search should respect it.
+  if (groups.length) document.addEventListener('click', event => {
+    const details = event.target.closest('summary')?.parentElement;
+    if (details?.matches('.command-history')) openedForSearch.delete(details);
+    if (details?.matches('.cmd-group') && before.has(details)) before.set(details, !details.open);
+  });
   async function refresh() {
     const seq = ++generation, terms = norm(input.value.trim()).split(/\s+/).filter(Boolean);
     clear.hidden = !terms.length;
@@ -26,6 +42,7 @@
         if (before.has(g)) g.open = before.get(g);
         g.querySelectorAll('article').forEach(a => a.hidden = false);
       });
+      for (const history of openedForSearch) revealHistoricalMatch(history, false);
       before.clear(); return;
     }
     if (box.dataset.mode === 'commands') {
@@ -34,9 +51,14 @@
         if (!before.has(g)) before.set(g,g.open);
         let found = 0;
         g.querySelectorAll('article').forEach(a => {
-          const hay = [g.querySelector('summary').textContent, a.querySelector('h3').textContent,
-              ...Array.from(a.querySelectorAll('code'), c => c.textContent)].join(' ');
-          a.hidden = !fits(hay,terms);
+          const history = a.querySelector('.command-history');
+          const codes = [...a.querySelectorAll('code')];
+          const recent = [g.querySelector('summary').textContent, a.querySelector('h3').textContent,
+              ...codes.filter(c => !history?.contains(c)).map(c => c.textContent)];
+          const old = codes.filter(c => history?.contains(c)).map(c => c.textContent);
+          const currentMatches = fits(recent.join(' '), terms);
+          a.hidden = !currentMatches && !fits([...recent, ...old].join(' '), terms);
+          revealHistoricalMatch(history, !currentMatches && !a.hidden);
           if (!a.hidden) found++;
         });
         g.hidden = !found; g.open = Boolean(found); count += found;

@@ -1,0 +1,149 @@
+{
+  "release": "v1.0.13",
+  "revision": "981d172d0e1835cf39c053617501c904874b086e",
+  "gameBuild": 24742677,
+  "platform": "Windows",
+  "entries": [
+    {
+      "id": "c1-10",
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "ouvir com copo",
+          "scene": "Corredor, junto à porta do lavabo e com o copo",
+          "result": "A resposta do jogo saiu inteira em português, inclusive o nome da porta."
+        }
+      ],
+      "testedOn": "release"
+    },
+    {
+      "id": "c4-06",
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "sair",
+          "scene": "Tela de exame aproximado, com a interface livre",
+          "result": "Fechou o exame. A ajuda da tela agora mostra SAIR."
+        }
+      ],
+      "testedOn": "candidate"
+    },
+    {
+      "id": "c6-02",
+      "observations": [
+        {
+          "language": "en",
+          "text": "examine path",
+          "scene": "Já dentro da galeria da mina",
+          "result": "O jogo reconheceu o comando em inglês para examinar o caminho."
+        }
+      ],
+      "testedOn": "candidate"
+    },
+    {
+      "id": "c6-05",
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "cavar com pazinha",
+          "scene": "Entrada bloqueada da mina, com a pazinha disponível",
+          "result": "Nancy e Jack desobstruíram a entrada."
+        }
+      ],
+      "testedOn": "candidate"
+    },
+    {
+      "id": "c6-06",
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "entrar na mina",
+          "scene": "Entrada da mina depois da escavação",
+          "result": "Nancy entrou na galeria."
+        }
+      ],
+      "testedOn": "candidate"
+    },
+    {
+      "id": "c7-01",
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "SIM",
+          "scene": "Na sala do depoimento, em resposta ao professor",
+          "result": "O jogo aceitou a resposta ao professor. O reteste não foi feito no trem."
+        }
+      ],
+      "testedOn": "candidate"
+    },
+    {
+      "id": "c7-02",
+      "observations": [
+        {
+          "language": "en",
+          "text": "NO",
+          "scene": "Questionário no quarto",
+          "result": "O jogo reconheceu a resposta negativa."
+        }
+      ],
+      "testedOn": "candidate"
+    },
+    {
+      "id": "c7-03",
+      "observations": [
+        {
+          "language": "pt_br",
+          "text": "pular",
+          "scene": "Questionário no quarto",
+          "result": "Foi reconhecido para pular no questionário. O rodapé de ajuda apareceu em português."
+        }
+      ],
+      "testedOn": "candidate"
+    },
+    {
+      "id": "c7-04",
+      "observations": [
+        {
+          "language": "en",
+          "text": "NO",
+          "scene": "Entrevista com Murdoch",
+          "result": "O jogo reconheceu a resposta negativa nessa pergunta."
+        },
+        {
+          "language": "pt_br",
+          "text": "PASSAR",
+          "scene": "Pergunta do depoimento cuja orientação oferece a opção de passar",
+          "result": "O jogo aceitou passar a pergunta."
+        }
+      ],
+      "testedOn": "candidate"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "screen",
+      "title": "Legendas no prólogo e na cozinha",
+      "result": "A legenda do museu saiu em português no prólogo. O nome do armário saiu em português na confirmação de abertura em dois pontos da cozinha."
+    },
+    {
+      "kind": "screen",
+      "title": "Ajuda do exame e do questionário",
+      "result": "O exame já mostra SAIR. O rodapé do questionário também apareceu em português."
+    },
+    {
+      "kind": "screen",
+      "title": "Epílogo",
+      "result": "Seis cartões narrativos que haviam aparecido inteiros em inglês foram vistos em português. Essa amostra não cobre todos os cartões nem os finais alternativos."
+    },
+    {
+      "kind": "structural",
+      "title": "Outros rótulos de porta",
+      "result": "O código e o pacote foram conferidos, mas o reteste com o copo confirmou apenas a resposta do lavabo. Os outros rótulos, salas e variantes não foram confirmados em jogo nessa rodada."
+    },
+    {
+      "kind": "limitation",
+      "title": "Nomes dos autosaves",
+      "result": "Alguns rótulos de salvamento automático continuam em inglês; este reteste não alterou os nomes nem o funcionamento dos saves."
+    }
+  ]
+}

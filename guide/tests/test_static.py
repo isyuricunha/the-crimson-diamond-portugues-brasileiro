@@ -89,6 +89,30 @@ class Guide(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "evidence anchor"):
             build.check(chapters, bad, answers)
 
+    def test_retests_preserve_the_campaign_results_and_exact_scenes(self):
+        source = build.read("commands")
+        observed = build.read("retests-v1013")
+        layered = deepcopy(source)
+        build.add_retests(layered, observed)
+        self.assertEqual([{k:v for k,v in row.items() if k != "retests"} for row in layered], source)
+        rows = {row["id"]: row for row in layered}
+        self.assertEqual(rows["c6-05"]["pt_br"][0]["status"], "rejected")
+        self.assertEqual([(v["text"], v["build"], v["status"]) for v in rows["c6-05"]["retests"]],
+                         [("cavar com pazinha", "v1.0.13", "gameplay")])
+        self.assertEqual([v["text"] for v in rows["c7-04"]["retests"]], ["NO", "PASSAR"])
+        self.assertNotIn("retests", rows["c7-15"])
+        self.assertIn("sala do depoimento", rows["c7-01"]["retests"][0]["scene"])
+        self.assertNotEqual(rows["c7-01"]["scene"], rows["c7-01"]["retests"][0]["scene"])
+        self.assertEqual([v["text"] for v in rows["c1-10"]["retests"]], ["ouvir com copo"])
+        self.assertIn("lavabo", rows["c1-10"]["retests"][0]["scene"])
+        self.assertEqual(rows["c1-10"]["retests"][0]["testedOn"], "release")
+        self.assertEqual(rows["c6-05"]["retests"][0]["testedOn"], "candidate")
+        self.assertNotIn("retests", rows["c5-10"])
+        bad = deepcopy(observed)
+        bad["entries"][0]["id"] = "does-not-exist"
+        with self.assertRaisesRegex(ValueError, "unknown retest entry"):
+            build.add_retests(deepcopy(source), bad)
+
     def test_chapters_and_spoilers(self):
         c=build.read("chapters");self.assertEqual(len(c),7)
         for chapter in c:
