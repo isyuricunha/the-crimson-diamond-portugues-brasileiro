@@ -247,6 +247,13 @@
     "previous": "[x] Furador de gelo",
     "text": "[x] Picador de gelo"
   },
+  "sha256:016f9e3ab6a47f96fc7edcd4da9516e58798204d0f8f150ecf8492763607dff1": {
+    "operand": 22137,
+    "previous": null,
+    "resource": "room22.crm",
+    "section": "room22.asc",
+    "text": "porta do banheiro privativo"
+  },
   "sha256:03ef4578cf24dcb26b84466881247aeec4885e61ca87e2c931dc28048aeded97": {
     "operand": 6261,
     "previous": null,
@@ -772,6 +779,13 @@
     "section": "GlobalScript.asc",
     "text": "Você distingue uma impressão digital nítida na superfície da bola branca!"
   },
+  "sha256:7ced0a47d605d16855356f8c72b275e48921cca535322d90c45927dd8c6e4bd0": {
+    "operand": 102316,
+    "previous": null,
+    "resource": "room60.crm",
+    "section": "room60.asc",
+    "text": "Museu Real do Canadá. Toronto, Ontário."
+  },
   "sha256:7e3c83d1b540f5940cd0b2de5264a4214e490f12de178ee5d74e5cd06f52709e": {
     "operand": 3963,
     "previous": null,
@@ -848,6 +862,13 @@
     "resource": "room42.crm",
     "section": "room42.asc",
     "text": "Essas pegadas são de sapatos dos números 14 e 8."
+  },
+  "sha256:928ae8cdaf7937ae8a8b70b6a9e13deeb5c67e7f23a5913272efba40ff7064eb": {
+    "operand": 49614,
+    "previous": null,
+    "resource": "room11.crm",
+    "section": "room11.asc",
+    "text": "o armário"
   },
   "sha256:976ee160ba5e6706baeb6b198de2e0f045d000e37f33aee9b937e1d744911ac7": {
     "operand": 6179,
@@ -1163,6 +1184,13 @@
     "resource": "room17.crm",
     "section": "room17.asc",
     "text": "O pó escorrega na superfície lisa e brilhante da madeira."
+  },
+  "sha256:d8324800275f22607de41ed776e05bff2cf9982b77c4af81449a986ba947c61a": {
+    "operand": 21974,
+    "previous": null,
+    "resource": "room22.crm",
+    "section": "room22.asc",
+    "text": "porta do toucador"
   },
   "sha256:db393c95fe700963c1318d99b3ea9ee39c3c6235598a3fe665a80f7453dab2fe": {
     "operand": 1009,
