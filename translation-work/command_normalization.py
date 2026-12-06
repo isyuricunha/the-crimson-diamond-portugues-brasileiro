@@ -7,10 +7,13 @@ from struct import pack, unpack_from
 from crimson_ags import script
 
 SITE = 231426
+QUIZ_SITE = 233024
 ORIGINAL = (34,3,39,1,6,3,89,33,3,35,1)
 COMPARE = "String::CompareTo^2"
 PLAYER = "player"
 GET_ROOM = "Character::get_Room"
+INTERVIEW_ACTIVE = "RangerInterviewNOW"
+DEPARTING = "Departing"
 ROOM_LITERAL = 24
 
 
@@ -143,7 +146,22 @@ def command_rules():
     for verb in ("pegar", "pegue"):
         for noun in ("botão", "botao", "o botão", "o botao"):
             rules[f"{verb} {noun}"] = (42, "take button")
+    for verb in ("cavar", "cave"):
+        for article in ("", "a "):
+            rules[f"{verb} com {article}pazinha"] = (74, "dig with trowel")
+    for verb in ("entrar", "entre"):
+        for noun in ("mina", "na mina"):
+            rules[f"{verb} {noun}"] = (74, "enter mine")
+    # PASS is NO in the native dictionary. Limit this alias to the exact
+    # interview gate, not to the same room's separate train reflection.
+    rules["passar"] = (60, "pass", "interview")
     return rules
+
+
+def quiz_navigation_rules():
+    # This program runs only in txtTestAnswer_OnActivate.
+    return {phrase: (21, "skip") for phrase in
+            ("pular", "pular pergunta", "pular a pergunta")}
 
 
 def room_guard(player_import, room_getter, room):
@@ -156,30 +174,67 @@ def room_guard(player_import, room_getter, room):
             30, 4, 30, 6, 30, 2)
 
 
-def prior_command_rules(stock, current):
-    """Recover prior room scopes before demanding a byte-identical replay."""
-    positions = sorted(p for p in current.strings if p >= len(stock.code))
-    if not positions or len(positions) % 2:
+def interview_guard(active_import, departing_import):
+    """Use the native room60 predicate: InterviewNOW == 1 and Departing == 0."""
+    return (29, 2, 29, 4,
+            6, 2, active_import, 7, 3, 6, 4, 1, 15, 3, 4, 28, 11,
+            6, 2, departing_import, 7, 3, 6, 4, 0, 15, 3, 4,
+            30, 4, 30, 2)
+
+
+def _recover_rules(stock, current, positions):
+    if len(positions) % 2:
         raise ValueError("unrecognized existing parser normalization")
     player_import, room_getter = (stock.imports.index(n) for n in (PLAYER, GET_ROOM))
     probe = room_guard(player_import, room_getter, 1)
+    state = None
+    if INTERVIEW_ACTIVE in stock.imports and DEPARTING in stock.imports:
+        state = interview_guard(stock.imports.index(INTERVIEW_ACTIVE), stock.imports.index(DEPARTING))
     result = {}
     for source_pos, dest_pos in zip(positions[::2], positions[1::2]):
-        start = dest_pos - len(probe) - 6
         source, dest = current.strings[source_pos], current.strings[dest_pos]
-        part = current.code[start:dest_pos - 6]
+        end = dest_pos - 6
+        extra = ()
+        if state is not None and current.code[end - len(state):end] == state:
+            end -= len(state) + 2
+            extra = ("interview",)
+        start = end - len(probe)
+        part = current.code[start:end]
         if start >= len(stock.code) and len(part) == len(probe):
             room = part[ROOM_LITERAL]
             if (part == room_guard(player_import, room_getter, room)
-                    and current.code[dest_pos - 6] == 28):
-                dest = (room, dest)
+                    and current.code[end] == 28):
+                dest = (room, dest, *extra)
+            elif extra:
+                raise ValueError("state guard lacks its room scope")
         if source in result:
             raise ValueError("duplicate existing exact commands")
         result[source] = dest
     return result
 
 
-def trampoline(base, compare_import, string_offset, rules, scoped_imports=None):
+def prior_command_programs(stock, current):
+    """Decode both scopes before demanding a byte-identical replay."""
+    positions = sorted(p for p in current.strings if p >= len(stock.code))
+    if not positions:
+        raise ValueError("unrecognized existing parser normalization")
+    split = len(current.code)
+    if (len(stock.code) > QUIZ_SITE + 1
+            and current.code[QUIZ_SITE:QUIZ_SITE + 2] != ORIGINAL[:2]):
+        split = QUIZ_SITE + 2 + current.code[QUIZ_SITE + 1]
+        if current.code[QUIZ_SITE] != 31 or not len(stock.code) <= split < len(current.code):
+            raise ValueError("invalid appended quiz entry point")
+    ordinary = _recover_rules(stock, current, [p for p in positions if p < split])
+    quiz = _recover_rules(stock, current, [p for p in positions if p >= split])
+    return ordinary, quiz
+
+
+def prior_command_rules(stock, current):
+    return prior_command_programs(stock, current)[0]
+
+
+def trampoline(base, compare_import, string_offset, rules, scoped_imports=None, *,
+               site=SITE, state_imports=None):
     code, blob, fixes = [], bytearray(), []
     exits = []
     def literal(value):
@@ -197,7 +252,9 @@ def trampoline(base, compare_import, string_offset, rules, scoped_imports=None):
         misses = [len(code)]
         code.extend((70, 0))
         if isinstance(dest, tuple):
-            room, dest = dest
+            room, dest, *state = dest
+            if state not in ([], ["interview"]) or state and state_imports is None:
+                raise ValueError("invalid interview command scope")
             if scoped_imports is None or type(room) is not int or not 0 <= room <= 999:
                 raise ValueError("invalid scoped command")
             fixup_start = base + len(code)
@@ -205,6 +262,12 @@ def trampoline(base, compare_import, string_offset, rules, scoped_imports=None):
             code.extend(room_guard(*scoped_imports, room))
             misses.append(len(code))
             code.extend((28, 0))
+            if state:
+                guard_start = base + len(code)
+                fixes.extend(((guard_start + 6, 4), (guard_start + 19, 4)))
+                code.extend(interview_guard(*state_imports))
+                misses.append(len(code))
+                code.extend((28, 0))
         code.extend((30, 3))
         literal(dest)
         code.extend((64,3))
@@ -218,15 +281,18 @@ def trampoline(base, compare_import, string_offset, rules, scoped_imports=None):
         code[p+1] = tail-p-2
     fixes.append((base+len(code)+6,4))
     code.extend(ORIGINAL)
-    code.extend((31,SITE+len(ORIGINAL)-(base+len(code)+2)))
+    code.extend((31,site+len(ORIGINAL)-(base+len(code)+2)))
     return tuple(code),bytes(blob),fixes
 
 
-def script_edits(data, start, rules=None):
+def script_edits(data, start, rules=None, quiz=None):
     old,end = script(data,start)
-    if old.sections != [("GlobalScript.asc",0)] or old.code[SITE:SITE+len(ORIGINAL)] != ORIGINAL:
-        raise ValueError("unexpected parser call site")
-    if old.imports[89] != "Parser::ParseText^1" or old.fixups.get(SITE+6)!=4:
+    if old.sections != [("GlobalScript.asc",0)]:
+        raise ValueError("unexpected parser script")
+    for site in (SITE, QUIZ_SITE):
+        if old.code[site:site + len(ORIGINAL)] != ORIGINAL or old.fixups.get(site + 6) != 4:
+            raise ValueError("unexpected parser call site")
+    if old.imports[89] != "Parser::ParseText^1":
         raise ValueError("unexpected parser import")
     g,c,s = unpack_from("<III",data,start+8)
     if c!=len(old.code) or COMPARE in old.imports:
@@ -246,13 +312,26 @@ def script_edits(data, start, rules=None):
         import_end=data.index(b"\0",import_end)+1
     if rules is None:
         rules = command_rules()
-    scoped_imports = None
-    if any(isinstance(dest, tuple) for dest in rules.values()):
-        scoped_imports = tuple(old.imports.index(n) for n in (PLAYER, GET_ROOM))
-    code,blob,fixes=trampoline(c,nimports,s,rules,scoped_imports)
+    if quiz is None:
+        quiz = quiz_navigation_rules()
+    scoped_imports = tuple(old.imports.index(n) for n in (PLAYER, GET_ROOM))
+    state_imports = tuple(old.imports.index(n) for n in (INTERVIEW_ACTIVE, DEPARTING))
+    code,blob,fixes=trampoline(c,nimports,s,rules,scoped_imports,state_imports=state_imports)
+    quiz_base = c + len(code)
+    quiz_jump = ORIGINAL[:2]
+    if quiz:
+        tail, literals, new_fixes = trampoline(quiz_base, nimports, s + len(blob),
+            quiz, scoped_imports, site=QUIZ_SITE)
+        code += tail
+        blob += literals
+        fixes += new_fixes
+        quiz_jump = (31, quiz_base - QUIZ_SITE - 2)
     edits=[
         (start+12,start+20,pack("<II",c+len(code),s+len(blob))),
         (code_start+SITE*4,code_start+(SITE+2)*4,pack("<ii",31,c-SITE-2)),
+        # Retain this identity span even for pre-quiz candidates so their
+        # old patch can be replayed byte-for-byte before updating it.
+        (code_start+QUIZ_SITE*4,code_start+(QUIZ_SITE+2)*4,pack("<ii",*quiz_jump)),
         (blob_start,blob_start,pack(f"<{len(code)}i",*code)),
         (count_pos,count_pos,blob),
         (count_pos,count_pos+4,pack("<I",count+len(fixes))),

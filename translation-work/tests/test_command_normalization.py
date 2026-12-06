@@ -6,7 +6,8 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from command_normalization import (
-    GET_ROOM, ORIGINAL, PLAYER, SITE, command_rules, prior_command_rules, trampoline,
+    DEPARTING, GET_ROOM, INTERVIEW_ACTIVE, ORIGINAL, PLAYER, QUIZ_SITE, SITE,
+    command_rules, prior_command_rules, quiz_navigation_rules, trampoline,
 )
 from crimson_ags import ARG_COUNTS
 
@@ -78,15 +79,31 @@ class CommandNormalizationTests(unittest.TestCase):
                           "climb up ladder"):
             self.assertNotIn(ambiguous, rules)
 
+    def test_mine_and_final_navigation_use_their_own_input_scopes(self):
+        normal = command_rules()
+        quiz = quiz_navigation_rules()
+        self.assertEqual(normal["cavar com pazinha"], (74, "dig with trowel"))
+        self.assertEqual(normal["entrar na mina"], (74, "enter mine"))
+        self.assertEqual(normal["passar"], (60, "pass", "interview"))
+        self.assertEqual(quiz["pular"], (21, "skip"))
+        for value in ("no", "pass", "skip", "dormir", "sim", "não",
+                      "dig with trowel", "enter mine"):
+            self.assertNotIn(value, normal)
+            self.assertNotIn(value, quiz)
+        self.assertNotIn("pular", normal)
+        self.assertNotIn("passar", quiz)
+
     def test_recover_old_and_new_rules_for_binary_maintenance(self):
         stock = SimpleNamespace(code=(0,) * 100,
-                                imports=[PLAYER, GET_ROOM])
+                                imports=[PLAYER, GET_ROOM, INTERVIEW_ACTIVE, DEPARTING])
         current_rules = {"abrir porta oeste": "open west door",
                          "abrir caixa": (49, "open tacklebox"),
-                         "examinar tronco": (45, "examine log")}
+                         "examinar tronco": (45, "examine log"),
+                         "passar": (60, "pass", "interview")}
         for rules in ({"abrir porta oeste": "open west door"}, current_rules):
             with self.subTest(rules=rules):
-                tail, blob, fixes = trampoline(len(stock.code), 2, 200, rules, (0, 1))
+                tail, blob, fixes = trampoline(len(stock.code), 4, 200, rules, (0, 1),
+                                                state_imports=(2, 3))
                 code = stock.code + tail
                 literals = {}
                 for position, kind in fixes:
@@ -100,11 +117,15 @@ class CommandNormalizationTests(unittest.TestCase):
         rules = command_rules()
         base, imports, string_start = 300000, 5000, 1000000
         player_id, room_fn = 995, 812
-        code, blob, fixups = trampoline(base, imports, string_start, rules, (player_id, room_fn))
+        interview, departing = 2068, 2053
+        current_site = SITE
+        code, blob, fixups = trampoline(base, imports, string_start, rules, (player_id, room_fn),
+                                        state_imports=(interview, departing))
         fixups = dict(fixups)
         # Independent lightweight interpreter of this bounded instruction subset;
         # actual AGS execution is verified separately in gameplay.
-        def run(command, room=12):
+        def run(command, room=12, active=0, leaving=0):
+            variables = {interview: active, departing: leaving}
             initial = {2: "original MAR", 4: "original BX", 6: "original OP"}
             regs = {**initial, 3: command}
             player = object() if room is not None else None
@@ -121,6 +142,9 @@ class CommandNormalizationTests(unittest.TestCase):
                         start = value - string_start
                         value = blob[start:blob.index(b"\0", start)].decode("cp1252")
                     regs[reg] = value
+                elif op == 7:
+                    self.assertIn(regs[2], variables)
+                    regs[operands[0]] = variables[regs[2]]
                 elif op == 15:
                     dst, src = operands
                     regs[dst] = int(regs[dst] == regs[src])
@@ -168,7 +192,7 @@ class CommandNormalizationTests(unittest.TestCase):
                     nxt+=operands[0]
                 else:
                     self.fail(f"Unexpected opcode: {op}")
-                if nxt==SITE+len(ORIGINAL)-base:
+                if nxt == current_site + len(ORIGINAL) - base:
                     self.assertEqual(stack,[])
                     self.assertEqual(args,[])
                     self.assertEqual(len(parsed), 1)
@@ -182,9 +206,15 @@ class CommandNormalizationTests(unittest.TestCase):
         for source, target in rules.items():
             with self.subTest(source=source):
                 if isinstance(target, tuple):
-                    room, native = target
-                    self.assertEqual(run(source, room), native)
-                    self.assertEqual(run(source.upper(), room), native)
+                    room, native, *state = target
+                    active = int(bool(state))
+                    self.assertEqual(run(source, room, active), native)
+                    self.assertEqual(run(source.upper(), room, active), native)
+                    if state:
+                        self.assertEqual(run(source, room, 0, 0), source)
+                        self.assertEqual(run(source, room, 1, 1), source)
+                        self.assertEqual(run(source, room, 2, 0), source)
+                        self.assertEqual(run(source, 21, 1, 0), source)
                     for another_room in (11, 42, 45, 51):
                         if another_room != room:
                             self.assertEqual(run(source, another_room), source)
@@ -205,6 +235,22 @@ class CommandNormalizationTests(unittest.TestCase):
         for room, original in ((51, "climb down ladder"), (51, "climb up ladder"),
                                (45, "examine liquid"), (42, "take button"), (42, "examine wall")):
             self.assertEqual(run(original, room), original)
+        for answer in ("NO", "no", "PASS", "pass", "NÃO", "não", "NAO", "sim", "skip", "dormir"):
+            for state in ((0, 0), (1, 0), (1, 1)):
+                self.assertEqual(run(answer, 60, *state), answer)
+        self.assertEqual(run("pular", 21), "pular")
+
+        current_site = QUIZ_SITE
+        quiz = quiz_navigation_rules()
+        code, blob, fixups = trampoline(base, imports, string_start, quiz, (player_id, room_fn),
+                                        site=current_site)
+        fixups = dict(fixups)
+        for text in quiz:
+            self.assertEqual(run(text, 21), "skip")
+            self.assertEqual(run(text.upper(), 21), "skip")
+            self.assertEqual(run(text, 60, 1, 0), text)
+        for answer in ("NO", "no", "PASS", "don't know", "não", "passar", "dormir", "sleep", "skip"):
+            self.assertEqual(run(answer, 21), answer)
 
 
 if __name__=="__main__":

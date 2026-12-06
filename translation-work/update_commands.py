@@ -7,7 +7,8 @@ from struct import pack_into
 from bsdiff4 import patch
 from crimson_ags import archive, script
 from command_normalization import (
-    COMPARE, ORIGINAL, SITE, apply_script_edits, command_rules, prior_command_rules, script_edits,
+    COMPARE, QUIZ_SITE, SITE, apply_script_edits, command_rules, prior_command_programs,
+    quiz_navigation_rules, script_edits,
 )
 from update_graphics import locate,extend_patch
 
@@ -33,7 +34,8 @@ def prepare_script_update(stock, current, rules):
     if prior_script == stock_script:
         return ([(prior_start+a, prior_start+b, chunk) for a,b,chunk in new_edits],
                 prior_start, before, expected)
-    prev_edits, _, _ = script_edits(stock_script, 0, prior_command_rules(before, prior))
+    old_main, old_quiz = prior_command_programs(before, prior)
+    prev_edits, _, _ = script_edits(stock_script, 0, old_main, old_quiz)
     if apply_script_edits(stock_script, prev_edits) != prior_script:
         raise ValueError("existing parser normalization cannot be reproduced from verified source")
     old_spans = sorted(prev_edits, key=lambda edit: edit[:2])
@@ -76,7 +78,8 @@ def main():
     if changed[pos:new_end] != expected:
         raise ValueError("rebased parser edits differ from independently rebuilt script")
     assert after.code[:SITE]==before.code[:SITE]
-    assert after.code[SITE+2:len(before.code)]==before.code[SITE+2:]
+    assert after.code[SITE+2:QUIZ_SITE]==before.code[SITE+2:QUIZ_SITE]
+    assert after.code[QUIZ_SITE+2:len(before.code)]==before.code[QUIZ_SITE+2:len(before.code)]
     assert after.imports==before.imports+[COMPARE]
     assert after.exports==before.exports and after.sections==before.sections
     assert all(after.fixups[k]==v for k,v in before.fixups.items())
@@ -99,7 +102,8 @@ def main():
     delta_path.write_bytes(delta)
     launcher.write_text(code,encoding="utf-8",newline="\n")
     a.localized.write_bytes(new)
-    print("Verified",len(command_rules()),"exact commands; delta bytes",len(delta),sha256(new).hexdigest())
+    print("Verified", len(command_rules()), "ordinary and", len(quiz_navigation_rules()),
+          "quiz commands; delta bytes", len(delta), sha256(new).hexdigest())
 
 if __name__=="__main__":
     main()

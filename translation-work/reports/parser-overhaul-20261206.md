@@ -97,3 +97,16 @@ A campanha na v1.0.12 comparou o comando recusado em português com o aceito em 
 | Interior do defumadouro, símbolo da parede | `examinar parede` | `examine wall` | `room42.asc#19704` |
 
 Foram acrescentadas 29 formas exatas, incluindo artigo, imperativo e acentuação quando aplicáveis, sem criar palavras genéricas no dicionário. As duas ações do defumadouro compartilham uma sala nativa, mas os guardas originais continuam selecionando a reação apropriada para interior e exterior. A descrição portuguesa do símbolo já existe no TRA anterior; nenhuma chave de texto foi acrescentada neste marco. A prova em jogo se refere à v1.0.12; a normalização candidata foi verificada estruturalmente. As oito chaves ausentes mantidas no inventário continuam bloqueando release.
+
+
+## Campanha completa da v1.0.12 e correções dos capítulos 6 e 7
+
+A campanha da v1.0.12 chegou aos créditos em uma rota iniciada do zero. Ela registrou três entradas `NO` no contexto: duas perguntas do quiz e a entrevista. Os resultados são do jogo publicado, não do candidato abaixo. A [matriz da campanha](qa-campaign-v1.0.12-matrix.md) cruza todos os achados e as duas falhas da revisão anterior com seus reparos, limites e evidências.
+
+- Na sala 74, as frases para cavar normalmente com a pazinha e entrar na mina levam a `DIG WITH TROWEL` e `ENTER MINE`. O parser original continua avaliando a ferramenta, o local e o estado de progresso.
+- `PULAR` e as duas formas com “pergunta” só se tornam `SKIP` no campo de resposta do quiz da sala 21. A caixa de comando comum não recebe essa regra. `PASSAR` só se torna `PASS` no campo comum da sala 60 com a entrevista ativa e que não seja a partida do trem. O dicionário continua compartilhando o grupo 746 para `NO`/`PASS`/`NÃO`/`NAO`; `DORMIR` já usava o grupo de `SLEEP`. Os testes verificam as duas entradas nativas, contextos negativos e preservação do inglês.
+- O rodapé do quiz está no sprite 7929, não no TRA. O remendo altera apenas a área do rodapé (502 pixels RGB, sem mudanças de transparência). A etiqueta de evidência distingue o rodapé original observado em jogo do novo rodapé, validado no recurso. O texto do exame anuncia `SAIR`; o trem e a entrevista anunciam as opções portuguesas que o parser já aceita ou que têm regra localizada.
+- A etiqueta da porta do quarto do Albert atravessa o mesmo caminho de apresentação de `EavesGlass` do capítulo 1. A chave adicional traduz só a legenda; o objeto e a seleção não mudam. Os dois retornos de porta observados no capítulo 4 usam chaves distintas e foram localizados sem alterar `OpenDoor`.
+- A rota observada mostrou 18 cartões do epílogo em inglês. A auditoria de `EpiloguePortraitGUI` confirmou 140 chaves narrativas localizadas nesta família, incluindo alternativas sem prova em jogo. Uma chave de rota alternativa não foi incluída no recorte seguro. Não se afirma cobertura de todas as combinações de final.
+
+A mesma build Windows preserva os 15.604 IDs de migração e não propõe atualizações de origem. Quatro entradas existentes receberam apenas correções da coluna PT-BR; as 143 chaves suplementares usam hashes e operandos, sem introduzir novas fontes no catálogo. O inventário de release permanece idêntico, e as mesmas oito chaves mantêm a publicação bloqueada. Nenhum save foi aberto ou modificado, e o candidato não foi testado no jogo.

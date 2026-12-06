@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 from bsdiff4 import patch
 from bsdiff4.format import read_patch, unpack_control_block, pack_control_block, write_patch
 from crimson_ags import archive
+from quiz_footer import QUIZ_FOOTER_SPRITE, render_quiz_footer
 
 TITLES={2745:("Capítulo 1:","Apresentações"),2851:("Na manhã","seguinte"),
 3148:("Capítulo 2:","Investigações"),4031:("Capítulo 2:","Excursões"),
@@ -138,6 +139,8 @@ def render(n,original,pixel_font,script_font,map_font):
         return render_intro(n,original)
     if n==3722:
         return render_help(original,pixel_font)
+    if n==QUIZ_FOOTER_SPRITE:
+        return render_quiz_footer(original,pixel_font)
     if n in TITLES:
         transparent=im.getextrema()[3][0]==0
         im=Image.new("RGBA",im.size,(255,0,255,0) if transparent else (0,0,0,255))

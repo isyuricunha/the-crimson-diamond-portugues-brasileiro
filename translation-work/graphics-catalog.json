@@ -429,8 +429,22 @@
       "context": "lodge map brochure; each line is a visible label",
       "applied_sprite_sha256": "028cb284e27ca281a6f19243f3ed2201fd71b106baa052450d499f3bdb67a480",
       "localized_gameplay_verified": false
+    },
+    {
+      "id": "acsprset.spr#sprite:7929",
+      "sprite": 7929,
+      "size": [
+        239,
+        121
+      ],
+      "source_text_sha256": "9bde697a7807c18826e420c82cac22a045732413a979b108b7ad6739547eb0d9",
+      "PTBR": "PULAR: próxima. DORMIR: encerrar.",
+      "evidence": "gameplay",
+      "context": "chapter 7 question-sheet footer; original observed in v1.0.12",
+      "localized_gameplay_verified": false,
+      "applied_sprite_sha256": "18cfbdde829ab611ac4f8c8b3d2699df9d605580e41181676c1d03588034aa64"
     }
   ],
-  "applied_delta_sha256": "5e0ba2d6d2fa6e9191d86bc657184a672e598438f532a8d7d1626c0468eb1347",
-  "localized_sha256": "0364df2e45b23f505be1aafa4d10bbef790f1e1030e2f2afc601b9d6ba85b1c5"
+  "applied_delta_sha256": "fc7a014cbf79b9072b791ec1de0c634abe27708df4c7dd0dfc7c51eb9de0fda6",
+  "localized_sha256": "e3d71d4b926c8fcdf4d015a691298821ea5a50743c5445642b597955454517f5"
 }

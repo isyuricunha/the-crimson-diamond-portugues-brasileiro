@@ -25,10 +25,16 @@ def graphics_pending(root, original=None):
     ids = set()
     for row in rows:
         n = row["sprite"]
+        legacy_source = row.get("EN")
+        source_hash = row.get("source_text_sha256")
+        valid_source = ((isinstance(legacy_source, str) and legacy_source.strip()
+                         and "source_text_sha256" not in row)
+                        or ("EN" not in row and isinstance(source_hash, str)
+                            and re.fullmatch(r"[0-9a-f]{64}", source_hash)))
         if (type(n) is not int or n < 0 or row["id"] != f"acsprset.spr#sprite:{n}"
                 or row["id"] in ids or len(row["size"]) != 2
                 or any(type(v) is not int or v <= 0 for v in row["size"])
-                or not isinstance(row["EN"], str) or not row["EN"].strip()
+                or not valid_source
                 or not isinstance(row["PTBR"], str)
                 or row["evidence"] not in {"gameplay", "asset_only"}
                 or not isinstance(row["context"], str) or not row["context"].strip()):

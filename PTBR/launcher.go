@@ -22,8 +22,8 @@ const (
 	localizedName = "The Crimson Diamond - PT-BR.exe"
 	language      = "Crimson-PTBR"
 	sourceSHA     = "e94e0894272785396f11ab796d9f9f91ca504ade29f33c5bf05cae8d555356e0"
-	targetSHA     = "0364df2e45b23f505be1aafa4d10bbef790f1e1030e2f2afc601b9d6ba85b1c5"
-	targetSize    = 164767652
+	targetSHA     = "e3d71d4b926c8fcdf4d015a691298821ea5a50743c5445642b597955454517f5"
+	targetSize    = 164858839
 )
 
 //go:embed PTBR.tra

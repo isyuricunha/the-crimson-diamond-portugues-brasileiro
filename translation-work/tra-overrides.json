@@ -247,6 +247,13 @@
     "previous": "[x] Furador de gelo",
     "text": "[x] Picador de gelo"
   },
+  "sha256:005eb65f4436b28a54ada3b35e6d86d6378ce401926526974490705fa307ba0a": {
+    "operand": 7167,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nos seus sonhos, você ainda vê o rosto de Nessa contorcido de raiva, iluminado pelo fogo, desaparecendo na escuridão enquanto ela caía."
+  },
   "sha256:016f9e3ab6a47f96fc7edcd4da9516e58798204d0f8f150ecf8492763607dff1": {
     "operand": 22137,
     "previous": null,
@@ -260,6 +267,13 @@
     "resource": "room9.crm",
     "section": "room9.asc",
     "text": "Você destaca dois pedaços de fita adesiva e os pressiona de leve contra as digitais cobertas de pó."
+  },
+  "sha256:01d9ea7b5fdd4884ce32ad17a8cec219333ba66963655615a05080fa84660d1a": {
+    "operand": 9641,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Alguns meses depois, chega uma carta do guarda-florestal Murdoch. Ele elogia seu talento para investigar e a tenacidade com que você levou a pessoa que matou Margot à Justiça e ajudou a impedir a sabotagem das eclusas de Soo. Diz que você é uma detetive nata e espera que seus caminhos voltem a se cruzar um dia."
   },
   "sha256:03ef4578cf24dcb26b84466881247aeec4885e61ca87e2c931dc28048aeded97": {
     "operand": 6261,
@@ -310,6 +324,55 @@
     "section": "room20.asc",
     "text": "A-HÁ! Ao esfregar o grafite do lápis nos papéis amassados, você revela os sulcos deixados pela escrita!"
   },
+  "sha256:092939dd5c5ce4acf325a66225124b96ee67ee258626c1e393f37bfaedb90aa3": {
+    "operand": 3639,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi acusado de cumplicidade no sequestro de Evan. A princípio, fugiu, mas logo se entregou ao perceber que não seria acusado injustamente de envolvimento na morte de Margot. Isso porque você tinha ouvido a conversa dele com Nessa no pomar."
+  },
+  "sha256:097e5620327d5e94f533c5a14fb0b094f8e106acc09f49229fe687e8ad076a45": {
+    "operand": 7395,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você sente alívio por Nessa não estar mais por perto para atormentar o irmão. Um consolo pequeno, diante de tudo o que Evan passou depois que seu relatório sobre os diamantes de Crimson veio a público."
+  },
+  "sha256:0a0c82283c24be83a106a0f48c4358b21086c5162fc683d3fe25f3afeec72200": {
+    "operand": 3981,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Margot foi sepultada no cemitério de Crimson, tomado pela vegetação. Evan, Jack, Nathan e Kimi foram à cerimônia simples. Para quem estava ali, foi um consolo saber que Nessa respondeu por todos os seus crimes."
+  },
+  "sha256:0a6603710d95a24b9ba151c39d9e78e5b6f73bb0f7cd16bf5838bbd2db058a36": {
+    "operand": 2049,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nunca mais viram Karl Lefler, que usava o nome Albert Respa, em solo canadense. Ele reapareceu na Alemanha após assumir o comando da Abteilung IIIb, uma divisão do Exército Imperial Alemão."
+  },
+  "sha256:0ac9d994661656e4ddf1549d95bd6b7a3146e7b33db92921b750f1c861712c27": {
+    "operand": 3087,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Perdeu o direito de advogar e cumpriu oito anos numa prisão de segurança média. Quando saiu, grato pela sua ajuda para livrá-lo de parte das acusações, dedicou-se ao trabalho comunitário."
+  },
+  "sha256:0b970fe4c7d6d2b9ca0821cda78b8710d3a56eeb0df58def02ccb44430919d27": {
+    "operand": 5803,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nathan Cardinal tinha um acordo verbal com Evan sobre o destino da hospedaria. Infelizmente, Evan morreu antes que pudesse pôr o acordo no papel. As acusações contra Nessa eram tão graves, entre elas o assassinato de Evan, que seu rosto apareceu em cartazes de PROCURA-SE por todo o Canadá."
+  },
+  "sha256:0be160650b9abb7548df38aa878eafda26a688606c088421b1d5d60567011999": {
+    "operand": 7259,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "No fundo, você se pergunta se deixou Nessa cair porque não teria como provar que ela matou Margot. Isso também lhe tira o sono."
+  },
   "sha256:0d98462d3eb98bba6e4236a27ee73015691b4bb095d02544ee30a3e5c9bc1ff4": {
     "operand": 34327,
     "previous": null,
@@ -330,6 +393,13 @@
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "O detonador se desgastou com os anos ao relento. A madeira está ressecada e rachando, e os parafusos estão enferrujando."
+  },
+  "sha256:1029dfe73e3a1d05781c72bd1f9e790b35f61579cd383c4801e6c2326c0a592e": {
+    "operand": 2719,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "O tempo na prisão o endureceu, e ele se envolveu com más companhias. Corvus passou o resto da vida entrando e saindo da prisão por diversos crimes de colarinho branco."
   },
   "sha256:10f7e360894c60994c03ff59d83d9bf3da759fa061700ceb7fac696ea1f913b9": {
     "operand": 19720,
@@ -352,6 +422,20 @@
     "section": "Examine_Items_mod.asc",
     "text": "Na fita do telégrafo, está escrito..."
   },
+  "sha256:12a673c4cee772e320f459cbbcdb807af888174c6584d1244c633c23720c5b9a": {
+    "operand": 6127,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nathan Cardinal e Evan Richards acertaram a transferência imediata da hospedaria e das terras para a família Cardinal. Diante do que tinha acontecido, os dois acharam que era o melhor a fazer. Os diamantes carmesins continuaram em segredo."
+  },
+  "sha256:14548856856ef654d16aafffbd99ef86b48feb7b1deb47059b54b5a06e7ac9b0": {
+    "operand": 4099,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Margot foi sepultada no cemitério de uma cidade onde nunca estivera, pois o de Crimson foi demolido junto com todo o resto. Para quem foi à cerimônia, foi um pequeno consolo saber que Nessa respondeu por todos os seus crimes."
+  },
   "sha256:15bb3e866a87fe9db42d20d77288cafa28657faa28aee188f294b453e2e980b3": {
     "operand": 4115,
     "previous": null,
@@ -359,12 +443,26 @@
     "section": "Examine_Items_mod.asc",
     "text": "No fundo da caneca está escrito: 'AG Studio, por Chris Jones. Modelo 3.6.1.'"
   },
+  "sha256:164961fc7f83153804ec2814c7c8dc19533d83b61d716ddf22f28217b864907d": {
+    "operand": 10099,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "A sua descoberta dos primeiros diamantes vermelhos do mundo causou sensação! Agora a chamam de 'Rainha dos Diamantes', e nenhuma estrela brilha tanto quanto você em Toronto."
+  },
   "sha256:17e21b12de2817a59b94c3af42ef4418dd087ef5356f3947d49b33c7c08264d4": {
     "operand": 13385,
     "previous": null,
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "Esses diamantes, tanto os vermelhos quanto os incolores, têm lascas e fraturas."
+  },
+  "sha256:17f5c1945f318695144360acb89d3b9bdacd3f7f5f115ce437f685bb2a3fceb3": {
+    "operand": 6777,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Ela foi presa, levada a julgamento e condenada por todas as acusações. Passou o resto da vida na Penitenciária de Kingston."
   },
   "sha256:18556f03e7db22a46e9823a9a37f63618cbde63d4e32af229979413e26dc0cd8": {
     "operand": 95272,
@@ -379,6 +477,13 @@
     "resource": "room74.crm",
     "section": "room74.asc",
     "text": "Este bloco errático glacial tem a mesma composição daquele perto da hospedaria."
+  },
+  "sha256:1ae0d31b73f16b60c897fa848ef925117b9663695126fff0605486104838f877": {
+    "operand": 4029,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Margot foi sepultada no cemitério de Crimson, tomado pela vegetação. Evan, Jack, Nathan e Kimi foram à cerimônia simples. Você gostaria de ter feito Nessa responder pelo assassinato de Margot. Pelo menos Margot descansa num lugar onde era querida."
   },
   "sha256:1cada39b1c317ab5908376c2dbfa1a686ee99d1dfe4753443b5a85c32b359bbc": {
     "operand": 7480,
@@ -401,6 +506,13 @@
     "section": "GlobalScript.asc",
     "text": "A caneca grande tem um belo esmalte azul."
   },
+  "sha256:1f76b3b197ed10514489d437bfaac7ab0e60476e146e0dd9f21820c0b46c872b": {
+    "operand": 8929,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você se pergunta como ele se sentiu sabendo que você deixou Nessa cair para a morte. Só você sabe o que se passou ali, e isso ainda lhe dá pesadelos."
+  },
   "sha256:1febaea6154331abb56fa19eab8124a571c8e2b94c323f387eb8cba0ff19de8b": {
     "operand": 6381,
     "previous": null,
@@ -415,6 +527,27 @@
     "section": "room27.asc",
     "text": "Os sapatos são todos de número cinco."
   },
+  "sha256:21416f9642841991f4fa6dfbd905dd79a3693cedf54f8a55f5934e71d961e1bf": {
+    "operand": 3043,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade no sequestro e no assassinato de Evan. Você ajuda a livrá-lo das acusações ligadas à morte de Margot porque tinha ouvido a conversa dele com Nessa no pomar."
+  },
+  "sha256:214da613a7a3564801d8e8ffc0c34038978aadf2353732c807cda77eeb69301c": {
+    "operand": 9685,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você guarda o segredo dos diamantes carmesins de Crimson. Às vezes se pergunta como seria sua vida se tivesse publicado a descoberta, mas dorme em paz por saber que ajudou a preservar um lugar tão bonito."
+  },
+  "sha256:23dcaf728d9b0682d862c6b79c482f76f6f21a2de2b8204c796c13ea4f09e26f": {
+    "operand": 3569,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi acusado de cumplicidade no sequestro de Evan, além de falsificação e tentativa de fraude. A princípio, fugiu, mas logo se entregou ao perceber que não seria acusado injustamente de envolvimento na morte de Margot. Isso porque você tinha ouvido a conversa dele com Nessa no pomar."
+  },
   "sha256:2443ceeba44747a01c33a194c66f70cd0b28eeef8e9d4249f3c1d7e851848d66": {
     "operand": 5910,
     "previous": null,
@@ -422,12 +555,26 @@
     "section": "Examine_Items_mod.asc",
     "text": "Depois de esfriar, a cera da vela ficou dura e opaca."
   },
+  "sha256:24bd3cc999d1f05285574f9d5e99c4648c06aec77c6e0074508af7bef36eca50": {
+    "operand": 7487,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Mas você sente alívio por Nessa não estar mais por perto para atormentar o irmão. Um consolo pequeno, diante de tudo o que Evan passou depois que seu relatório sobre os diamantes de Crimson veio a público."
+  },
   "sha256:24d07856688e6b4f3122a11d610c09426dc039b9f3ec53417d7288d96cd2e9b0": {
     "operand": 19476,
     "previous": null,
     "resource": "room72.crm",
     "section": "room72.asc",
     "text": "Você destaca dois pedaços de fita adesiva e pressiona um sobre cada impressão digital coberta de pó."
+  },
+  "sha256:25b7f49a9f04857e85ec2ef48fbf9b9b3a03f2d95cfa94d710a8622d0bb06d70": {
+    "operand": 5019,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Ano após ano, a natureza foi tomando de volta tudo, menos a hospedaria e a estação de trem. Os diamantes de Crimson continuaram em segredo."
   },
   "sha256:26d1c764a5f9c0777ef1da7f789f0b659c957abfc7b42d52235f6325097aabed": {
     "operand": 13251,
@@ -464,6 +611,13 @@
     "section": "room8.asc",
     "text": "Você destaca um pedaço de fita adesiva e o pressiona sobre a impressão digital que você revelou com pó na bola branca."
   },
+  "sha256:2a586387ba285bee5e52f8404fdd2944655b21b5f380cc6042aad9bf7a46f444": {
+    "operand": 4607,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Com a lesão nas costas, Jack não pôde mais trabalhar. A família Cardinal passava para ver como ele estava e ajudava a cuidar da hospedaria. Kimi dava uma mão quando vinha observar as aves. A família cresceu, prosperou e se mudou para a hospedaria. Já idoso, Jack ficou feliz de ter companhia e alguém que o ajudasse."
+  },
   "sha256:2cbda47eef9bd050f9572c7f4e981f1d439b2d587f9e4c4b7979877ab7314dae": {
     "operand": 20053,
     "previous": null,
@@ -492,6 +646,13 @@
     "section": "room21.asc",
     "text": "A frente da cristaleira está cercada de cacos de vidro pontiagudos como dentes."
   },
+  "sha256:2ffa6e4ec039cb5d115a568fe326aed3dd5a6a3dd4826b1d22b6ea9cb72170a6": {
+    "operand": 3683,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você gostaria de ter encontrado provas para que as autoridades o acusassem de falsificação e tentativa de fraude. Mas fica contente por ele ter respondido pelo crime mais grave."
+  },
   "sha256:31b7c4d2980986e1f42421c30cb90512001d480bc4e0b852edd9ee62d3fb9713": {
     "operand": 3002,
     "previous": null,
@@ -505,6 +666,13 @@
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "Examinar a amostra do rio com a lupa não revela nada de novo. Esses minerais tão duros precisam de mais estudo, mas você não tem o equipamento necessário agora."
+  },
+  "sha256:33a46db9206566e154c5580047883071f5b914ab6ac2fb6fc24564bbcb29538b": {
+    "operand": 8421,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Evan Richards passou o resto da vida em paz na hospedaria que tanto amava. Quando morreu, foi sepultado em Crimson ao lado de Margot e dos pais dele, exatamente como queria. Você se pergunta como ele se sentiu sabendo que você deixou Nessa cair para a morte."
   },
   "sha256:34674cbdbb2866290127f6409b3978b94cdd821835d4ac5699e81e539c98f4cd": {
     "operand": 20278,
@@ -555,6 +723,13 @@
     "section": "room48.asc",
     "text": "Jack andou bastante por este trecho da margem do rio. As pegadas são de sapatos de número 12."
   },
+  "sha256:38a562d41872e103db8ca1346bb14cd2f0c946e5f80a830aa632ec85def1cf42": {
+    "operand": 5317,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "As terras e a hospedaria passaram à família Cardinal sem contestação. Ano após ano, a natureza foi tomando de volta tudo, menos a hospedaria e a estação de trem. Os diamantes carmesins continuaram em segredo."
+  },
   "sha256:38d96789bfb7f27b4544d10363ec51e7ba74dc3f5352d9e57d37ef701455eb32": {
     "operand": 25395,
     "previous": null,
@@ -562,12 +737,40 @@
     "section": "room17.asc",
     "text": "Você revelou uma impressão digital na lateral do porta-joias!"
   },
+  "sha256:3984bfee33206c3cd52290536afb68b9be3ced6497a6382ec7b43cf4a31d51c8": {
+    "operand": 4905,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nathan Cardinal tinha um acordo verbal com Evan sobre o destino da hospedaria. Infelizmente, Evan morreu antes que pudesse pôr o acordo no papel."
+  },
+  "sha256:3b0983e27aa86c00f9ac7c403ce3d64687b75689852b16122c2a4d2b18c5e937": {
+    "operand": 7931,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Evan Richards foi sepultado em Crimson ao lado de Margot e dos pais dele, exatamente como queria. Dói pensar que Nessa escapou sem responder pela morte de Margot. Você espera que, apesar de tudo, ele possa descansar em paz."
+  },
   "sha256:3b98fb3b3fab868678cc41bd53228344318d09715d576987d65250428143a711": {
     "operand": 105504,
     "previous": null,
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "À primeira vista, os papéis parecem em branco, mas, ao examinar de perto, você percebe marcas rasas no papel."
+  },
+  "sha256:3c7b3fc918cea23e9688f27406c543d9298cd39ab62c2a8d3becae5ee125df6c": {
+    "operand": 3731,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw escapou e fugiu para a Grã-Bretanha sob um nome falso. Continuou a cometer fraudes e outros crimes de colarinho branco, mas levou uma vida longa, tranquila e cercada de luxo."
+  },
+  "sha256:3d324fafd405b9708f0ae9d037ea1e4886c7ecfea6b4f6087f3b1a33d8486113": {
+    "operand": 7465,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Às vezes você sente que só a deixou morrer na caverna porque não tinha provas suficientes para levá-la a julgamento. É difícil ficar em paz com essa ideia."
   },
   "sha256:3dd59979d8a3c220b5074cbd6e8772dd90c55ec98282cd18a8251672edbff69a": {
     "operand": 1507,
@@ -590,6 +793,13 @@
     "section": "room17.asc",
     "text": "A fechadura parece resistente."
   },
+  "sha256:4173b354b544b4ce601a72d3ced9dae94ea06eb0cd1de07453cf667b176a2caf": {
+    "operand": 8605,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Ao sair da prisão, Nessa estava prestes a brigar na Justiça com o irmão pelas terras e pela hospedaria. Mas morreu de repente ao se engasgar com uma espinha de peixe num restaurante do centro."
+  },
   "sha256:41cfcc7d8fbda479dbf8661d990c4eb27dc4c3a36678415bf4b1356ed277e515": {
     "operand": 5790,
     "previous": null,
@@ -597,12 +807,40 @@
     "section": "GlobalScript.asc",
     "text": "A impressão digital que você revelou no cadeado é de Albert!"
   },
+  "sha256:449ad3098a410627fd26b824ed8c1e13c298f234bb0112dc24dd3ed05d690b00": {
+    "operand": 2881,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade nos assassinatos de Margot e de Evan e no sequestro de Evan. Perdeu o direito de advogar e cumpriu dez anos numa prisão de segurança média."
+  },
+  "sha256:44b83a8e2068eb1c87734ffe64d8dc780686d43f802e089ada99bb45aacd35ad": {
+    "operand": 2373,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade no assassinato de Margot e no sequestro de Evan. Como você não conseguiu apresentar provas sólidas, ele não foi acusado de tentativa de fraude. Mesmo assim, perdeu o direito de advogar e cumpriu seis anos numa prisão de segurança média."
+  },
   "sha256:458839b0774570352a48c01ff81b30646ef0a613ca2f6a1e922438b2d81e7248": {
     "operand": 15114,
     "previous": null,
     "resource": "room45.crm",
     "section": "room45.asc",
     "text": "Você acha que vê uma marca oleosa do lado de fora do copo de uísque tombado."
+  },
+  "sha256:462f21726bd820479530333342a264cd1ecd89430c55bcc026f896d5feb3f0ea": {
+    "operand": 3433,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi acusado de cumplicidade no assassinato de Margot e no sequestro de Evan. Ficou foragido por alguns meses. Diante da gravidade das acusações, as autoridades fizeram uma busca intensiva e acabaram por prendê-lo."
+  },
+  "sha256:467719cbb3ebd04428224627e8911be9c41be20e75c83dc05a30964c783c7b29": {
+    "operand": 2465,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade no sequestro de Evan, além de falsificação e tentativa de fraude. Você ajudou a livrá-lo das acusações ligadas à morte de Margot porque tinha ouvido a conversa dele com Nessa no pomar."
   },
   "sha256:4678a01764f743bbab8110357b113c6b541c87afb160b3c3b1ebccfbf4125429": {
     "operand": 191911,
@@ -618,12 +856,33 @@
     "section": "Jack_mod.asc",
     "text": "Você admira os pontinhos que formam a foto de um diamante de lapidação redonda no jornal. Mas o diamante natural descrito na matéria teria a forma de um octaedro, não a de uma pedra lapidada. Que erro constrangedor!"
   },
+  "sha256:480419e65bb3fbf781d0d4326ccdfbb5e5fb95090634f46a3d2b766ab5876557": {
+    "operand": 10235,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "A notícia de que você descobriu os primeiros diamantes do Canadá causou sensação! Agora a chamam de 'Rainha dos Diamantes', e nenhuma estrela brilha tanto quanto você em Toronto."
+  },
+  "sha256:4862ebd410309282e1c2c5de761d2aac98911c3c770796e687736e06d6078733": {
+    "operand": 3157,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade no sequestro e no assassinato de Evan, além de falsificação e tentativa de fraude. Perdeu o direito de advogar e cumpriu oito anos numa prisão de segurança média. Quando saiu, dedicou-se ao trabalho comunitário."
+  },
   "sha256:48a729d380c4f8a5d2103282e353b049a6a0deca5144a61f3f09ecccf6374e32": {
     "operand": 412,
     "previous": null,
     "resource": "room46.crm",
     "section": "room46.asc",
     "text": "Algumas parecem ter vindo do mesmo sapato de número 14, mas também há pegadas menores. Talvez sejam de um sapato feminino de número 8!"
+  },
+  "sha256:48b46852a017b419f88c1f6d4f332c3300cd0817dee225e69b3b11c3831ff235": {
+    "operand": 10257,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Naquele outono, o Museu Real do Canadá recebeu sua tão aguardada exposição, 'Os Diamantes de Crimson'. O sucesso foi internacional. A imprensa disputa entrevistas com você, que até fecha contrato para um livro. A fama e a fortuna são suas!"
   },
   "sha256:48c25b91767aa10082136c2941b29f135c628b42d9793f9d3043450e890bde9d": {
     "operand": 2219,
@@ -639,6 +898,13 @@
     "section": "room27.asc",
     "text": "As botas são todas de número cinco e meio."
   },
+  "sha256:4b1a5136587a729ff3fc01f5244d1733dc4014071d20d0040afeb648191184f4": {
+    "operand": 7237,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "O corpo de Nessa Crabbe nunca foi encontrado na mina de granadas. Nos seus sonhos, você ainda vê o rosto dela contorcido de raiva, iluminado pelo fogo, desaparecendo na escuridão enquanto ela caía."
+  },
   "sha256:4b861ad9a587734cfb5c9e1a2538b22b8f37a8209cd0a7d5b4fad7e03cf00e8e": {
     "operand": 7348,
     "previous": null,
@@ -653,12 +919,26 @@
     "section": "GlobalScript.asc",
     "text": "Dá para notar uma impressão digital na superfície da bola, mas ela ainda está pouco visível e pode borrar com facilidade."
   },
+  "sha256:4bf54ff85f0534cb0a149449984aa1c37b3c76d739fe5a373c843b8eb425e42b": {
+    "operand": 8443,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Às vezes, nos seus sonhos, você ainda vê aquele rosto tomado de raiva sumir na escuridão enquanto ela caía. Uma parte de você gostaria de tê-la levado a julgamento. Afinal, você tinha boas provas contra ela!"
+  },
   "sha256:4c04fe77797a1d7462b094354fcd8148c18dc25c2033d7713e97d6e1e7517471": {
     "operand": 164417,
     "previous": null,
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "A bola branca tem um brilho bonito."
+  },
+  "sha256:4c15f5c470c2fe7d27de984d9edaa19a4577a8db131888b98a1325423371d4be": {
+    "operand": 4585,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "As costas de Jack nunca mais foram as mesmas depois que ele removeu os escombros às pressas para ajudar você a entrar na mina. Ele ficou na hospedaria depois que Evan transferiu legalmente a propriedade e as terras para Nathan Cardinal e sua família."
   },
   "sha256:4caad59f8294fec65b049221333845801af5a732a41ff995a0e4de9c0b632988": {
     "operand": 22065,
@@ -674,6 +954,13 @@
     "section": "Examine_Items_mod.asc",
     "text": "Você admira o vermelho intenso de 'sangue de pombo', tão cobiçado, do rubi montado no broche."
   },
+  "sha256:4e15737ea1b569ddaa1d0529b73a09d2b0b94c5d93017370f31e506bef292596": {
+    "operand": 2395,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Desiludido com o erro da Justiça, pois nada tivera a ver com a morte de Margot, ele passou o resto da vida entrando e saindo da prisão por diversos crimes de colarinho branco."
+  },
   "sha256:4fe8bb94c6b3f9f19a36f8f598b83dabe489acb429da24e6bcdf43c7802496be": {
     "operand": 33195,
     "previous": null,
@@ -687,6 +974,13 @@
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "O brasão na anilha da ponta do charuto indica que ele foi feito na Bélgica."
+  },
+  "sha256:532e2a9beb344fb97b89b3bac710486c99bb9c42370642a02bce894f456b469e": {
+    "operand": 8999,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Com a imensa mina a céu aberto que tomou conta de Crimson, o governo obrigou Evan a lhe vender a hospedaria e as terras por quase nada. Sem dinheiro, sem casa e com medo constante de que Nessa voltasse à sua vida, ele se entregou à bebida. Morreu poucos meses depois."
   },
   "sha256:541660fb40453135c0cd9ea0f263dd682826b5655db59ed315caa8b07222efbd": {
     "operand": 8551,
@@ -737,6 +1031,13 @@
     "section": "GlobalScript.asc",
     "text": "A fuligem adere a uma impressão digital na superfície do cadeado!"
   },
+  "sha256:5bf3129e00a187df22a83df6d53ee380101eafb2e8e0320a473315681aef005d": {
+    "operand": 5479,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nathan Cardinal tinha um acordo verbal com Evan sobre o destino da hospedaria. Infelizmente, Evan morreu antes que pudesse pôr o acordo no papel. Nessa foi acusada e condenada por sequestro e tentativa de fraude."
+  },
   "sha256:5c9145467761761a84d321686512212a3cd3d4533531fea6ec4515f246cb45c7": {
     "operand": 15162,
     "previous": null,
@@ -772,6 +1073,13 @@
     "section": "room16.asc",
     "text": "É uma lata de espoletas usadas para detonar explosivos maiores."
   },
+  "sha256:600306b356ddcb2ec8b98ed937534d19acce15237eb8f8615c98743c335cdd12": {
+    "operand": 9597,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você continua trabalhando com afinco como escriturária no Museu Real do Canadá. Com o tempo, chega a notícia: você foi aceita na graduação do Departamento de Geologia e Paleontologia da Universidade de Toronto!"
+  },
   "sha256:60152c5b5ce42e6fc91586a8ae2961d76b2831e01af5ffc84712b54f9fc5472f": {
     "operand": 14012,
     "previous": null,
@@ -785,6 +1093,20 @@
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "Fazendo jus ao nome, os biscoitos levam a marca do polegar de Jack."
+  },
+  "sha256:60596c01337d5dd1084d0a88ff9ce29d134675bc07119e6f792080f6c3b2d59f": {
+    "operand": 3867,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Margot foi sepultada ao lado de Evan e dos pais dele, no cemitério de Crimson, tomado pela vegetação. Jack, Nathan e Kimi foram à cerimônia simples. Para quem estava ali, foi um consolo saber que Nessa respondeu por todos os seus crimes."
+  },
+  "sha256:62197009382557fbc81cf886ae9e58545e8849fa2a9d5dd3f8f0a56132b6fddd": {
+    "operand": 8745,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Quando Evan morreu, foi sepultado em Crimson ao lado de Margot e dos pais dele, exatamente como queria. Você gostaria de ter feito mais por ele. Passa muitas noites em claro: não bastasse Nessa ter escapado, você não conseguiu provar que ela matou Margot."
   },
   "sha256:6226a3f5cd3240dd65d2dccc3fcdd4c36cb73e23280ec75e7b2f4b0e3b5af642": {
     "operand": 799,
@@ -842,6 +1164,13 @@
     "section": "room29.asc",
     "text": "Com a fuligem, você consegue distinguir algumas marcas no papel amassado..."
   },
+  "sha256:65a46e35ea086f1c09a8d4c6539faaf3d0e8c1972f13e38739bc2f51bfbd302b": {
+    "operand": 5501,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nessa saiu da Penitenciária de Kingston depois de cumprir alguns anos de pena. Recorreu a todos os meios legais que tinha para contestar o direito de Nathan à hospedaria e às terras. Morreu de repente, de um aneurisma cerebral, antes que a transferência da propriedade fosse concluída. Toda a disputa caiu no esquecimento."
+  },
   "sha256:66af06a2515a2570cf6b21c4fa1eb8a3c0333e64c00aa3acaaf8c927bd7f44a8": {
     "operand": 40,
     "previous": null,
@@ -884,6 +1213,13 @@
     "section": "Examine_Items_mod.asc",
     "text": "Você aplicou a fuligem com cuidado e revelou uma impressão digital nítida no canhoto!"
   },
+  "sha256:6c1257792227a218b2a1953d14fdfe91dbb4523f2ac6a1550fb8228a1f82d3cc": {
+    "operand": 6939,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nessa Crabbe conseguiu escapar das autoridades por algum tempo. Mas as provas que você reuniu contra ela no caso de Margot, somadas às acusações pelo assassinato de Evan, por sequestro e por tentativa de fraude, fizeram dela a fugitiva mais procurada do Canadá. Cartazes de PROCURA-SE circularam pelo país inteiro."
+  },
   "sha256:6c35db60a03498b703fe17b1b5bfb6600da71fb1ec47773eb1737dd15f29f081": {
     "operand": 3166,
     "previous": null,
@@ -891,12 +1227,26 @@
     "section": "room24.asc",
     "text": "A-há! Você vê uma impressão digital no copo da Margot!"
   },
+  "sha256:6c7791adb9c99a28c52eea21f45fa33f9982bebbfccaee667b1b2cb2b1dc1e7c": {
+    "operand": 6359,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nessa Crabbe foi condenada pela tentativa de assassinato de Evan, por sequestro e por tentativa de fraude. Passou alguns anos na recém-construída ala noroeste da Penitenciária de Kingston."
+  },
   "sha256:6de95411ce6bc71d55d12b10a900b9a08ac29e858c364519323d7f812cef80ab": {
     "operand": 165685,
     "previous": null,
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "De perto, você vê um resíduo de pó branco no fundo do pote."
+  },
+  "sha256:6e658ef3d85c654f4e97a871ea281655f6d513ebcdddcab2d49fe906978f7bf9": {
+    "operand": 3455,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus foi condenado pelas duas acusações. Perdeu o direito de advogar e cumpriu seis anos numa prisão de segurança média."
   },
   "sha256:6eac73c51c95bd5b51a72d76cfcb8c268beddb1def14043668c3e81356e36591": {
     "operand": 11891,
@@ -912,6 +1262,13 @@
     "section": "GlobalScript.asc",
     "text": "É uma caneca branca simples, cheia de um delicioso chá quente."
   },
+  "sha256:6ed00c6aea65ec0b67fb42211b41bf0915a6ab917eed7e5848d1758dc2159b06": {
+    "operand": 8627,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Quando Evan morreu, foi sepultado em Crimson ao lado de Margot e dos pais dele, exatamente como queria. Nessa foi sepultada em Toronto, exatamente como ela queria. O desfecho agradou a todos."
+  },
   "sha256:6f8ef22b81baefae8c830641f546dbe58871560ef031c1a5d70133b00c2a49a1": {
     "operand": 12935,
     "previous": null,
@@ -919,12 +1276,26 @@
     "section": "Examine_Items_mod.asc",
     "text": "A amostra de entulho que você coletou do lado de fora da mina contém minúsculos cristais brancos e grandes manchas vermelhas de minerais incrustados na rocha."
   },
+  "sha256:7017e2ff0d8c0e30e457acc30c0e53ff00ee30eb784bf27ad02593a661e2f3a7": {
+    "operand": 1949,
+    "previous": null,
+    "resource": "room54.crm",
+    "section": "room54.asc",
+    "text": "Você abre a porta que dá para a sala de jantar."
+  },
   "sha256:7050290449a9cc3bff3abc78170db9643efae9e53ef8b55b053e32a436160dc4": {
     "operand": 20786,
     "previous": null,
     "resource": "room72.crm",
     "section": "room72.asc",
     "text": "Você destaca dois pedaços de fita adesiva e pressiona um sobre cada impressão digital."
+  },
+  "sha256:705e881d6ea302726e05da233e1a8f119e715fd6eb32dbad6490ffe2a68de2ff": {
+    "operand": 8167,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Evan Richards queria ser sepultado ao lado dos pais, mas a imensa mina a céu aberto que tomou conta de Crimson impediu que seu desejo fosse atendido. Ele foi enterrado a muitos quilômetros dali, numa cidade que não conhecia."
   },
   "sha256:70a4ffd5c78b9f494ed76c545803051b5312da6c917078a0edd6f2861e3dda5d": {
     "operand": 126728,
@@ -947,6 +1318,20 @@
     "section": "room3.asc",
     "text": "Há outro par de botas marcado com um 'J', também de número 12."
   },
+  "sha256:715a6b6998a02748c1fba277518e08a8b101df4612cddee65c69b4f9f21f2904": {
+    "operand": 2557,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você acha que Corvus deveria ter sido acusado de falsificação e tentativa de fraude. Infelizmente, não encontrou provas para sustentar essas acusações."
+  },
+  "sha256:71baeade27a2d3a9ad0f387724902315c5674d3503da0f034a9369c57c3dbaa4": {
+    "operand": 5387,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "As terras e a hospedaria passaram à família Cardinal sem contestação. Ano após ano, a natureza foi tomando de volta tudo, menos a hospedaria e a estação de trem. Os diamantes de Crimson continuaram em segredo."
+  },
   "sha256:72a5adda56d2b932c95145759fc3e79f7487b19cc245ebbb2858a0008278b025": {
     "operand": 4706,
     "previous": null,
@@ -954,12 +1339,54 @@
     "section": "room21.asc",
     "text": "O pó escorrega no vidro do armário de curiosidades."
   },
+  "sha256:72c2cb34132c5dfa94e19cd44ae65a887b2891f40114212047006eb8d88aa037": {
+    "operand": 7557,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "O corpo de Nessa Crabbe nunca foi encontrado na mina de granadas. Você se pergunta se não teria sido melhor que ela respondesse por seus crimes, mas o que está feito, está feito. Nos seus sonhos, ainda vê o rosto dela contorcido de raiva, iluminado pelo fogo, desaparecendo na escuridão enquanto ela caía."
+  },
+  "sha256:745632e11bde313637dbd28610260c0bcaedaea84423b0f7c679707ba050eb1a": {
+    "operand": 9785,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Na carta de recomendação, o professor Plummer fez grandes elogios ao seu trabalho de campo em Crimson. Suas descobertas não foram revolucionárias, mas ele diz que o alicerce de qualquer ciência é o trabalho impecável, seja qual for o resultado. E que tem muito orgulho de você."
+  },
+  "sha256:7456923cc92350c4c441e7411abf11241b4018842b59da25edfedd27a014ae7e": {
+    "operand": 6755,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nessa Crabbe conseguiu escapar das autoridades por algum tempo. Mas as provas que você reuniu contra ela no caso de Margot, somadas às acusações de sequestro e tentativa de fraude, fizeram dela a fugitiva mais procurada do Canadá. Cartazes de PROCURA-SE circularam pelo país inteiro."
+  },
   "sha256:768d1762073dd13e0b96ae2780309a868fe36f51e05ee88e48607fa011eb3dec": {
     "operand": 18270,
     "previous": null,
     "resource": "room17.crm",
     "section": "room17.asc",
     "text": "A madeira lisa parece intacta. Provavelmente não forçaram a caixa."
+  },
+  "sha256:7777d3c3d7787ee5042e94037323b5122ef4026e6d0aa1d2ebfed504a80e2079": {
+    "operand": 3385,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus foi condenado por todas as acusações. Perdeu o direito de advogar e cumpriu oito anos numa prisão de segurança média."
+  },
+  "sha256:790244d0866ab0a5f545c55f58226bed9c902efabb25aa539b02cb2b9e1103ec": {
+    "operand": 6311,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Ela foi mandada para a recém-construída ala noroeste da Penitenciária de Kingston. Lá, coube a ela a triste distinção de estar entre as detentas condenadas pelos crimes mais graves da história da prisão. Morreu antes de cumprir a pena."
+  },
+  "sha256:79ebaf68a5fb36ca96cd33384843d44589413539dbd1f77f0e98fca3312be947": {
+    "operand": 7189,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Pelo menos Evan pôde dormir mais tranquilo e passar o resto da vida em paz."
   },
   "sha256:7a3fcecc0de70bb9161ba28519d79a9fd8a0cedca9c90839031eb2ff10d5914f": {
     "operand": 139872,
@@ -974,6 +1401,20 @@
     "resource": "room42.crm",
     "section": "room42.asc",
     "text": "Você também vê com clareza migalhas de biscoito no chão."
+  },
+  "sha256:7ad5a160c98c0ce10c487f66155af60d68cf08fd867ec9f12b87a981aecbd7df": {
+    "operand": 6825,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Ninguém nunca mais viu Nessa Crabbe. Talvez ela não tenha conseguido sair da mina. Ou talvez tenha escapado e preferido não chamar a atenção."
+  },
+  "sha256:7b9c0f50936bcb8fca1f962a9e6cfadec42f6da9d92c12556f0833e8988fd380": {
+    "operand": 9929,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Alguns meses depois, chega uma carta do guarda-florestal Murdoch. Ele elogia seu talento para investigar e a tenacidade com que você levou a pessoa que matou Margot à Justiça. Diz que você é uma detetive nata e espera que seus caminhos voltem a se cruzar um dia."
   },
   "sha256:7bdeef060070f4f0c123f4819c89d384e8945963be4257dc2a54720faec4505e": {
     "operand": 164573,
@@ -1003,12 +1444,40 @@
     "section": "room24.asc",
     "text": "É o copo da Margot. Está brilhando de tão limpo!"
   },
+  "sha256:7fde060b50a99ad3b96737b808652f2331161bb1f2e8f68179f9f338f5adf5af": {
+    "operand": 9807,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Alguns meses depois, chega uma carta do guarda-florestal Murdoch. Ele elogia seu talento para investigar e a tenacidade com que você ajudou a impedir a sabotagem das eclusas de Soo. Diz que você é uma detetive nata e espera que seus caminhos voltem a se cruzar um dia."
+  },
+  "sha256:817db6e2787faed3e2524d4edc44688fbd49e48a3b5e3950ec0fc9169e319320": {
+    "operand": 4949,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Ano após ano, a natureza foi tomando de volta tudo, menos a hospedaria e a estação de trem. Os diamantes carmesins continuaram em segredo."
+  },
   "sha256:81eae5a46b12efe3b48372cea9e00027c32eeb536475a2a56ecdaefb5e531497": {
     "operand": 11672,
     "previous": null,
     "resource": "room45.crm",
     "section": "room45.asc",
     "text": "Examinando de perto, você constata que a pegada veio de um sapato de número 14."
+  },
+  "sha256:81fae6b2565b4ead8f573113960d4840589d3df25b2aaf6a3ee88832b17bdd22": {
+    "operand": 7373,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Às vezes você acha que Nessa teve o que merecia. Em outras, se pergunta se cabia a você decidir o destino dela."
+  },
+  "sha256:8210b08ff3dfdc6a979266f8fee7aa123152e454dfb2e352131bd410c2f8ce73": {
+    "operand": 9145,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você espera que, antes de morrer, Evan tenha encontrado algum consolo em saber que Nessa foi presa e respondeu por seus crimes."
   },
   "sha256:835d3d0ab3f52fdf42f5f9f0ea5fe5989dff7bf684dbdc1d9c75c93aa416a21c": {
     "operand": 872,
@@ -1024,6 +1493,20 @@
     "section": "Examine_Items_mod.asc",
     "text": "Margot estava bebendo neste copo. Ainda há um pouco de água nele."
   },
+  "sha256:8502ed3f0a1ec498c8fffbcbb7b39c6bf7761ea8d5d09be22bd1a2c5a00ae93b": {
+    "operand": 1927,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nunca mais viram Albert Respa em solo canadense. Mais tarde, porém, soube-se que um homem muito parecido com ele havia assumido o comando da Abteilung IIIb, uma divisão do Exército Imperial Alemão."
+  },
+  "sha256:858ea3e135269ecb53069643d952d9946cb394acfb91a9f7715dd79527d8d948": {
+    "operand": 3363,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi acusado de cumplicidade no assassinato de Margot e no sequestro de Evan, além de falsificação e tentativa de fraude. Ficou foragido por alguns meses. Diante da gravidade das acusações, as autoridades fizeram uma busca intensiva e acabaram por prendê-lo."
+  },
   "sha256:85a0019ec5e72c25ac0a6a76750767e6dceef9f9a454eb94a7cd67d6143e595d": {
     "operand": 149247,
     "previous": null,
@@ -1038,6 +1521,20 @@
     "section": "Look_Items_mod.asc",
     "text": "A caneca tem um belo esmalte azul. Você colocou um pouco de água nela."
   },
+  "sha256:869338646a0051f6f782712caf177ace95e7fe3e756da371d882ec1fdaf54b86": {
+    "operand": 9619,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Na carta de recomendação, o professor Plummer fez grandes elogios ao seu trabalho de campo em Crimson. Suas descobertas não foram revolucionárias, mas ele diz que o alicerce de qualquer ciência é o trabalho minucioso e impecável, seja qual for o resultado. E que tem muito orgulho de você."
+  },
+  "sha256:86d69f89e11eb0f78c80e86cb02c05f61253075acbadff0e4b1d7898d1119ac1": {
+    "operand": 4147,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Margot foi sepultada no cemitério de uma cidade onde nunca estivera, pois o de Crimson foi demolido junto com todo o resto."
+  },
   "sha256:8715329f4cb3a0ca7b933b1ccba391d691950ce40231b3eb674d270a5ec4f251": {
     "operand": 8023,
     "previous": null,
@@ -1045,12 +1542,26 @@
     "section": "Examine_Items_mod.asc",
     "text": "Esses fios compridos, grisalhos e castanhos, ainda têm os folículos. Devem ter sido arrancados com alguma força."
   },
+  "sha256:872caa660c5a493b8d15235d5fbebe1aefc46162635cb59263e0434c7dbc6882": {
+    "operand": 10121,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Naquele outono, o Museu Real do Canadá recebeu sua tão aguardada exposição, 'Os Diamantes Carmesins'. A inauguração rendeu elogios no mundo inteiro. O próprio rei Jorge V condecorou você com a Ordem do Mérito numa cerimônia suntuosa."
+  },
   "sha256:8787b9ef8e37d3ee9c4cc4ae69e5585bf1d2bdec8d90ce60af628532109915d9": {
     "operand": 36574,
     "previous": null,
     "resource": "room42.crm",
     "section": "room42.asc",
     "text": "Você examina a impressão digital que revelou no defumadouro e a compara com as digitais que coletou das pessoas na hospedaria."
+  },
+  "sha256:87942f5d8ed22cf95ddeca1769438232349a0f5dc096a48e111ee1705b3c0fa2": {
+    "operand": 4927,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nessa, porém, foi acusada e condenada pelo assassinato de Margot e por crimes menores. Assim, não pôde mais se intrometer nos assuntos do irmão. As terras e a hospedaria passaram à família Cardinal sem contestação."
   },
   "sha256:87f76d8dfe5b0bc7dcb856bd1efe88da9db3bfdf01555dc8071802f178a3ead0": {
     "operand": 33424,
@@ -1066,12 +1577,54 @@
     "section": "GlobalScript.asc",
     "text": "Depois de examinar melhor e comparar com as impressões digitais que recolheu, você chega a uma conclusão..."
   },
+  "sha256:889a7c8d49663bfc1e8fbc029c613470d0730ed516f19800b6d15626fe40a2ac": {
+    "operand": 4371,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Jack ficou na hospedaria e continuou cuidando dela depois que Evan transferiu legalmente a propriedade e as terras para Nathan Cardinal e sua família. Quando Jack envelheceu e perdeu a agilidade, foi a vez da família Cardinal cuidar dele."
+  },
+  "sha256:8ac314eddf1f16ff0dae9b87839db2f090dd39be76484db489cfa64bd6bdbb10": {
+    "operand": 7145,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "O corpo de Nessa Crabbe nunca foi encontrado na mina de granadas. Você se pergunta se não teria sido melhor que ela respondesse por seus crimes, mas o que está feito, está feito."
+  },
+  "sha256:8af2700636d124b7781344b94ffdad8d5e521c2efdfcf308f3f00c2295d0f8b6": {
+    "operand": 4235,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Kimi Kishiro ficou na hospedaria até passar a migração de outono das aves. Então voltou para Vancouver, para ficar com a família. Desde então, visitava Crimson nas migrações de primavera e de outono e, todo verão, na época em que os corvos-marinhos faziam seus ninhos."
+  },
   "sha256:8c030334abb53d48002f3e76d65792abcf140ae8f25870b68d4ae6e985e0b1aa": {
     "operand": 82875,
     "previous": null,
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "A-HÁ! Ao aplicar o pó na caneca da Kimi, você revela uma impressão digital!"
+  },
+  "sha256:8c805f8be8bbc1ce594dbae41c53f18a2dfcbedd089997a7d8d2af93aee19234": {
+    "operand": 2995,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade no sequestro e no assassinato de Evan, além de falsificação e tentativa de fraude. Você ajuda a livrá-lo das acusações ligadas à morte de Margot porque tinha ouvido a conversa dele com Nessa no pomar."
+  },
+  "sha256:8d0704e89389b2f17c788d34c7c6bca463f9fe8e49ceb6f0b33375e75f6cfdcb": {
+    "operand": 3591,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus foi condenado por todas as acusações. Perdeu o direito de advogar e cumpriu cinco anos numa prisão de segurança média. Quando saiu, grato pela sua ajuda para livrá-lo de parte das acusações, dedicou-se ao trabalho comunitário."
+  },
+  "sha256:8ddbd22dea7b9fe1927797aa46ae0ed704413c4c678399d5890ab35ee77df697": {
+    "operand": 8675,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Evan Richards passou o resto da vida em paz na hospedaria que tanto amava. Quando morreu, foi sepultado em Crimson ao lado de Margot e dos pais dele, exatamente como queria. Você se pergunta como ele se sentiu sabendo que você deixou Nessa cair para a morte. Espera que ele tenha achado que ela teve o que merecia."
   },
   "sha256:8dde4b1a0e92916da81f82814a28d6cf31b956fb735e175de6732c73473a1836": {
     "operand": 21705,
@@ -1115,6 +1668,13 @@
     "section": "room42.asc",
     "text": "Essas pegadas são de sapatos dos números 14 e 8."
   },
+  "sha256:90d621dd09999d5efebdd6ced95bbe86e5abbbc84bb518390032f672a87bc6be": {
+    "operand": 6543,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Ela morreu na prisão antes de cumprir a pena. Incomoda saber que Nessa não respondeu pelo assassinato de Margot, mas você não tinha provas suficientes contra ela."
+  },
   "sha256:928ae8cdaf7937ae8a8b70b6a9e13deeb5c67e7f23a5913272efba40ff7064eb": {
     "operand": 49614,
     "previous": null,
@@ -1129,6 +1689,13 @@
     "section": "GlobalScript.asc",
     "text": "...E, para sua surpresa, aparecem não uma, mas DUAS impressões digitais bem nítidas!"
   },
+  "sha256:94736cbfd6b660b247552f13c9f94f0211e5ed43ba943cc0ef7f48dfbb741108": {
+    "operand": 2149,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "A sabotagem devastou as rotas de abastecimento canadenses pelos Grandes Lagos. Isso reduziu a capacidade do Canadá de abastecer seus aliados na Grande Guerra, o que acabou causando derrotas em frentes decisivas e atrasando a vitória dos Aliados."
+  },
   "sha256:976ee160ba5e6706baeb6b198de2e0f045d000e37f33aee9b937e1d744911ac7": {
     "operand": 6179,
     "previous": null,
@@ -1142,6 +1709,20 @@
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "Oba! Você revelou uma impressão digital de Kimi na caneca branca!"
+  },
+  "sha256:982a6051a1e218276116d435c7e8d03634cc0a154d1b34b8a54e0c26c1208fc4": {
+    "operand": 5111,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nessa, porém, morreu ao cair na mina e não pôde mais se intrometer nos assuntos do irmão. As terras e a hospedaria passaram à família Cardinal sem contestação."
+  },
+  "sha256:982a8652e766a161d9d34cccc54d9ae9ce62984a9f8ef405fb4935da5096dff2": {
+    "operand": 9399,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você teve um papel decisivo em frustrar os planos de Nessa. Agora se pergunta se ela tentará se vingar, e passa o resto da vida olhando por cima do ombro."
   },
   "sha256:984855b3804774a3db63171b2c808031b0786b1e805c0ffbe2f26a873fdda04f": {
     "operand": 20299,
@@ -1163,6 +1744,13 @@
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "Agora há grandes cristais de sal grudados na geleia do biscoito."
+  },
+  "sha256:9983c0f548629aa3d4bfe0d56b0e13c23b75f818e01bdc0c008ac4988f9d905c": {
+    "operand": 1783,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "A Polícia Montada do Noroeste patrulhou as eclusas de Soo durante toda a Grande Guerra. Não houve outras tentativas de sabotagem."
   },
   "sha256:9a9ad440f5da952f5ea298078180d1772893c6f52cb144a3d074a82aba6a2707": {
     "operand": 85918,
@@ -1248,6 +1836,13 @@
     "section": "room46.asc",
     "text": "Examinando de perto as marcas na trilha ao sul, você conclui que alguém foi arrastado do ancoradouro para cá."
   },
+  "sha256:a11ca65701c5cdc768818611ec45ce87779b5218bb8cf423d3955bc1e4e07961": {
+    "operand": 7093,
+    "previous": null,
+    "resource": "room37.crm",
+    "section": "room37.asc",
+    "text": "porta do quarto do Albert"
+  },
   "sha256:a129ece6bcc87bdb6c4b61f5f5c517179beb7d747d59b7ef50c13a46401b2fbe": {
     "operand": 23150,
     "previous": null,
@@ -1261,6 +1856,13 @@
     "resource": "room29.crm",
     "section": "room29.asc",
     "text": "Você vê um pequeno '12' marcado por dentro dos sapatos."
+  },
+  "sha256:a332fbcefc4644a2651851f37fd600143cac638f505440143b3a1094ee359e19": {
+    "operand": 8189,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Mas é um consolo saber que, graças a você, Nessa respondeu pelo assassinato de Margot. Você espera que isso também traga algum conforto a Evan."
   },
   "sha256:a386bd660c5d7e59408d10d7e31fc72260938e4c6cfc45c755be70e68849002a": {
     "operand": 8126,
@@ -1282,6 +1884,13 @@
     "resource": "room74.crm",
     "section": "room74.asc",
     "text": "Observando de perto, você conclui que as pedras e os escombros são da região e consistem em xisto com biotita."
+  },
+  "sha256:a4e5e974cffbd6821ef3cd2627b68e14441dbbd578e4d568918c5fd3f76090ae": {
+    "operand": 5825,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Se morreu na mina ou preferiu ficar escondida até o fim da vida, Nessa não pôde mais se intrometer nos assuntos do irmão, nem nos de Nathan."
   },
   "sha256:a699ffdc4a43a15035fbd33e1961a9bdbcd55a8351479e2e42ae7577a2566d16": {
     "operand": 5373,
@@ -1311,6 +1920,20 @@
     "section": "room74.asc",
     "text": "Você encontra... as SUAS impressões digitais na alça verde do detonador!"
   },
+  "sha256:a8445c86c22315c331685423268541c1e0d809a4e045761005a6b939da328ca6": {
+    "operand": 6013,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Quando você revelou a existência dos diamantes carmesins de Crimson, o governo tomou a hospedaria e as terras de Evan, além das terras da família de Nathan Cardinal, para ajudar a custear o crescente esforço de guerra. Uma imensa mina a céu aberto devastou a região."
+  },
+  "sha256:a92d5fd3ce3c1d4e522732c7d1ae079bffe87c954d41fb2f970ef0e3b6631887": {
+    "operand": 4467,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Depois da morte de Evan, Jack ficou na hospedaria e continuou cuidando dela sob a supervisão da família Cardinal. Quando Jack envelheceu e perdeu a agilidade, foi a vez da família cuidar dele."
+  },
   "sha256:aae5b93e66fa931a00fc7dafb3638a2ac47d8e1a18bf10c26f4ab83156aa5b2b": {
     "operand": 10677,
     "previous": null,
@@ -1338,6 +1961,27 @@
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "Pela lupa, você vê fraturas conchoidais na cobertura de açúcar dos pedaços de amêndoa. Elas lembram a obsidiana mais afiada."
+  },
+  "sha256:ab91849146f5569fed1b127d7c15632199f91245a2f46d0158fd490915c0bde0": {
+    "operand": 9021,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Foi sepultado a muitos quilômetros dali, numa cova de indigente, numa cidade onde nunca havia posto os pés. Graças às provas contundentes que você reuniu sobre o assassinato de Margot e os outros crimes de Nessa, ela é considerada uma das criminosas mais procuradas do Canadá."
+  },
+  "sha256:ac9fa0042ecd2dc129c23992f5a1bea6cd232617cf49cde30e68619c0d635167": {
+    "operand": 4655,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Jack nunca mais encontrou um lugar que pudesse chamar de lar e acabou morrendo sozinho, sem um tostão."
+  },
+  "sha256:adb7dd493d15f99f2824e03dbb36ffe8b0441a72a4266166483a41e9813b121e": {
+    "operand": 5663,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nathan Cardinal tinha um acordo verbal com Evan sobre o destino da hospedaria. Infelizmente, Evan morreu antes que pudesse pôr o acordo no papel. Nessa, porém, morreu ao cair na mina e não pôde mais se intrometer nos assuntos do irmão."
   },
   "sha256:af689b69d52a9e35951f74511f49fac8df790936de81609def7dc6b1b56c5c44": {
     "operand": 5615,
@@ -1367,6 +2011,13 @@
     "section": "room42.asc",
     "text": "Pedaços irregulares de amêndoas confeitadas estão espalhados por toda a mesa."
   },
+  "sha256:b08075f4605f43fb7ffd40979987e58fbf89cf9eba808396ea3cd5d9646cbdce": {
+    "operand": 7763,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Evan Richards foi sepultado em Crimson ao lado de Margot e dos pais dele, exatamente como queria. Você se pergunta o que ele pensava de você ter deixado Nessa cair para a morte. Agora só você sabe ao certo o que aconteceu naquele instante. É um peso que terá de carregar."
+  },
   "sha256:b0a2eb99128fd5762efd67ceff9d2e6cc765678bcc81c2db144da463150dbbe5": {
     "operand": 4911,
     "previous": null,
@@ -1395,12 +2046,33 @@
     "section": "room8.asc",
     "text": "A-HÁ! Ao aplicar o pó na bola branca, você revela uma impressão digital!"
   },
+  "sha256:b5905d06929b04e5900cfa0ead6f8810f5b0b84d2055a92307125c1ac452b682": {
+    "operand": 2833,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade nos assassinatos de Margot e de Evan, além de sequestro, falsificação e tentativa de fraude. Perdeu o direito de advogar e cumpriu doze anos numa prisão de segurança média."
+  },
+  "sha256:b5d628993e11c8cc70d86bb25a8dfbe5cb8d1aba6c1cb58a14c6f68364db872b": {
+    "operand": 1883,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "As eclusas de Soo foram destruídas por completo num ato de sabotagem que devastou as rotas de abastecimento canadenses pelos Grandes Lagos. Isso reduziu a capacidade do Canadá de abastecer seus aliados na Grande Guerra, o que acabou causando derrotas em frentes decisivas e atrasando a vitória dos Aliados."
+  },
   "sha256:b5e0096fe30a549ac81948d50b25e4d98b6ddd3f84127e68743f71bdcd6bdc20": {
     "operand": 584,
     "previous": null,
     "resource": "game28.dta",
     "section": "AllPrintsGotten_mod.asc",
     "text": "Você destaca um pedaço de fita adesiva e o pressiona sobre a impressão digital que você revelou com pó no cadeado."
+  },
+  "sha256:b69bff88b10d413a1156fb6b3a72d2cc1abba875ea73a6b9bed42d6558490bd9": {
+    "operand": 1739,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Karl Lefler, que usava o nome Albert Respa, foi julgado e condenado pela sabotagem da ponte ferroviária, pela tentativa de sabotagem das eclusas de Soo, por espionagem, fraude, furto e uma série de delitos menores."
   },
   "sha256:b77b55df0304f743696dc10d09f993745863e17fe44870a88723e9e0dd47dac2": {
     "operand": 3930,
@@ -1409,6 +2081,27 @@
     "section": "Examine_Items_mod.asc",
     "text": "Seu casaco de lã está meio puído, mas era da sua mãe e faz você se sentir protegida."
   },
+  "sha256:b7abc17bc5d6341b938a097d4dfb643da7d20b68782a0fd9556bf8d5e488b033": {
+    "operand": 2579,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Perdeu o direito de advogar e cumpriu três anos numa prisão de segurança média. Quando saiu, grato pela sua ajuda para livrá-lo de parte das acusações, dedicou-se ao trabalho comunitário."
+  },
+  "sha256:b91d1f57467226f57f5cbad99df099ec48f346df40aa626855e2b94c023c2b01": {
+    "operand": 6451,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nessa Crabbe foi condenada pelos assassinatos de Margot e de Evan, por sequestro e por tentativa de fraude. Cumpriu pena na recém-construída ala noroeste da Penitenciária de Kingston, onde teve a triste distinção de estar entre as detentas condenadas pelos crimes mais graves de sua história."
+  },
+  "sha256:ba02a8ef7116882d8247a6c5b26b21c31b4b291e6de3734f776edc864e9b6a02": {
+    "operand": 8513,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Quando morreu, foi sepultado em Crimson ao lado de Margot e dos pais dele, exatamente como queria. Você gostaria de ter feito mais por ele. Tinha boas provas contra Nessa. Se ao menos ela não tivesse escapado!"
+  },
   "sha256:ba5d4b34106f4f37454ddcb29356134b984de1303f1e9a72deea834160d55f6d": {
     "operand": 309,
     "previous": null,
@@ -1416,12 +2109,26 @@
     "section": "room21.asc",
     "text": "Ahá! Você vê uma impressão digital no vidro!"
   },
+  "sha256:baba1137b6c74cf2fefb166f0e1c98a6598baed2a1b8defd19d8375fa306d7a6": {
+    "operand": 8491,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Evan Richards passou o resto da vida na hospedaria que tanto amava. Mas nunca perdeu o medo de que Nessa estivesse à espreita na mata, espiando pelas janelas à noite, em busca de vingança. Mantinha todas as cortinas bem fechadas, mal punha os pés lá fora e bebia muito para suportar o medo."
+  },
   "sha256:bae8275c9b91bc3a52d400f8bae26b366a86c57b1f2fd7da792390a646b5d26c": {
     "operand": 101642,
     "previous": null,
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "Um cadeado bem pesado e resistente. Você conseguiu recolher dele a impressão digital do Albert."
+  },
+  "sha256:bb69ce612f4ffc0e6c10f35cff4c31ecd1d6261ac969daedba92aa87946883a3": {
+    "operand": 8951,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você acredita que tinha reunido provas suficientes para que um tribunal a condenasse pelos crimes que cometeu. E se, no fim das contas, o destino dela tiver sido mais brando assim?"
   },
   "sha256:bbd5ae04c55bd46dab074723935433c73191398eb8e597144c8bf089b5be4a88": {
     "operand": 12104,
@@ -1437,12 +2144,40 @@
     "section": "Examine_Items_mod.asc",
     "text": "Algumas das pedras descartadas, vermelhas e incolores, deixaram traços na placa. Outras, não."
   },
+  "sha256:bc7f278a8230dd87a438a02c91c962ade22eab0c5b3a936ec84c82518b592755": {
+    "operand": 6473,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Ela morreu na prisão antes de cumprir a pena."
+  },
+  "sha256:bd62256b7b4a54a770f6bc9a265e3537d25e4c10e1beb4357f9cf10a1613c0d8": {
+    "operand": 8815,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Com a imensa mina a céu aberto que tomou conta de Crimson, o governo obrigou Evan a lhe vender a hospedaria e as terras por quase nada. Sem dinheiro, sem casa e de luto, ele se entregou à bebida. Morreu poucos meses depois."
+  },
   "sha256:be103c7d45ecaa3b47cfda40ef76150964dbec34cb9d1e95ed6179556cdd89fe": {
     "operand": 18567,
     "previous": null,
     "resource": "room17.crm",
     "section": "room17.asc",
     "text": "Graças à fuligem, agora você consegue ver uma impressão digital no porta-joias!"
+  },
+  "sha256:be9e00d7253353d893d52c5c2629ee1f9d077216895793b9126c1687cb3c1bf0": {
+    "operand": 6153,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nathan Cardinal e Evan Richards acertaram a transferência imediata da hospedaria e das terras para a família Cardinal. Diante do que tinha acontecido, os dois acharam que era o melhor a fazer. Os diamantes de Crimson continuaram em segredo."
+  },
+  "sha256:bff6ee292a917b349a5112b0aefbb5eb114291e1ccb3c10b228016fd5f0e7b85": {
+    "operand": 1905,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "A sabotagem da ponte ferroviária nunca foi esclarecida, mas as autoridades suspeitam de uma ligação entre sua destruição e a das eclusas de Soo. Os dois ataques ocorreram de forma semelhante, envolveram materiais parecidos e atingiram instalações essenciais ao abastecimento."
   },
   "sha256:c14f6e0ee37eabb2fff0e318193357a1db1fa132abd9d106b711aa915b2d6b4a": {
     "operand": 58502,
@@ -1507,12 +2242,33 @@
     "section": "GlobalScript.asc",
     "text": "Uma amostra de escombros que você coletou do lado de fora da mina."
   },
+  "sha256:ca832e708c28d01e92ce9c65804b4ba977c7d1b77232881e4573c284871f40c1": {
+    "operand": 10187,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "A imensa riqueza das minas recém-abertas em Crimson tem um papel importante no esforço de guerra. Você recebe tantos elogios e homenagens que chega a estampar cartazes de propaganda."
+  },
+  "sha256:cb243708a24bde5bbcadf568ba8b4ea0fdad624f02b92ed85f5134f8a285d2d0": {
+    "operand": 2325,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade no assassinato de Margot e no sequestro de Evan, além de falsificação e tentativa de fraude. Perdeu o direito de advogar e cumpriu oito anos numa prisão de segurança média."
+  },
   "sha256:cb290257f8457faf89ace60847ec1c5d86ab007413493064611265875a95f436": {
     "operand": 13892,
     "previous": null,
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "Um magnífico cristal vermelho que você coletou no interior da mina."
+  },
+  "sha256:cb451222f6d48c1ec0a060dd07e220c61b2f014d85d6197dc4ac52df180660e0": {
+    "operand": 6521,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nessa Crabbe foi condenada pelo assassinato de Evan, por sequestro e por tentativa de fraude. Passou alguns anos na recém-construída ala noroeste da Penitenciária de Kingston, onde teve a triste distinção de estar entre as detentas condenadas pelos crimes mais graves de sua história."
   },
   "sha256:cb5c1af26fb208469973f550c4392c9ebb5ad9cb01a4d474c843724ddcc7fc27": {
     "operand": 9344,
@@ -1521,12 +2277,33 @@
     "section": "room46.asc",
     "text": "Você vê nitidamente alguns fios compridos, castanhos e grisalhos, presos nos galhos."
   },
+  "sha256:cb698f712d6155d70b0b3d57f4f3be1debce222d310ec15bba19a6f8ce552924": {
+    "operand": 6847,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Como as acusações contra ela, de sequestro e tentativa de fraude, foram consideradas de menor gravidade, sua captura não era prioridade. As autoridades nunca chegaram a mobilizar uma grande caçada ao homem (ou melhor, à mulher)."
+  },
+  "sha256:cc17a7f682f87b1c2acc9e6fea8c2e6692ffaba3c2c6dc77e8a36ff7eae40377": {
+    "operand": 8373,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Evan Richards passou o resto da vida em paz na hospedaria que tanto amava. Quando morreu, foi sepultado em Crimson ao lado de Margot e dos pais dele, exatamente como queria. Crimson continuou sendo um refúgio para animais de toda espécie."
+  },
   "sha256:cd2665dad14c00e32aadd422f2361073f3676e2b4b5bf512370ba9d7f9a76334": {
     "operand": 149135,
     "previous": null,
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "Ao examinar melhor, você percebe que as duas impressões digitais na parte interna do folheto são da Margot."
+  },
+  "sha256:cd4910e4508f52965378b0750489d478310f42226ed42a0b0fb1e844d201faf7": {
+    "operand": 4773,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Quando o governo tomou a hospedaria e as terras, Jack foi embora. Não tinha para onde ir nem podia mais trabalhar: havia machucado seriamente as costas ao remover os escombros da mina para salvar Evan. Nunca mais encontrou um lugar que pudesse chamar de lar e acabou morrendo sozinho, sem um tostão."
   },
   "sha256:cf609fa7bd34aa6f3613fdb0daa0b5bcd154d13c2c7c48e481efabe77b6216ab": {
     "operand": 12216,
@@ -1541,6 +2318,20 @@
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "De perto, o cabelo de Margot parece quebradiço e com pontas duplas."
+  },
+  "sha256:d262cebbf0738226afee9e3510320e7eec31f664f20706cfeb335f6be1211d1a": {
+    "operand": 6381,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você acha que ela escapou com uma pena leve demais. Incomoda saber que Nessa não respondeu pelo assassinato de Margot, mas você não tinha provas suficientes contra ela."
+  },
+  "sha256:d27d7c13a86409356430c6546b5c8bb81dd8c439e2e469b90c043df3c2326096": {
+    "operand": 8259,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Há quem diga que seu espírito não encontrou descanso e ainda hoje vaga pelo cemitério, de luto pela mulher que amava e pelo lar que lhe era tão querido."
   },
   "sha256:d28e347120bebd2e6afb7b63e98d38b730ddd63cce3c4d0cca382868196dfdf2": {
     "operand": 139148,
@@ -1577,6 +2368,27 @@
     "section": "room22.asc",
     "text": "porta do toucador"
   },
+  "sha256:d8860353cefac50575f23f5e2df2d6c3397ce788cc542d3f1f177f86b5c35106": {
+    "operand": 4397,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Quando o governo tomou a hospedaria e as terras, Jack foi embora. Fez uns bicos aqui e ali, mas nunca mais encontrou um lugar que pudesse chamar de lar."
+  },
+  "sha256:d92558b0adeb0182f17a2c7a141ca60abbdaeb388102e21d86c76a28508ca960": {
+    "operand": 10165,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "De vez em quando você encontra uma notinha no jornal sobre a queda na população de corvos-marinhos no norte de Ontário, alguma disputa por direitos sobre a terra ou um protesto ambientalista. Mas prefere não pensar nisso."
+  },
+  "sha256:daf596de88c9715319a6366598f16041984c3bd85354e958c6c35c985ed0e2e4": {
+    "operand": 4191,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você gostaria de ter feito Nessa responder pelo assassinato de Margot. Pelo menos ela ficou presa até o fim da vida e não pôde mais atormentar ninguém."
+  },
   "sha256:db1d4d4edcf71baccb44e86181fb419c8c2e41f2fc49eaee8b4797b244f63983": {
     "operand": 148963,
     "previous": null,
@@ -1590,6 +2402,34 @@
     "resource": "room72.crm",
     "section": "room72.asc",
     "text": "De perto, você percebe que a digital na capa do folheto pertence a Margot."
+  },
+  "sha256:db6d5d64f773076813cfc912a55a27831b66c671b4b9f3276326c58d05b29835": {
+    "operand": 3901,
+    "previous": null,
+    "resource": "room51.crm",
+    "section": "room51.asc",
+    "text": "Você abre a porta da cocheira."
+  },
+  "sha256:db75e3a3cfbc372c189db5b3c32eb8d88f500bc75791d46e25388b5313500e42": {
+    "operand": 1805,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Graças a essa vigilância, o abastecimento canadense pelas vias navegáveis dos Grandes Lagos seguiu sem interrupções. Isso teve um papel importante no esforço de guerra da Comunidade Britânica e foi decisivo para a vitória dos Aliados."
+  },
+  "sha256:dc33580555361f11b0f215498dfc77f76d44162b45643fef506a95054efea86d": {
+    "operand": 10209,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Cuidar da sua nova fortuna e dos compromissos que vieram com o prestígio social não deixa tempo nem para pensar em estudar mineralogia. Mas você só pegou um atalho para chegar aonde sempre quis... Não foi?"
+  },
+  "sha256:dd07ac51fdda709a795356b220b37816fa272347f11f775a9a0baba1075efa08": {
+    "operand": 2535,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade no sequestro de Evan. Você ajudou a livrá-lo das acusações ligadas à morte de Margot porque tinha ouvido a conversa dele com Nessa no pomar."
   },
   "sha256:dd0ef9eefefc97527ea95e0500e041e12d404982e7b0d3733963fd1d88c775a6": {
     "operand": 7933,
@@ -1612,12 +2452,33 @@
     "section": "ExamineGlassDecanter_mod.asc",
     "text": "Depois de examinar de perto a impressão digital do copo tombado, você conclui que pertence a Evan."
   },
+  "sha256:decba7f08ffbe1b6a146bb913ebb10d4df1c5e2bc763dfd125effac673aebeb8": {
+    "operand": 5965,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Quando você revelou a existência dos diamantes em Crimson, o governo tomou a hospedaria e as terras de Evan, além das terras da família de Nathan Cardinal, para ajudar a custear o crescente esforço de guerra. Uma imensa mina a céu aberto devastou a região."
+  },
+  "sha256:df3afadd5fb08513160b845299c76716b0aafc048fe8187738dcb11042e8619f": {
+    "operand": 8001,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Evan Richards foi sepultado em Crimson ao lado de Margot e dos pais dele, exatamente como queria. Há quem diga que seu espírito não encontrou descanso e ainda hoje vaga pelo cemitério, de luto pela morte suspeita da mulher que amava."
+  },
   "sha256:df47d241037b802b2632e9451e915fef095097a5beff4b823eb80e6a293392c7": {
     "operand": 14416,
     "previous": null,
     "resource": "room29.crm",
     "section": "room29.asc",
     "text": "A-há! Há uma impressão digital marcada pela fuligem no copo do Albert."
+  },
+  "sha256:dfa16e33ec058d8f08c2ce87e14a06615ffad891094fdcc694725503569f7bcb": {
+    "operand": 2487,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Perdeu o direito de advogar e cumpriu cinco anos numa prisão de segurança média. Quando saiu, grato pela sua ajuda para livrá-lo de parte das acusações, dedicou-se ao trabalho comunitário."
   },
   "sha256:dfa194734135bdb572d813218ee6ab52012c769bb8764254b6dfaca8b2e1de00": {
     "operand": 113688,
@@ -1632,6 +2493,13 @@
     "resource": "game28.dta",
     "section": "GlobalScript.asc",
     "text": "A amêndoa confeitada é intrigantemente lisa e impecável. Será que nada consegue riscar essa casca tão resistente?"
+  },
+  "sha256:e0044e36161398004a16316c40d6f5fbb7a45bb24ede678540573cb0ee4914c0": {
+    "operand": 2903,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você gostaria de ter encontrado provas para que as autoridades o acusassem de falsificação e tentativa de fraude. Mas fica contente por ele ter respondido pelos outros crimes."
   },
   "sha256:e0352c16688c912a989733da803163d25bb6743d831f390008dcc18bce5a72d3": {
     "operand": 6647,
@@ -1654,12 +2522,26 @@
     "section": "GlobalScript.asc",
     "text": "Um cadeado bem pesado e resistente. Está aberto. Você revelou uma impressão digital!"
   },
+  "sha256:e24965df4b48616938bc4c0c6986c772cf874ba667cb9011798c461315cea75b": {
+    "operand": 5987,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "A família Cardinal se mudou para mais ao norte e seguiu em frente."
+  },
   "sha256:e29b17d9c40036adff8e8f280bfd9e0d430534b1a5dbde21ffa1d1e041b62d5a": {
     "operand": 2678,
     "previous": null,
     "resource": "room12.crm",
     "section": "room12.asc",
     "text": "Você recolheu a impressão digital da Kimi na caneca dela!"
+  },
+  "sha256:e2a22e192ebb283270a18ddb77f581c02ee9ca7e9f238956189e89cdd658bab4": {
+    "operand": 2697,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade no sequestro de Evan. Perdeu o direito de advogar e cumpriu três anos numa prisão de segurança média."
   },
   "sha256:e4a25b08b7abf59c9f15493e8957239c3e7205f899d9cff7de4438f09fe72c4b": {
     "operand": 10669,
@@ -1710,6 +2592,13 @@
     "section": "Examine_Items_mod.asc",
     "text": "O cadeado está em ótimo estado. Parece ter passado a maior parte do tempo em lugar abrigado, preso ao baú azul, talvez neste mesmo armário."
   },
+  "sha256:e60648239b9418316493da3eaa59948da6fb71c5b50b8020fe48344d35b1033c": {
+    "operand": 8119,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você passa muitas noites em claro. Não bastasse Nessa ter escapado, você não conseguiu provar que ela matou Margot. Gostaria de acreditar que o sr. Richards a perdoaria se soubesse."
+  },
   "sha256:e73b6ad9a0b8c9d0bc0e3b7d6f1ac8b1cf215afec02d81bb8789d10daf8354af": {
     "operand": 14186,
     "previous": null,
@@ -1717,12 +2606,47 @@
     "section": "Examine_Items_mod.asc",
     "text": "Na pedra comum, você vê pequenos cristais vermelhos e outros incolores ainda menores."
   },
+  "sha256:e77be349e79c192dd5a060f5c2871c7b675dfccf6ea8fe538b4a5f5b18954ffc": {
+    "operand": 9043,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você se pergunta se ela tentará se vingar. E passa o resto da vida olhando por cima do ombro."
+  },
   "sha256:e96a1c08f86fece820e1da4e4f8b06f6c1db0388ad46bd117229d755a113c2bc": {
     "operand": 144,
     "previous": null,
     "resource": "room12.crm",
     "section": "room12.asc",
     "text": "Você destaca um pedaço de fita adesiva e o pressiona sobre a impressão digital coberta de pó."
+  },
+  "sha256:e96f1e5cf97f90701fa805c3d0e7c31428ce750569965165975cd3b6a66793cf": {
+    "operand": 3915,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Margot foi sepultada ao lado de Evan e dos pais dele, no cemitério de Crimson, tomado pela vegetação. Jack, Nathan e Kimi foram à cerimônia simples. Você gostaria de ter feito Nessa responder pelo assassinato de Margot. Pelo menos Margot descansa num lugar onde era querida."
+  },
+  "sha256:e992fa39f7cc39d3644aa8485f61a7ac71e4c056dcc79a9b8d2ca69b49ed22fe": {
+    "operand": 2925,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Desiludido com o erro da Justiça, pois nada tivera a ver com a morte de Margot, ele passou o resto da vida entrando e saindo de várias prisões por crimes de colarinho branco."
+  },
+  "sha256:ea95c73e5622fd345ad78e610d678f7e63d6b81fe7daf9b4209b7153e562595d": {
+    "operand": 10143,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "A imprensa disputa entrevistas com você, surgem contratos para livros, e até os grandes nomes da indústria do cinema vêm à sua procura. A fama e a fortuna são suas!"
+  },
+  "sha256:eae8b92c193c877d41620acc2db116cdf49ba108624d24d84a58e5ee3e3366ff": {
+    "operand": 3205,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade no sequestro e no assassinato de Evan. Perdeu o direito de advogar e cumpriu oito anos numa prisão de segurança média. Quando saiu, dedicou-se ao trabalho comunitário."
   },
   "sha256:eb41dd79cf8d9a61ea048bfba9b54deae518a10c9bafcc812953fc712aef89d6": {
     "operand": 1005,
@@ -1738,12 +2662,47 @@
     "section": "room21.asc",
     "text": "As portas de vidro bem transparente da vitrine deixam à vista tudo o que há dentro dela."
   },
+  "sha256:ec3cec0a512c63b7d10ed4679e4e96f6594cb6057d9fd17d82c8bc87ddc8b437": {
+    "operand": 8837,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Foi sepultado a muitos quilômetros dali, numa cova de indigente, numa cidade onde nunca havia posto os pés."
+  },
   "sha256:ec85034067649074e0480a5810e05954fbed4405adfe8dbe5b66bf7abc4ac19e": {
     "operand": 33355,
     "previous": null,
     "resource": "room24.crm",
     "section": "room24.asc",
     "text": "A pepita transparente e incolor tem um formato amorfo estranho. Seu brilho é quase adamantino."
+  },
+  "sha256:ec859e790777f4c6f9d08397c004e8136a35eba8724d42f861a821f5dbbb5349": {
+    "operand": 2649,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Corvus Shaw foi condenado por cumplicidade no sequestro de Evan, além de falsificação e tentativa de fraude. Perdeu o direito de advogar e cumpriu cinco anos numa prisão de segurança média."
+  },
+  "sha256:f0bb0357bbea7070a44a9c791d6b89ad20c06b9b4d07e4decf0677e645f0a7d2": {
+    "operand": 8583,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Evan Richards passou o resto da vida na hospedaria que tanto amava. Nessa foi condenada por sequestro e tentativa de fraude. Passou alguns anos na Penitenciária de Kingston. Incomoda saber que ela não respondeu pelo assassinato de Margot, que provavelmente a teria mantido na prisão pelo resto da vida."
+  },
+  "sha256:f1bfff7c69cc4ff473b3b400b13af4d0d5e5a6c7ed2c1bf6df076afaec29cf41": {
+    "operand": 6289,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Nessa Crabbe foi condenada pelo assassinato de Margot, pela tentativa de assassinato de Evan, por sequestro e por tentativa de fraude."
+  },
+  "sha256:f2201a798a4ee75ed3ee405e7ef2749c10c8e4cfe7ad39207a6117fa718fdf90": {
+    "operand": 1761,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Ficou preso na Penitenciária de Kingston até morrer de infarto, doze anos depois."
   },
   "sha256:f49060d88573b387780e5d5d5c8bdce8604bed77414855e2a3bc0933fe98d454": {
     "operand": 5521,
@@ -1766,6 +2725,13 @@
     "section": "room46.asc",
     "text": "Os riscos na grama são profundos, como se alguém tivesse cravado os calcanhares no chão para resistir a quem os puxava."
   },
+  "sha256:f7121060e21aed87dea1c7f7f197595d97bf8ee82ff6e170d6c9232e8c0870cf": {
+    "operand": 7715,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Evan Richards foi sepultado em Crimson ao lado de Margot e dos pais dele, exatamente como queria. Você acha que ele ficaria feliz em saber que, graças a você, a pessoa que matou Margot foi capturada e respondeu pelo crime."
+  },
   "sha256:f78e991b66e2e493585886e31d6c2c11b4e1cbd2ae056ba43eb5bf6ecf0b5933": {
     "operand": 18625,
     "previous": null,
@@ -1780,11 +2746,46 @@
     "section": "ExamineGlassDecanter_mod.asc",
     "text": "Depois de examinar de perto a impressão digital do copo tombado, você conclui que pertence a Evan"
   },
+  "sha256:f9b878fe2ce749525349a5986807f1a041790cd3c99432977852aa26c7f187f0": {
+    "operand": 5295,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "As acusações contra Nessa eram tão graves, entre elas os assassinatos de Margot e de Evan, que seu rosto apareceu em cartazes de PROCURA-SE por todo o Canadá. Se morreu na mina ou preferiu ficar escondida até o fim da vida, não pôde mais se intrometer nos assuntos do irmão."
+  },
+  "sha256:fa126a7bb313876a20e599305d88253538b3ace66ea59fa79e147ae552fea8a7": {
+    "operand": 4633,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Quando o governo tomou a hospedaria e as terras, Jack foi embora e perdeu o contato com Evan e Nathan. Não tinha para onde ir nem podia mais trabalhar: havia machucado seriamente as costas ao remover os escombros da mina para salvar Evan."
+  },
   "sha256:faf7eb163b69873a3cd80b74f7d60c1317f1ff9a8d41e049b4fbd57aab4f447a": {
     "operand": 5937,
     "previous": null,
     "resource": "game28.dta",
     "section": "Examine_Items_mod.asc",
     "text": "Isso! A marca do polegar de Jack aparece na cavidade do biscoito cru! Mas, do jeito que está, vai ser difícil compará-la com outras impressões digitais."
+  },
+  "sha256:fcb396c456dda877f91192f3327774ce6cf2f69ada95d20dcc2d7404b290d8d3": {
+    "operand": 9763,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você continua trabalhando com afinco como escriturária no Museu Real do Canadá. Um mês depois, vem a notícia: você foi aceita na graduação do Departamento de Geologia e Paleontologia da Universidade de Toronto!"
+  },
+  "sha256:fe154b2977a823f1457cac2db585c4236523e38380bffb09ed55eaf96737bff3": {
+    "operand": 4283,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Kimi Kishiro ficou arrasada com a abertura da mina a céu aberto em Crimson, que destruiu a colônia de corvos-marinhos e devastou o restante da fauna local. Voltou para casa, em Vancouver, e nunca mais viajou para o leste das Montanhas Rochosas."
+  },
+  "sha256:ff587d73f6e5a7af0b39eff8646495b28e19dbcde18ca096190cc84b2f42835a": {
+    "operand": 6869,
+    "previous": null,
+    "resource": "game28.dta",
+    "section": "FirstLookPortrait_mod.asc",
+    "text": "Você não se conforma que ela tenha ficado impune por pelo menos um assassinato. Volta e meia você se pega olhando por cima do ombro. Nos seus pesadelos, ainda vê aquele rosto vingativo à luz do fogo."
   }
 }
