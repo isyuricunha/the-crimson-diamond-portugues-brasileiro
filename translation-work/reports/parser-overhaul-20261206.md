@@ -43,3 +43,15 @@ Para reproduzir este delta, use uma cópia do checkout imediatamente anterior a 
 ### Nomes dos autosaves
 
 Os nomes observados nas listas misturam prefixos de controle, um rótulo de capítulo e um contador gerado. O módulo de autosave consulta o prefixo `!:` nos itens brutos e passa a descrição montada a `SaveGameSlot`. A engine pode traduzir uma chave completa apenas ao desenhar um `ListBox` traduzível, sem editar o item ou o slot. As listas nativas de salvar e restaurar estão marcadas como não traduzíveis. Mesmo com a flag de exibição ativa, a API procura a descrição inteira: não traduz só o trecho do rótulo e não cobre os contadores por padrão. Não substituí o prefixo, a descrição persistida, a ordenação ou o texto dos nomes de saves existentes. A localização desses rótulos continua pendente de uma solução que cubra os nomes gerados e seja verificada com saves isolados.
+
+## Contrastes observados no capítulo 2
+
+A campanha na v1.0.12 confirmou duas chaves ainda em inglês: a saída da cozinha e a descrição da prateleira do galpão do jardim enquanto a pazinha ainda está pendurada. As duas falas chegam a `Display` como argumento de texto de `MyLateDisplay`, não como valor inserido depois de traduzir um formato. A variante da mesma prateleira depois de retirar a pazinha já estava em português e continua inalterada. A lupa do prato e a da amostra do rio também apareciam em inglês na v1.0.12; suas chaves já foram incluídas no marco anterior de molduras de exame e estão presentes no TRA atual, sem nova alteração.
+
+| Cena da campanha | Comando testado | Correção no candidato |
+| --- | --- | --- |
+| Escada externa do galpão de barcos | `abrir porta lateral` era recusado; `open side door` abria a porta | A frase e as variantes de artigo e imperativo chegam ao comando original apenas na sala 49. |
+| Caixa de pesca dentro do galpão de barcos | `abrir caixa` era recusado; `open box` abriu a caixa | Apenas na sala 49, a frase usa `open tacklebox`, alternativa da mesma condição nativa que `open box`, sem abrir a caixa de papel pega-moscas. |
+| Tronco podre no píer leste | `examinar tronco` era recusado; `examine log` permitiu encontrar o apito | A frase e as variantes com artigo ou “podre” chegam ao comando original apenas na sala 45. |
+
+A normalização compara a frase inteira e consulta somente a propriedade nativa `player.Room`, depois de um acerto. Fora da sala prevista, e nos comandos em inglês, o texto entregue ao parser permanece original. Não foram adicionadas palavras genéricas como `caixa`, `lateral` ou `tronco` ao dicionário global, nem foi alterado o fluxo de estados original. Os comandos na candidata foram verificados estruturalmente; a campanha capturou o defeito e o contraste em v1.0.12, sem reteste desta candidata em jogo.

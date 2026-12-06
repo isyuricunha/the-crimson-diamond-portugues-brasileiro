@@ -296,6 +296,13 @@
     "section": "Examine_Items_mod.asc",
     "text": "Os sulcos da impressão do polegar de Jack continuam visíveis na cera quente e derretida."
   },
+  "sha256:0f475857dc55551346e6ff6fdf565cf93f7e7ea7fb898df0d706f2bd7a16adab": {
+    "operand": 22017,
+    "previous": null,
+    "resource": "room11.crm",
+    "section": "room11.asc",
+    "text": "Você abre a porta de saída da cozinha."
+  },
   "sha256:0f8d6ba8dca1389cfb244f7cce9703caef193a8d0b66345f26f9c989583558e6": {
     "operand": 12641,
     "previous": null,
@@ -1016,6 +1023,13 @@
     "resource": "room74.crm",
     "section": "room74.asc",
     "text": "Você encontra... as SUAS impressões digitais na alça verde do detonador!"
+  },
+  "sha256:aae5b93e66fa931a00fc7dafb3638a2ac47d8e1a18bf10c26f4ab83156aa5b2b": {
+    "operand": 10677,
+    "previous": null,
+    "resource": "room39.crm",
+    "section": "room39.asc",
+    "text": "As prateleiras guardam vários artigos de jardinagem: fertilizante, pesticidas, herbicidas, sementes, vasos, um borrifador, um regador e uma lanterna. Nada parece muito útil, exceto a pazinha pendurada num prego."
   },
   "sha256:ab04ca4940e6cdb024d49fda27b524e3a39f0bbbfc6912baf64acd25a3052b85": {
     "operand": 145077,

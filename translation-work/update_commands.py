@@ -6,7 +6,9 @@ import re
 from struct import pack_into
 from bsdiff4 import patch
 from crimson_ags import archive, script
-from command_normalization import script_edits,apply_script_edits,SITE,ORIGINAL,COMPARE,command_rules
+from command_normalization import (
+    COMPARE, ORIGINAL, SITE, apply_script_edits, command_rules, prior_command_rules, script_edits,
+)
 from update_graphics import locate,extend_patch
 
 def global_script(data):
@@ -31,13 +33,7 @@ def prepare_script_update(stock, current, rules):
     if prior_script == stock_script:
         return ([(prior_start+a, prior_start+b, chunk) for a,b,chunk in new_edits],
                 prior_start, before, expected)
-    literals = [prior.strings[k] for k in sorted(prior.strings) if k >= len(before.code)]
-    if not literals or len(literals) % 2:
-        raise ValueError("unrecognized existing parser normalization")
-    previous_rules = dict(zip(literals[::2], literals[1::2]))
-    if 2 * len(previous_rules) != len(literals):
-        raise ValueError("duplicate existing exact commands")
-    prev_edits, _, _ = script_edits(stock_script, 0, previous_rules)
+    prev_edits, _, _ = script_edits(stock_script, 0, prior_command_rules(before, prior))
     if apply_script_edits(stock_script, prev_edits) != prior_script:
         raise ValueError("existing parser normalization cannot be reproduced from verified source")
     old_spans = sorted(prev_edits, key=lambda edit: edit[:2])

@@ -9,6 +9,9 @@ from crimson_ags import script
 SITE = 231426
 ORIGINAL = (34,3,39,1,6,3,89,33,3,35,1)
 COMPARE = "String::CompareTo^2"
+PLAYER = "player"
+GET_ROOM = "Character::get_Room"
+ROOM_LITERAL = 24
 
 
 def command_rules():
@@ -109,10 +112,54 @@ def command_rules():
     for hand in ("mão", "mao"):
         for connection in ("ao", "no"):
             rules[f"trancar nessa {connection} carrinho de {hand}"] = "padlock Nessa to wheelbarrow"
+    # Bare "box" and "side door" can resolve to other objects elsewhere.
+    # Use the same native fishing-box branch as OPEN BOX, but spell out the
+    # target to avoid a collision with the flypaper box in the inventory.
+    for verb in ("abrir", "abra"):
+        for noun in ("porta lateral", "a porta lateral"):
+            rules[f"{verb} {noun}"] = (49, "open side door")
+        for noun in ("caixa", "a caixa"):
+            rules[f"{verb} {noun}"] = (49, "open tacklebox")
+    for verb in ("examinar", "examine"):
+        for noun in ("tronco", "o tronco", "tronco podre", "o tronco podre"):
+            rules[f"{verb} {noun}"] = (45, "examine log")
     return rules
 
 
-def trampoline(base, compare_import, string_offset, rules):
+def room_guard(player_import, room_getter, room):
+    """Leave AX equal to 1 only in the intended room; preserve other registers."""
+    return (29, 2, 29, 6, 29, 4,       # save MAR, OP and BX
+            6, 2, player_import, 48, 3,
+            28, 15,                  # null player: jump to register restoration
+            45, 3, 39, 0, 6, 3, room_getter, 33, 3,
+            6, 4, room, 15, 3, 4,
+            30, 4, 30, 6, 30, 2)
+
+
+def prior_command_rules(stock, current):
+    """Recover prior room scopes before demanding a byte-identical replay."""
+    positions = sorted(p for p in current.strings if p >= len(stock.code))
+    if not positions or len(positions) % 2:
+        raise ValueError("unrecognized existing parser normalization")
+    player_import, room_getter = (stock.imports.index(n) for n in (PLAYER, GET_ROOM))
+    probe = room_guard(player_import, room_getter, 1)
+    result = {}
+    for source_pos, dest_pos in zip(positions[::2], positions[1::2]):
+        start = dest_pos - len(probe) - 6
+        source, dest = current.strings[source_pos], current.strings[dest_pos]
+        part = current.code[start:dest_pos - 6]
+        if start >= len(stock.code) and len(part) == len(probe):
+            room = part[ROOM_LITERAL]
+            if (part == room_guard(player_import, room_getter, room)
+                    and current.code[dest_pos - 6] == 28):
+                dest = (room, dest)
+        if source in result:
+            raise ValueError("duplicate existing exact commands")
+        result[source] = dest
+    return result
+
+
+def trampoline(base, compare_import, string_offset, rules, scoped_imports=None):
     code, blob, fixes = [], bytearray(), []
     exits = []
     def literal(value):
@@ -127,13 +174,24 @@ def trampoline(base, compare_import, string_offset, rules):
         code.extend((34,3,30,3,29,3,45,3,39,2))
         fixes.append((base+len(code)+2,4))
         code.extend((6,3,compare_import,33,3,35,2))
-        branch = len(code)
-        code.extend((70,0,30,3))
+        misses = [len(code)]
+        code.extend((70, 0))
+        if isinstance(dest, tuple):
+            room, dest = dest
+            if scoped_imports is None or type(room) is not int or not 0 <= room <= 999:
+                raise ValueError("invalid scoped command")
+            fixup_start = base + len(code)
+            fixes.extend(((fixup_start + 8, 4), (fixup_start + 19, 4)))
+            code.extend(room_guard(*scoped_imports, room))
+            misses.append(len(code))
+            code.extend((28, 0))
+        code.extend((30, 3))
         literal(dest)
         code.extend((64,3))
         exits.append(len(code))
         code.extend((31,0))
-        code[branch+1] = len(code)-branch-2
+        for branch in misses:
+            code[branch + 1] = len(code) - branch - 2
         code.extend((30,3))
     tail = len(code)
     for p in exits:
@@ -166,7 +224,12 @@ def script_edits(data, start, rules=None):
     import_end=imports_pos+4
     for _ in range(nimports):
         import_end=data.index(b"\0",import_end)+1
-    code,blob,fixes=trampoline(c,nimports,s,command_rules() if rules is None else rules)
+    if rules is None:
+        rules = command_rules()
+    scoped_imports = None
+    if any(isinstance(dest, tuple) for dest in rules.values()):
+        scoped_imports = tuple(old.imports.index(n) for n in (PLAYER, GET_ROOM))
+    code,blob,fixes=trampoline(c,nimports,s,rules,scoped_imports)
     edits=[
         (start+12,start+20,pack("<II",c+len(code),s+len(blob))),
         (code_start+SITE*4,code_start+(SITE+2)*4,pack("<ii",31,c-SITE-2)),

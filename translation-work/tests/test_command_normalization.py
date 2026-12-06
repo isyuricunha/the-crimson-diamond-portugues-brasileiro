@@ -2,9 +2,12 @@
 from pathlib import Path
 import sys
 import unittest
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from command_normalization import command_rules, trampoline, ORIGINAL, SITE
+from command_normalization import (
+    GET_ROOM, ORIGINAL, PLAYER, SITE, command_rules, prior_command_rules, trampoline,
+)
 from crimson_ags import ARG_COUNTS
 
 
@@ -42,54 +45,100 @@ class CommandNormalizationTests(unittest.TestCase):
         self.assertNotIn("abrir a porta", rules)
         self.assertNotIn("open west door", rules)
 
+    def test_field_rules_are_room_scoped(self):
+        rules = command_rules()
+        self.assertEqual(rules["abrir porta lateral"], (49, "open side door"))
+        self.assertEqual(rules["abrir caixa"], (49, "open tacklebox"))
+        self.assertEqual(rules["examinar tronco"], (45, "examine log"))
+        for bare in ("caixa", "tronco", "lateral", "open box", "examine log", "open side door"):
+            self.assertNotIn(bare, rules)
+
+    def test_recover_old_and_new_rules_for_binary_maintenance(self):
+        stock = SimpleNamespace(code=(0,) * 100,
+                                imports=[PLAYER, GET_ROOM])
+        current_rules = {"abrir porta oeste": "open west door",
+                         "abrir caixa": (49, "open tacklebox"),
+                         "examinar tronco": (45, "examine log")}
+        for rules in ({"abrir porta oeste": "open west door"}, current_rules):
+            with self.subTest(rules=rules):
+                tail, blob, fixes = trampoline(len(stock.code), 2, 200, rules, (0, 1))
+                code = stock.code + tail
+                literals = {}
+                for position, kind in fixes:
+                    if kind == 3:
+                        start = code[position] - 200
+                        literals[position] = blob[start:blob.index(b"\0", start)].decode("cp1252")
+                current = SimpleNamespace(strings=literals, code=code)
+                self.assertEqual(prior_command_rules(stock, current), rules)
+
     def test_emitted_control_flow_and_arguments(self):
         rules = command_rules()
         base, imports, string_start = 300000, 5000, 1000000
-        code, blob, fixups = trampoline(base, imports, string_start, rules)
+        player_id, room_fn = 995, 812
+        code, blob, fixups = trampoline(base, imports, string_start, rules, (player_id, room_fn))
         fixups = dict(fixups)
         # Independent lightweight interpreter of this bounded instruction subset;
         # actual AGS execution is verified separately in gameplay.
-        def run(command):
-            ax, stack, args, obj, argc, pc = command, [], [], None, 0, 0
-            parsed = []
+        def run(command, room=12):
+            initial = {2: "original MAR", 4: "original BX", 6: "original OP"}
+            regs = {**initial, 3: command}
+            player = object() if room is not None else None
+            stack, args, argc, pc = [], [], 0, 0
+            parsed, reads = [], []
             for _ in range(len(code)):
                 op = code[pc]
                 n = ARG_COUNTS[op]
                 operands = code[pc+1:pc+1+n]
                 nxt = pc+n+1
                 if op == 6:
-                    self.assertEqual(operands[0],3)
-                    ax = operands[1]
-                    if fixups.get(base+pc+2)==3:
-                        start = ax-string_start
-                        ax=blob[start:blob.index(b"\0",start)].decode("cp1252")
-                elif op==29:
-                    stack.append(ax)
-                elif op==30:
-                    ax=stack.pop()
-                elif op==34:
-                    args.append(ax)
+                    reg, value = operands
+                    if fixups.get(base+pc+2) == 3:
+                        start = value - string_start
+                        value = blob[start:blob.index(b"\0", start)].decode("cp1252")
+                    regs[reg] = value
+                elif op == 15:
+                    dst, src = operands
+                    regs[dst] = int(regs[dst] == regs[src])
+                elif op == 29:
+                    stack.append(regs[operands[0]])
+                elif op == 30:
+                    regs[operands[0]] = stack.pop()
+                elif op == 34:
+                    args.append(regs[operands[0]])
                 elif op==35:
                     del args[-operands[0]:]
-                elif op==45:
-                    obj=ax
-                elif op==39:
-                    argc=operands[0]
-                elif op==33:
-                    self.assertEqual(len(args),argc)
-                    if ax==imports:
-                        self.assertEqual(args[0],0)
-                        ax=int(obj.casefold()!=args[1].casefold())
-                    elif ax==89:
+                elif op == 45:
+                    regs[6] = regs[operands[0]]
+                elif op == 48:
+                    self.assertEqual(regs[2], player_id)
+                    regs[operands[0]] = player
+                elif op == 39:
+                    argc = operands[0]
+                elif op == 33:
+                    self.assertEqual(fixups[base+pc-1], 4)
+                    self.assertEqual(len(args), argc)
+                    external = regs[operands[0]]
+                    if external == imports:
+                        self.assertEqual(args[0], 0)
+                        regs[3] = int(regs[6].casefold() != args[1].casefold())
+                    elif external == room_fn:
+                        self.assertIsNotNone(player)
+                        self.assertIs(regs[6], player)
+                        reads.append(room)
+                        regs[3] = room
+                    elif external == 89:
                         parsed.append(args[0])
-                        ax=0
+                        regs[3] = 0
                     else:
-                        self.fail(f"Unexpected call: {ax}")
-                    obj=None
-                elif op==64:
-                    self.assertIsInstance(ax,str)
-                elif op==70:
-                    if ax: nxt+=operands[0]
+                        self.fail(f"Unexpected call: {external}")
+                elif op == 64:
+                    self.assertIsInstance(regs[operands[0]], str)
+                elif op == 70:
+                    if regs[3]:
+                        nxt += operands[0]
+                elif op == 28:
+                    if not regs[3]:
+                        nxt += operands[0]
                 elif op==31:
                     nxt+=operands[0]
                 else:
@@ -97,20 +146,32 @@ class CommandNormalizationTests(unittest.TestCase):
                 if nxt==SITE+len(ORIGINAL)-base:
                     self.assertEqual(stack,[])
                     self.assertEqual(args,[])
-                    self.assertEqual(len(parsed),1)
+                    self.assertEqual(len(parsed), 1)
+                    self.assertEqual(regs[2], initial[2])
+                    self.assertEqual(regs[4], initial[4])
+                    self.assertLessEqual(len(reads), 1)
                     return parsed[0]
                 self.assertTrue(0<=nxt<len(code))
                 pc=nxt
             self.fail("Trampoline did not return")
-        for source,target in rules.items():
+        for source, target in rules.items():
             with self.subTest(source=source):
-                self.assertEqual(run(source),target)
-                self.assertEqual(run(source.upper()),target)
-                self.assertEqual(run(source.capitalize()),target)
+                if isinstance(target, tuple):
+                    room, native = target
+                    self.assertEqual(run(source, room), native)
+                    self.assertEqual(run(source.upper(), room), native)
+                    self.assertEqual(run(source, 11), source)
+                    self.assertEqual(run(source, None), source)
+                else:
+                    self.assertEqual(run(source), target)
+                    self.assertEqual(run(source.upper()), target)
+                    self.assertEqual(run(source.capitalize()), target)
         for original in ("open west door","abrir a porta","ver tamanhos",
                          "olhar dentro da gaveta","abrir porta oeste agora",
                          "perguntar sobre abrir porta oeste","ir para o quarto","perguntar sobre diamante",
-                         "não","no","copo da Margot","testamento falso","palavra desconhecida"):
+                         "não","no","copo da Margot","testamento falso","palavra desconhecida",
+                         "OPEN SIDE DOOR", "open box", "open icebox", "open box of flypaper",
+                         "EXAMINE LOG", "abrir caixa agora", "abrir a caixa de pesca"):
             self.assertEqual(run(original),original)
 
 
