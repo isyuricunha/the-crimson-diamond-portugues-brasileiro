@@ -58,6 +58,26 @@ class CommandNormalizationTests(unittest.TestCase):
                      "ask nessa for fingerprint"):
             self.assertNotIn(bare, rules)
 
+    def test_chapters_four_and_five_require_the_original_scene(self):
+        rules = command_rules()
+        cases = {
+            "descer escada": (51, "climb down ladder"),
+            "desça pela escada": (51, "climb down ladder"),
+            "desca a escada": (51, "climb down ladder"),
+            "examinar liquido": (45, "examine liquid"),
+            "examine o líquido": (45, "examine liquid"),
+            "pegar botao": (42, "take button"),
+            "pegue o botão": (42, "take button"),
+            "examinar parede": (42, "examine wall"),
+            "examine a parede": (42, "examine wall"),
+        }
+        for source, native in cases.items():
+            self.assertEqual(rules[source], native)
+        for ambiguous in ("descer", "líquido", "botão", "parede", "examinar botão",
+                          "pegar o botão do painel", "cheirar simbolo",
+                          "climb up ladder"):
+            self.assertNotIn(ambiguous, rules)
+
     def test_recover_old_and_new_rules_for_binary_maintenance(self):
         stock = SimpleNamespace(code=(0,) * 100,
                                 imports=[PLAYER, GET_ROOM])
@@ -165,7 +185,9 @@ class CommandNormalizationTests(unittest.TestCase):
                     room, native = target
                     self.assertEqual(run(source, room), native)
                     self.assertEqual(run(source.upper(), room), native)
-                    self.assertEqual(run(source, 11), source)
+                    for another_room in (11, 42, 45, 51):
+                        if another_room != room:
+                            self.assertEqual(run(source, another_room), source)
                     self.assertEqual(run(source, None), source)
                 else:
                     self.assertEqual(run(source), target)
@@ -180,6 +202,9 @@ class CommandNormalizationTests(unittest.TestCase):
                          "ask for fingerprint", "ask Nessa for fingerprint", "pedir digital a Albert",
                          "perguntar sobre digitais", "pedir ajuda", "pedir digital a nessa agora"):
             self.assertEqual(run(original),original)
+        for room, original in ((51, "climb down ladder"), (51, "climb up ladder"),
+                               (45, "examine liquid"), (42, "take button"), (42, "examine wall")):
+            self.assertEqual(run(original, room), original)
 
 
 if __name__=="__main__":

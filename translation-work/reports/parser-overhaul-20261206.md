@@ -84,3 +84,16 @@ As oito âncoras abaixo continuam sem tradução. Contêm instruções ou estado
 | `9d785edd936f761be3c59a4c6e695f1b275f13527e27c4574af3b1145c4a59e4` | `room74.crm#room74.asc:1078:ShowInvCloseup:1` |
 | `b0b674a4dd210d6facb93efda00eff7f7cb3d993d76e909bedd019e813a764e7` | `room74.crm#room74.asc:913:ShowInvCloseup:1` |
 | `b6cf4b97c0ece72a5a5f9f4b6c03ffd78da9a37d95fd91c3ffd38f7d78165d19` | `game28.dta#Look_Items_mod.asc:2244:ShowInvCloseup:1` |
+
+## Comandos dos capítulos 4 e 5
+
+A campanha na v1.0.12 comparou o comando recusado em português com o aceito em inglês. A candidata traduz a frase inteira apenas no cenário demonstrado. O restante do comando continua sujeito ao parser original, inclusive posição, visibilidade, presença do objeto e progresso.
+
+| Cena | Português observado | Controle original | Âncora do parser |
+| --- | --- | --- | --- |
+| Sótão da cocheira | `descer escada` | `climb down ladder` | `room51.asc#22599` |
+| Píer leste, perto da marca de líquido | `examinar liquido` | `examine liquid` | `room45.asc#9066` |
+| Exterior do defumadouro, botão de metal | `pegar botao` | `take button` | `room42.asc#44204` |
+| Interior do defumadouro, símbolo da parede | `examinar parede` | `examine wall` | `room42.asc#19704` |
+
+Foram acrescentadas 29 formas exatas, incluindo artigo, imperativo e acentuação quando aplicáveis, sem criar palavras genéricas no dicionário. As duas ações do defumadouro compartilham uma sala nativa, mas os guardas originais continuam selecionando a reação apropriada para interior e exterior. A descrição portuguesa do símbolo já existe no TRA anterior; nenhuma chave de texto foi acrescentada neste marco. A prova em jogo se refere à v1.0.12; a normalização candidata foi verificada estruturalmente. As oito chaves ausentes mantidas no inventário continuam bloqueando release.

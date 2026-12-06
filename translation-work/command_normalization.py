@@ -130,6 +130,19 @@ def command_rules():
             rules[f"{verb} digital {connector} nessa"] = (17, "ask Nessa for fingerprint")
         for noun in ("a digital", "impressão digital", "impressao digital"):
             rules[f"pedir {noun} {connector} nessa"] = (17, "ask Nessa for fingerprint")
+    # Keep the loft direction and the three evidence interactions local.
+    # The original room handlers still decide whether each action can proceed.
+    for verb in ("descer", "desça", "desca"):
+        for noun in ("escada", "a escada", "pela escada"):
+            rules[f"{verb} {noun}"] = (51, "climb down ladder")
+    for verb in ("examinar", "examine"):
+        for noun in ("líquido", "liquido", "o líquido", "o liquido"):
+            rules[f"{verb} {noun}"] = (45, "examine liquid")
+        for noun in ("parede", "a parede"):
+            rules[f"{verb} {noun}"] = (42, "examine wall")
+    for verb in ("pegar", "pegue"):
+        for noun in ("botão", "botao", "o botão", "o botao"):
+            rules[f"{verb} {noun}"] = (42, "take button")
     return rules
 
 
