@@ -28,13 +28,26 @@
     ],
     "adhesive plaster": [
       "esparadrapo",
-      "curativo adesivo"
+      "curativo adesivo",
+      "fita adesiva de zinco",
+      "esparadrapos",
+      "curativos adesivos"
     ],
     "almonds": [
       "amêndoa",
       "amendoa",
       "amêndoas",
-      "amendoas"
+      "amendoas",
+      "pedaço de amêndoa",
+      "pedaco de amendoa",
+      "pedaços de amêndoa",
+      "pedacos de amendoa",
+      "fragmento de amêndoa",
+      "fragmento de amendoa",
+      "fragmentos de amêndoa",
+      "fragmentos de amendoa",
+      "alergia a amêndoas",
+      "alergia a amendoas"
     ],
     "ampoule": [
       "ampola"
@@ -89,6 +102,25 @@
       "casinha de passaros",
       "casinha de pássaros"
     ],
+    "birding": [
+      "observação de aves",
+      "observacao de aves",
+      "observar aves",
+      "observar pássaros",
+      "observar passaros",
+      "observação de pássaros",
+      "observacao de passaros"
+    ],
+    "blasting cap": [
+      "espoleta",
+      "espoletas"
+    ],
+    "blow": [
+      "soprar",
+      "sopre",
+      "assoprar",
+      "assopre"
+    ],
     "blue": [
       "azul"
     ],
@@ -101,6 +133,11 @@
       "galpao de barcos",
       "galpão de barcos"
     ],
+    "body": [
+      "corpo",
+      "cadáver",
+      "cadaver"
+    ],
     "boot": [
       "bota",
       "botas"
@@ -112,13 +149,28 @@
     "boudoir": [
       "toucador"
     ],
+    "boulder": [
+      "rocha glacial",
+      "rocha errática",
+      "rocha erratica",
+      "bloco errático",
+      "bloco erratico"
+    ],
     "bowl": [
       "tigela",
       "cumbuca"
     ],
+    "bridge": [
+      "ponte",
+      "pontes",
+      "sabotagem da ponte",
+      "sabotagem na ponte"
+    ],
     "brochure": [
       "folheto",
-      "panfleto"
+      "panfleto",
+      "folheto da hospedaria",
+      "panfleto da hospedaria"
     ],
     "brooch": [
       "broche",
@@ -131,6 +183,14 @@
     ],
     "bucket": [
       "balde"
+    ],
+    "button": [
+      "botão de metal",
+      "botao de metal",
+      "botão metálico",
+      "botao metalico",
+      "botão do corvus",
+      "botao do corvus"
     ],
     "candles": [
       "vela",
@@ -156,12 +216,20 @@
     ],
     "cliff": [
       "penhasco",
-      "escarpa"
+      "escarpa",
+      "parede do penhasco",
+      "face do penhasco"
     ],
     "closet": [
       "closet",
       "vestiário",
       "vestiario"
+    ],
+    "clothes": [
+      "roupa",
+      "roupas",
+      "vestimenta",
+      "vestimentas"
     ],
     "compact": [
       "pó",
@@ -181,7 +249,31 @@
       "biscoito",
       "biscoitos",
       "bolacha",
-      "bolachas"
+      "bolachas",
+      "massa de biscoito",
+      "massa de bolacha"
+    ],
+    "cormorants": [
+      "corvo-marinho",
+      "corvos-marinhos",
+      "corvo marinho",
+      "corvos marinhos",
+      "cormorão",
+      "cormorao",
+      "cormorões",
+      "cormoroes",
+      "biguá",
+      "bigua",
+      "biguás",
+      "biguas",
+      "biguá-de-orelhas",
+      "bigua-de-orelhas",
+      "biguás-de-orelhas",
+      "biguas-de-orelhas",
+      "biguá de orelhas",
+      "bigua de orelhas",
+      "biguás de orelhas",
+      "biguas de orelhas"
     ],
     "counter": [
       "balcao",
@@ -218,8 +310,23 @@
       "almofada",
       "almofadas"
     ],
+    "cylinder": [
+      "cilindro",
+      "cilindros",
+      "cilindro vermelho",
+      "cilindros vermelhos"
+    ],
     "decanter": [
-      "garrafa de cristal"
+      "garrafa de cristal",
+      "decanter de cristal",
+      "decantador",
+      "decantadores",
+      "caco da garrafa de cristal",
+      "cacos da garrafa de cristal",
+      "caco da garrafa",
+      "cacos da garrafa",
+      "cacos de cristal",
+      "caco de cristal"
     ],
     "desk": [
       "escrivaninha"
@@ -252,9 +359,25 @@
     "east": [
       "leste"
     ],
+    "enemies": [
+      "inimigo",
+      "inimiga",
+      "inimigos",
+      "inimigas"
+    ],
     "exit": [
       "sair",
       "saia"
+    ],
+    "fibre": [
+      "fibra",
+      "fibras",
+      "fibra de corda",
+      "fibras de corda",
+      "fibra da corda",
+      "fibras da corda",
+      "fiapo de corda",
+      "fiapos de corda"
     ],
     "field kit": [
       "kit de campo"
@@ -267,7 +390,27 @@
       "digital",
       "impressão digital",
       "impressão",
-      "impressões digitais"
+      "impressões digitais",
+      "revelar digital",
+      "revelar digitais",
+      "revelar a digital",
+      "revelar as digitais",
+      "revelar impressão digital",
+      "revelar impressao digital",
+      "revelar impressões digitais",
+      "revelar impressoes digitais",
+      "passar pó",
+      "passar po",
+      "passar pó no",
+      "passar po no",
+      "passar pó na",
+      "passar po na",
+      "aplicar pó",
+      "aplicar po",
+      "aplicar pó no",
+      "aplicar po no",
+      "aplicar pó na",
+      "aplicar po na"
     ],
     "fireplace": [
       "lareira"
@@ -280,6 +423,33 @@
       "papel mata-moscas",
       "papel pega-moscas",
       "papel para moscas"
+    ],
+    "flypaper box": [
+      "caixa de papel mata-moscas",
+      "caixa de papel mata moscas",
+      "caixa de papel pega-moscas",
+      "caixa de papel pega moscas",
+      "caixas de papel mata-moscas",
+      "caixas de papel mata moscas",
+      "caixa de papel para moscas",
+      "caixa mata-moscas",
+      "caixa mata moscas"
+    ],
+    "fraud": [
+      "fraude",
+      "fraudes"
+    ],
+    "friends": [
+      "amigo",
+      "amiga",
+      "amigos",
+      "amigas",
+      "aliado",
+      "aliados"
+    ],
+    "garlic": [
+      "alho",
+      "dente de alho"
     ],
     "garnet": [
       "granada"
@@ -295,7 +465,10 @@
     ],
     "glasses": [
       "copo",
-      "copos"
+      "copos",
+      "copo da margot",
+      "copo de margot",
+      "copo de beber"
     ],
     "go": [
       "ir",
@@ -311,7 +484,12 @@
     "hair": [
       "cabelo",
       "cabelos",
-      "fio de cabelo"
+      "fio de cabelo",
+      "fios de cabelo",
+      "cabelo da nessa",
+      "cabelo da margot",
+      "fio de cabelo da nessa",
+      "fio de cabelo da margot"
     ],
     "hammer": [
       "martelo"
@@ -339,7 +517,9 @@
     ],
     "icebox": [
       "geladeira",
-      "refrigerador"
+      "refrigerador",
+      "caixa de gelo",
+      "geleira de gelo"
     ],
     "in": [
       "dentro",
@@ -356,10 +536,21 @@
       "inventario",
       "inventário"
     ],
+    "jam": [
+      "geleia",
+      "geleias",
+      "geléia",
+      "geléias",
+      "geleia de framboesa"
+    ],
     "jar": [
       "frasco",
       "pote",
-      "vidro de conserva"
+      "vidro de conserva",
+      "pote de geleia",
+      "frasco de geleia",
+      "pote da nessa",
+      "frasco da nessa"
     ],
     "jewelry box": [
       "caixa de joias",
@@ -371,6 +562,10 @@
     ],
     "key": [
       "chave"
+    ],
+    "kit": [
+      "estojo de margot",
+      "estojo da margot"
     ],
     "kitchen": [
       "cozinha"
@@ -422,6 +617,12 @@
       "alojamento",
       "pousada"
     ],
+    "log": [
+      "tronco caído",
+      "tronco caido",
+      "tronco de árvore",
+      "tronco de arvore"
+    ],
     "look in": [
       "olhar dentro",
       "olhar dentro de",
@@ -451,6 +652,14 @@
     "loupe": [
       "lupa"
     ],
+    "luggage": [
+      "bagagem",
+      "bagagens",
+      "mala",
+      "malas",
+      "furto da bagagem",
+      "roubo da bagagem"
+    ],
     "man": [
       "homem",
       "homens"
@@ -462,9 +671,16 @@
       "espelho",
       "espelhos"
     ],
+    "mouth": [
+      "boca"
+    ],
     "mug": [
       "caneca",
       "canecas"
+    ],
+    "nails": [
+      "unha",
+      "unhas"
     ],
     "newspaper": [
       "jornal"
@@ -501,6 +717,10 @@
       "papéis",
       "papeis"
     ],
+    "passage": [
+      "passagem",
+      "passagens"
+    ],
     "path": [
       "caminho",
       "trilha"
@@ -525,6 +745,18 @@
       "louça",
       "louca"
     ],
+    "plunger": [
+      "detonador",
+      "detonadores",
+      "êmbolo",
+      "embolo"
+    ],
+    "pocket": [
+      "caçapa",
+      "cacapa",
+      "caçapas",
+      "cacapas"
+    ],
     "poison": [
       "veneno",
       "arsênico",
@@ -537,6 +769,18 @@
     "report": [
       "relatório",
       "relatorio"
+    ],
+    "reports": [
+      "relatórios",
+      "relatorios",
+      "relatório falso",
+      "relatorio falso",
+      "relatórios falsos",
+      "relatorios falsos",
+      "relatório de campo",
+      "relatorio de campo",
+      "relatórios de campo",
+      "relatorios de campo"
     ],
     "review": [
       "revisar",
@@ -551,6 +795,11 @@
     ],
     "river": [
       "rio"
+    ],
+    "riverbank": [
+      "margens do rio",
+      "beira do rio",
+      "beiras do rio"
     ],
     "robe": [
       "roupão",
@@ -569,6 +818,10 @@
       "corda",
       "cordão",
       "cordao"
+    ],
+    "rubble": [
+      "entulho",
+      "escombros"
     ],
     "salt": [
       "sal",
@@ -606,7 +859,17 @@
       "pegada",
       "pegadas",
       "marca de sapato",
-      "marcas de sapato"
+      "marcas de sapato",
+      "marca de calçado",
+      "marca de calcado",
+      "marcas de calçado",
+      "marcas de calcado",
+      "marca do sapato",
+      "marcas dos sapatos",
+      "pegada da nessa",
+      "pegadas da nessa",
+      "pegada do corvus",
+      "pegadas do corvus"
     ],
     "sideboard": [
       "aparador",
@@ -618,6 +881,33 @@
     "size": [
       "tamanho",
       "tamanhos"
+    ],
+    "skin": [
+      "pele"
+    ],
+    "skip": [
+      "próxima pergunta",
+      "proxima pergunta",
+      "pular a pergunta",
+      "pular pergunta",
+      "próxima",
+      "proxima"
+    ],
+    "sleep": [
+      "dormir",
+      "ir dormir",
+      "pegar no sono"
+    ],
+    "smell": [
+      "cheirar",
+      "cheire",
+      "sentir cheiro"
+    ],
+    "smokehouse": [
+      "defumadouro",
+      "defumadouros",
+      "casa de defumação",
+      "casa de defumacao"
     ],
     "soap": [
       "sabonete",
@@ -652,7 +942,24 @@
     "streak plate": [
       "placa de traço",
       "placa de traco",
-      "placa de risco"
+      "placa de risco",
+      "placas de risco"
+    ],
+    "symbol": [
+      "símbolo",
+      "simbolo",
+      "símbolos",
+      "simbolos",
+      "círculo concêntrico",
+      "circulo concentrico",
+      "círculos concêntricos",
+      "circulos concentricos",
+      "símbolo de hallongrotta",
+      "simbolo de hallongrotta",
+      "símbolo hallongrotta",
+      "simbolo hallongrotta",
+      "símbolo de geleia",
+      "simbolo de geleia"
     ],
     "table": [
       "mesa",
@@ -676,9 +983,19 @@
     "tape": [
       "fita"
     ],
+    "tapestry": [
+      "tapeçaria",
+      "tapecaria",
+      "tapeçarias",
+      "tapecarias"
+    ],
     "tea": [
       "chá",
       "cha"
+    ],
+    "theft": [
+      "furto",
+      "furtos"
     ],
     "toilet": [
       "vaso sanitário",
@@ -720,6 +1037,10 @@
       "debaixo da",
       "debaixo do"
     ],
+    "vanity": [
+      "penteadeira",
+      "penteadeiras"
+    ],
     "walk": [
       "andar",
       "ande",
@@ -728,7 +1049,11 @@
     "wardrobe": [
       "guarda-roupa",
       "guardarroupa",
-      "guarda roupa"
+      "guarda roupa",
+      "armário de roupas",
+      "armario de roupas",
+      "guarda-roupas",
+      "guarda roupas"
     ],
     "water": [
       "agua",
@@ -736,10 +1061,17 @@
     ],
     "wax": [
       "cera",
-      "cera de vela"
+      "cera de vela",
+      "cera das velas"
     ],
     "west": [
       "oeste"
+    ],
+    "wheelbarrow": [
+      "carrinho de mão",
+      "carrinho de mao",
+      "carrinhos de mão",
+      "carrinhos de mao"
     ],
     "whisky": [
       "uisque",
@@ -747,13 +1079,33 @@
     ],
     "whistle": [
       "apito",
-      "chamador de patos"
+      "chamador de patos",
+      "apitos",
+      "chama-patos",
+      "chamador de pato"
     ],
     "will": [
-      "testamento"
+      "testamento",
+      "testamento falso",
+      "testamentos falsos",
+      "testamento forjado",
+      "testamentos forjados"
     ],
     "window": [
       "janela"
+    ],
+    "wire": [
+      "fio",
+      "fios",
+      "carretel de fio",
+      "carretel de cabo"
+    ],
+    "wirecutters": [
+      "alicate",
+      "alicates",
+      "alicate de corte",
+      "alicates de corte",
+      "alicate corta-fios"
     ],
     "woman": [
       "mulher",
@@ -777,7 +1129,9 @@
     ],
     "blow": [
       "soprar",
-      "assoprar"
+      "assoprar",
+      "sopre",
+      "assopre"
     ],
     "climb": [
       "subir",
@@ -786,6 +1140,10 @@
     "close": [
       "fechar",
       "feche"
+    ],
+    "compare": [
+      "comparar",
+      "compare"
     ],
     "dig": [
       "cavar"
@@ -824,6 +1182,10 @@
     "heat": [
       "aquecer",
       "esquentar"
+    ],
+    "help": [
+      "ajudar",
+      "ajude"
     ],
     "hide": [
       "esconder",
@@ -895,6 +1257,10 @@
     "show": [
       "mostrar",
       "mostre"
+    ],
+    "smell": [
+      "cheirar",
+      "cheire"
     ],
     "take": [
       "pegar",

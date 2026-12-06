@@ -1,0 +1,25 @@
+# Validação de comandos e respostas
+
+Escopo reproduzível: build Windows 24742677, AGS 3.6.1.25, base v1.0.11. O inventário seleciona ações de progresso, caminhos opcionais e respostas com evidência em cada capítulo. Não representa toda frase possível do parser, todas as conversas, todos os itens ou todos os estados dos sete capítulos.
+
+| Cap. | Cobertura estrutural selecionada | Condições a conferir em partida |
+| --- | --- | --- |
+| 1 | Mapa/folheto, conversa, cozinha, porta, escuta, esconderijo e chuveiro | A escuta exige a hora certa e, em certas portas fechadas, um copo. |
+| 2 | Prato, gelo, ferramentas, caixa, amostras, apito e conversa com Albert | Distância, ferramentas em mãos, personagem na cena, amostras ainda não obtidas. |
+| 3 | Estojo, fita, pó, cera, bilhar, chá, coleta e comparação de digitais | A impressão precisa estar disponível, e a comparação final depende das impressões coletadas. |
+| 4 | Exame de Margot, chave, escuta/esconderijo e penteadeira | Há ações opcionais temporárias. Elas não contam se executadas depois de perder a cena. |
+| 5 | Defumadouro, garrafa, trilha, botão, fibras, sal e documentos | Revelar/examinar uma digital não equivale a apenas recolher seu objeto. |
+| 6 | Objetos da mina, rastros, esconderijo, amostra e escolha com Nessa | A escolha com cadeado só faz sentido quando o item foi coletado e Nessa foi salva. |
+| 7 | Perguntas no quarto, resposta a Plummer e categorias de evidências da entrevista | Algumas perguntas não aparecem sem pistas; prove cada evidência em separado, nos estados corretos. |
+
+A matriz de teste distingue três resultados: os grupos ou a normalização exata conferem com uma chamada nativa em um estado possível; uma ação teve resposta efetiva no executável Windows; ou a ação ainda está pendente. A equivalência lexical não demonstra que o personagem, a posição, o capítulo ou os pré-requisitos estarão corretos. A verificação de tela inclui a grafia que realmente chegou ao jogo, não só o texto enviado pelo teclado.
+
+## Decisões de vocabulário
+
+- As grafias em português não substituem as inglesas. Em especial, `NO` continua sendo uma resposta negativa. Formas como `DESPEJAR ÁGUA NO GELO` são comparadas como frases completas em vez de dar um novo sentido global a `NO`.
+- Alguns itens exigem grupos separados, por exemplo, papel mata-moscas e sua caixa, copo e vidro, corda e fibras de corda, e o comando para passar a pergunta em comparação com `NÃO`.
+- Aceite a grafia vista no jogo, como `BIGUÁS-DE-ORELHAS` no contexto das aves, com opções sem acento e equivalentes naturais como `CORVOS-MARINHOS`. O caderno pode mostrar um nome mais curto que um diálogo.
+- Cada caso da entrevista mantém seus pré-requisitos nativos. Uma mesma palavra, como `PEGADAS`, tem resultados diferentes conforme a pergunta e os registros da investigação.
+- Arquivos de save, executáveis originais, texto bruto extraído e capturas de tela ficam fora do Git.
+
+Referências para conferir cenários: [hintbook de Julia Minamata](https://www.thecrimsondiamond.com/The-Crimson-Diamond-Hintbook.html), [guia de rotas e desfechos](https://www.walkthroughking.com/text/crimsondiamond.aspx) e [parser da versão embarcada do AGS](https://github.com/adventuregamestudio/ags/blob/v3.6.1.25/Engine/ac/parser.cpp). O inventário de testes não incorpora narrativas ou trechos do guia de terceiros.

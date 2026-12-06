@@ -11,7 +11,6 @@ from crimson_ags import ARG_COUNTS
 class CommandNormalizationTests(unittest.TestCase):
     def test_rule_scope(self):
         rules = command_rules()
-        self.assertEqual(len(rules), 260)
         self.assertEqual(rules["abrir a porta oeste"], "open west door")
         self.assertEqual(rules["fechar a porta da esquerda"], "close left door")
         self.assertEqual(rules["abrir a porta da direita"], "open right door")
@@ -28,6 +27,15 @@ class CommandNormalizationTests(unittest.TestCase):
         self.assertEqual(rules["olhar dentro do bau de viagem azul"], "look in blue trunk")
         self.assertEqual(rules["abrir a porta rosa"], "open boudoir door")
         self.assertEqual(rules["feche a porta rosa"], "close boudoir door")
+        self.assertEqual(rules["pegar o mapa da hospedaria"], "take lodge map")
+        self.assertEqual(rules["escutar com um copo"], "listen with glass")
+        self.assertEqual(rules["puxar a válvula do chuveiro"], "pull shower valve")
+        self.assertEqual(rules["despejar água no gelo"], "pour water on ice")
+        self.assertEqual(rules["esfregar a amostra do rio na placa de risco"], "rub river sample on plate")
+        self.assertEqual(rules["colocar o gelo na caneca"], "put ice in mug")
+        self.assertEqual(rules["trancar nessa ao carrinho de mão"], "padlock Nessa to wheelbarrow")
+        self.assertNotIn("no", rules)
+        self.assertNotIn("não", rules)
         self.assertNotIn("olhar porta azul", rules)
         self.assertNotIn("olhar vidro", rules)
         self.assertNotIn("ir para o quarto", rules)
@@ -54,7 +62,7 @@ class CommandNormalizationTests(unittest.TestCase):
                     ax = operands[1]
                     if fixups.get(base+pc+2)==3:
                         start = ax-string_start
-                        ax=blob[start:blob.index(b"\0",start)].decode("ascii")
+                        ax=blob[start:blob.index(b"\0",start)].decode("cp1252")
                 elif op==29:
                     stack.append(ax)
                 elif op==30:
@@ -101,7 +109,8 @@ class CommandNormalizationTests(unittest.TestCase):
                 self.assertEqual(run(source.capitalize()),target)
         for original in ("open west door","abrir a porta","ver tamanhos",
                          "olhar dentro da gaveta","abrir porta oeste agora",
-                         "perguntar sobre abrir porta oeste","ir para o quarto","perguntar sobre diamante","palavra desconhecida"):
+                         "perguntar sobre abrir porta oeste","ir para o quarto","perguntar sobre diamante",
+                         "não","no","copo da Margot","testamento falso","palavra desconhecida"):
             self.assertEqual(run(original),original)
 
 

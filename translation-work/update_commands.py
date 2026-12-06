@@ -9,6 +9,50 @@ from crimson_ags import archive, script
 from command_normalization import script_edits,apply_script_edits,SITE,ORIGINAL,COMPARE,command_rules
 from update_graphics import locate,extend_patch
 
+def global_script(data):
+    magic = b"SCOMZ" + bytes(3)
+    pos = data.find(magic)
+    while pos >= 0:
+        item, end = script(data, pos)
+        if item.sections == [("GlobalScript.asc", 0)]:
+            return item, pos, end
+        pos = data.find(magic, end)
+    raise ValueError("global script missing")
+
+
+def prepare_script_update(stock, current, rules):
+    """Replace only spans emitted by this patcher; verify the old patch first."""
+    before, start, end = global_script(stock)
+    prior, prior_start, prior_end = global_script(current)
+    stock_script = stock[start:end]
+    prior_script = current[prior_start:prior_end]
+    new_edits, _, _ = script_edits(stock_script, 0, rules)
+    expected = apply_script_edits(stock_script, new_edits)
+    if prior_script == stock_script:
+        return ([(prior_start+a, prior_start+b, chunk) for a,b,chunk in new_edits],
+                prior_start, before, expected)
+    literals = [prior.strings[k] for k in sorted(prior.strings) if k >= len(before.code)]
+    if not literals or len(literals) % 2:
+        raise ValueError("unrecognized existing parser normalization")
+    previous_rules = dict(zip(literals[::2], literals[1::2]))
+    if 2 * len(previous_rules) != len(literals):
+        raise ValueError("duplicate existing exact commands")
+    prev_edits, _, _ = script_edits(stock_script, 0, previous_rules)
+    if apply_script_edits(stock_script, prev_edits) != prior_script:
+        raise ValueError("existing parser normalization cannot be reproduced from verified source")
+    old_spans = sorted(prev_edits, key=lambda edit: edit[:2])
+    new_spans = sorted(new_edits, key=lambda edit: edit[:2])
+    if [e[:2] for e in old_spans] != [e[:2] for e in new_spans]:
+        raise ValueError("incompatible parser edit layouts")
+    rebased = []
+    shift = prior_start
+    for (a,b,old),(_,_,new) in zip(old_spans,new_spans):
+        if old != new:
+            rebased.append((a+shift,a+shift+len(old),new))
+        shift += len(old) - (b-a)
+    return rebased, prior_start, before, expected
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("original",type=Path)
@@ -26,15 +70,15 @@ def main():
     if patch(src,previous)!=old:raise ValueError("existing delta mismatch")
     assets=archive(old)
     data=assets["game28.dta"]
-    pos=data.find(b"SCOM\x5a\0\0\0")
-    while pos>=0:
-        item,end=script(data,pos)
-        if item.sections==[("GlobalScript.asc",0)]:break
-        pos=data.find(b"SCOM\x5a\0\0\0",end)
-    if pos<0:raise ValueError("global script missing")
-    edits,_,before=script_edits(data,pos)
-    changed=apply_script_edits(data,edits)
-    after,_=script(changed,pos)
+    stock = archive(src)["game28.dta"]
+    edits, pos, before, expected = prepare_script_update(stock, data, command_rules())
+    if not edits:
+        print("Exact parser commands already current")
+        return
+    changed = apply_script_edits(data, edits)
+    after, new_end = script(changed, pos)
+    if changed[pos:new_end] != expected:
+        raise ValueError("rebased parser edits differ from independently rebuilt script")
     assert after.code[:SITE]==before.code[:SITE]
     assert after.code[SITE+2:len(before.code)]==before.code[SITE+2:]
     assert after.imports==before.imports+[COMPARE]

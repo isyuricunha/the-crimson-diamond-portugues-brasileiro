@@ -59,6 +59,56 @@ def command_rules():
                          ("fechar","close"),("feche","close")):
         for noun in ("porta","a porta"):
             rules[f"{verb} {noun} rosa"] = f"{native} boudoir door"
+    # Keep meaningful Portuguese prepositions scoped to the complete phrase.
+    # In the native dictionary, "no" must keep its English negative answer.
+    for phrase in ("mapa da hospedaria", "mapa da pousada"):
+        for verb in ("pegar", "pegue"):
+            for article in ("", "o "):
+                rules[f"{verb} {article}{phrase}"] = "take lodge map"
+    for verb in ("escutar", "ouvir", "ouça", "ouca"):
+        for drinkware in ("copo", "o copo", "um copo"):
+            rules[f"{verb} com {drinkware}"] = "listen with glass"
+    for verb in ("puxar", "puxe"):
+        for noun in ("válvula", "valvula"):
+            for article in ("", "a "):
+                rules[f"{verb} {article}{noun} do chuveiro"] = "pull shower valve"
+    for verb in ("despejar", "despeje", "derramar"):
+        for water in ("água", "agua"):
+            for article in ("", "a "):
+                rules[f"{verb} {article}{water} no gelo"] = "pour water on ice"
+    for verb in ("cavar", "cave"):
+        for target in ("margem do rio", "beira do rio"):
+            for preposition in ("na ", "a ", ""):
+                rules[f"{verb} {preposition}{target}"] = "dig riverbank"
+    for category, native in (
+        ("do rio", "river"),
+        ("do penhasco", "cliff"),
+        ("glacial", "glacial"),
+        ("da rocha glacial", "glacial"),
+    ):
+        for article in ("", "a "):
+            for verb, dest in (
+                ("olhar", "look"), ("examinar", "examine"),
+            ):
+                rules[f"{verb} {article}amostra {category}"] = f"{dest} {native} sample"
+            for plate in ("no prato", "na placa de risco", "na placa de traço", "na placa de traco"):
+                rules[f"esfregar {article}amostra {category} {plate}"] = f"rub {native} sample on plate"
+    for verb in ("bater", "acertar"):
+        for pocket in ("caçapa", "cacapa"):
+            for article in ("", "a "):
+                rules[f"{verb} {article}bola na {pocket}"] = "hit ball into pocket"
+    for verb in ("colocar", "pôr", "por"):
+        for article in ("", "o "):
+            rules[f"{verb} {article}gelo na caneca"] = "put ice in mug"
+    for verb in ("esconder", "esconder-se"):
+        rules[f"{verb} na canoa"] = "hide in canoe"
+    for verb in ("pegar", "pegue"):
+        for noun in ("de entulho", "de escombros"):
+            for article in ("", "a "):
+                rules[f"{verb} {article}amostra {noun}"] = "take rubble sample"
+    for hand in ("mão", "mao"):
+        for connection in ("ao", "no"):
+            rules[f"trancar nessa {connection} carrinho de {hand}"] = "padlock Nessa to wheelbarrow"
     return rules
 
 
@@ -67,7 +117,7 @@ def trampoline(base, compare_import, string_offset, rules):
     exits = []
     def literal(value):
         address = string_offset + len(blob)
-        blob.extend(value.encode("ascii")+b"\0")
+        blob.extend(value.encode("cp1252")+b"\0")
         fixes.append((base+len(code)+2,3))
         code.extend((6,3,address))
     for source, dest in rules.items():
