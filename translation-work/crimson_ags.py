@@ -236,6 +236,9 @@ DISPLAY_ARGUMENTS = {
 
 WRAPPED_DISPLAY_ARGUMENTS = {
     "MyLateDisplay": (0, "messages"), "AddNote": (0, "messages"),
+    # Inventory Views forwards the text argument, not the sprite number,
+    # to DisplayAtY; this wrapper supplies the forensic close-up captions.
+    "ExamineCloseup": (1, "messages"),
     **{name: (0, "dialogue") for name in
        ("NancyHmph", "NancySurprised", "NancyScared", "NancyThinkScared", "NessaEnraged")},
 }

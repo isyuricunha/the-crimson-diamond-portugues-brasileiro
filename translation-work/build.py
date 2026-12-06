@@ -83,6 +83,7 @@ def override_entries(raw, prior=None, pristine=None):
             raise ValueError("executável original não corresponde à build das chaves de execução")
         assets = archive(pristine)
     output = {}
+    script_cache = {}
     for key, override in profile.items():
         source = key
         if key in anchored:
@@ -98,10 +99,12 @@ def override_entries(raw, prior=None, pristine=None):
                 raise ValueError(f"âncora de execução inválida: {key}")
             source = digests.get(digest)
             if assets is not None:
-                blob = assets.get(override["resource"], b"")
+                resource = override["resource"]
+                if resource not in script_cache:
+                    script_cache[resource] = tuple(scripts(assets.get(resource, b"")))
                 matches = [
                     unit.strings[override["operand"]]
-                    for unit in scripts(blob)
+                    for unit in script_cache[resource]
                     if override["section"] in {name for name, _ in unit.sections} and
                     override["operand"] in unit.strings
                 ]
@@ -138,8 +141,10 @@ def build(root, load, check_sources, *, pristine=None):
         overrides = release_inputs(root, files)
         observed[OVERRIDES] = txn.digest(overrides)
         if overrides is not None:
-            previous_tra = txn.read(txn.managed(root, f"PTBR/{PATCH}"))
-            prior_keys = decode_tra(previous_tra) if previous_tra else None
+            prior_keys = None
+            if pristine is None and any(key.startswith("sha256:") for key in json.loads(overrides)):
+                previous_tra = txn.read(txn.managed(root, f"PTBR/{PATCH}"))
+                prior_keys = decode_tra(previous_tra) if previous_tra else None
             for source, override in override_entries(overrides, prior_keys, pristine).items():
                 if entries.get(source) != override["previous"]:
                     raise ValueError(f"texto de origem da sobrescrita mudou: {source!r}")
